@@ -1,5 +1,9 @@
 # Changelog — sm-engineering
 
+## 0.8.2 — 2026-11-30 (avec SM Core 0.11.0 et le thème 0.65.0)
+
+- Candidature d'ingénieur partenaire avec Google ou Facebook : nom, prénom et e-mail repris du service, pas de mot de passe ni de code e-mail (adresse déjà confirmée) ; photo, documents et vérification par l'administration inchangés.
+
 ## 0.8.1 — 2026-11-18
 
 - Administration : les actions sur une mission qui demandent confirmation utilisent la fenêtre centrée de SM Core 0.8.6.

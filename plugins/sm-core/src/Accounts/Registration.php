@@ -43,6 +43,12 @@ final class Registration {
 			Forms::back( array( $ids->get_error_code() => $ids->get_error_message() ) );
 		}
 		list( $user_id, $company_id ) = $ids;
+		if ( $data['social'] ) {
+			// 0.11.0: account made with Google or Facebook — address already confirmed, no code.
+			Social::complete( $user_id, $company_id, $data['social'], (bool) Forms::post( 'social_photo' ) );
+			self::sign_in( $user_id, $data );
+			Forms::back( array(), __( 'Welcome! Your account is created.', 'sm-core' ), Routes::url( 'account' ) );
+		}
 		self::sign_in( $user_id, $data );
 
 		$sent = '' !== self::welcome_code( $user_id ) ? true : PhoneVerification::send_code( $user_id );
@@ -95,10 +101,10 @@ final class Registration {
 			return $company_id;
 		}
 		// The welcome e-mail carries the verification code (e-mail channel).
-		if ( 'engineer' !== $data['class'] && 'email' === PhoneVerification::channel() && \SM\Core\Mail\Settings::user_on( 'account.registered' ) ) {
+		if ( empty( $data['social'] ) && 'engineer' !== $data['class'] && 'email' === PhoneVerification::channel() && \SM\Core\Mail\Settings::user_on( 'account.registered' ) ) {
 			self::$welcome_codes[ $user_id ] = PhoneVerification::issue( $user_id );
 		}
-		AuditLog::add( 'account.registered', 'company', $company_id, array( 'class' => $data['class'], 'activities' => $data['activities'] ), $user_id, $company_id );
+		AuditLog::add( 'account.registered', 'company', $company_id, array( 'class' => $data['class'], 'activities' => $data['activities'], 'via' => $data['social']['provider'] ?? '' ), $user_id, $company_id );
 		return array( $user_id, $company_id );
 	}
 
@@ -165,15 +171,19 @@ final class Registration {
 			$errors['phone'] = __( 'This phone number is already used by another account.', 'sm-core' );
 		}
 
-		$email = sanitize_email( Forms::post( 'email' ) );
-		if ( ! is_email( $email ) ) {
+		// 0.11.0: sign-up with Google or Facebook — the e-mail comes from the provider, no password.
+		$social = Social::pending();
+		$email  = $social ? $social['email'] : sanitize_email( Forms::post( 'email' ) );
+		if ( $social && ( email_exists( $email ) || username_exists( $email ) ) ) {
+			$errors['email'] = __( 'An account already exists with this e-mail. Sign in with your password.', 'sm-core' );
+		} elseif ( ! is_email( $email ) ) {
 			$errors['email'] = __( 'Enter a valid e-mail address.', 'sm-core' );
 		} elseif ( email_exists( $email ) || username_exists( $email ) ) {
 			$errors['email'] = __( 'An account already exists with this e-mail. Sign in or reset your password.', 'sm-core' );
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput -- passwords are not sanitized.
-		$password = isset( $_POST['password'] ) ? (string) wp_unslash( $_POST['password'] ) : '';
+		$password = $social ? wp_generate_password( 32, true, true ) : ( isset( $_POST['password'] ) ? (string) wp_unslash( $_POST['password'] ) : '' );
 		if ( strlen( $password ) < 10 ) {
 			$errors['password'] = __( 'The password must have at least 10 characters.', 'sm-core' );
 		}
@@ -192,6 +202,7 @@ final class Registration {
 			'phone'      => $phone,
 			'email'      => $email,
 			'password'   => $password,
+			'social'     => $social,
 		);
 	}
 }

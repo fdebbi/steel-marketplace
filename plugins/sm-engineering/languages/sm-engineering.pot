@@ -2,14 +2,14 @@
 # This file is distributed under the Proprietary.
 msgid ""
 msgstr ""
-"Project-Id-Version: SM Engineering 0.8.0\n"
+"Project-Id-Version: SM Engineering 0.8.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sm-engineering\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T15:58:27+00:00\n"
+"POT-Creation-Date: 2026-11-30T08:07:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: sm-engineering\n"
@@ -1503,58 +1503,58 @@ msgid "Too many sign-ups from this connection. Try again in an hour."
 msgstr ""
 
 #: src/Apply.php:210
-#: src/Apply.php:318
+#: src/Apply.php:324
 msgid "Enter your last name and first name."
 msgstr ""
 
 #: src/Apply.php:214
-#: src/Apply.php:265
+#: src/Apply.php:271
 msgid "Add your photo or the logo of your office (JPG or PNG)."
 msgstr ""
 
-#: src/Apply.php:218
+#: src/Apply.php:219
 msgid "Confirm your e-mail address with the code you received."
 msgstr ""
 
-#: src/Apply.php:250
+#: src/Apply.php:256
 msgid "Thank you, your application is sent. The platform team checks your documents and answers by e-mail."
 msgstr ""
 
-#: src/Apply.php:257
+#: src/Apply.php:263
 msgid "Partner engineers have their own account. Sign out, then apply with another e-mail address."
 msgstr ""
 
-#: src/Apply.php:260
+#: src/Apply.php:266
 msgid "Your application is already being reviewed or approved."
 msgstr ""
 
-#: src/Apply.php:279
+#: src/Apply.php:285
 msgid "Your application is sent again. The platform team will review it."
 msgstr ""
 
-#: src/Apply.php:300
+#: src/Apply.php:306
 #: src/Changes.php:275
 msgid "This page is for partner engineers."
 msgstr ""
 
-#: src/Apply.php:303
+#: src/Apply.php:309
 #: src/Changes.php:149
 msgid "Your application is being checked by the platform: your profile cannot be changed for the moment."
 msgstr ""
 
-#: src/Apply.php:306
+#: src/Apply.php:312
 msgid "Your application was not approved: correct it and send it again from the application page."
 msgstr ""
 
-#: src/Apply.php:310
+#: src/Apply.php:316
 msgid "Your change request is cancelled. Your approved profile stays as it is."
 msgstr ""
 
-#: src/Apply.php:321
+#: src/Apply.php:327
 msgid "Choose your wilaya."
 msgstr ""
 
-#: src/Apply.php:356
+#: src/Apply.php:362
 msgid "Your change request is sent. Your approved profile stays in use until the platform answers; you are told by e-mail."
 msgstr ""
 

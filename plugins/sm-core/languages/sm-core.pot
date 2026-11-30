@@ -2,14 +2,14 @@
 # This file is distributed under the Proprietary.
 msgid ""
 msgstr ""
-"Project-Id-Version: SM Core 0.10.0\n"
+"Project-Id-Version: SM Core 0.11.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sm-core\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T10:59:50+00:00\n"
+"POT-Creation-Date: 2026-11-30T08:07:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: sm-core\n"
@@ -167,23 +167,23 @@ msgid "Enter a valid phone number."
 msgstr ""
 
 #: src/Accounts/CompanyForms.php:41
-#: src/Accounts/Registration.php:158
+#: src/Accounts/Registration.php:164
 #: src/Rest/Api.php:196
 msgid "Choose your wilaya."
 msgstr ""
 
 #: src/Accounts/CompanyForms.php:45
-#: src/Accounts/Registration.php:170
+#: src/Accounts/Registration.php:180
 msgid "Enter a valid e-mail address."
 msgstr ""
 
 #: src/Accounts/CompanyForms.php:57
-#: src/Accounts/Registration.php:139
+#: src/Accounts/Registration.php:145
 msgid "Choose at least one type of company."
 msgstr ""
 
 #: src/Accounts/CompanyForms.php:57
-#: src/Accounts/Registration.php:139
+#: src/Accounts/Registration.php:145
 msgid "Choose at least one trade."
 msgstr ""
 
@@ -192,20 +192,20 @@ msgid "Company profile saved."
 msgstr ""
 
 #: src/Accounts/CompanyForms.php:118
-#: src/Accounts/Registration.php:153
+#: src/Accounts/Registration.php:159
 msgid "Enter your full name."
 msgstr ""
 
-#: src/Accounts/CompanyForms.php:131
+#: src/Accounts/CompanyForms.php:132
 msgid "Your current password is not correct."
 msgstr ""
 
-#: src/Accounts/CompanyForms.php:133
-#: src/Accounts/Registration.php:178
+#: src/Accounts/CompanyForms.php:134
+#: src/Accounts/Registration.php:188
 msgid "The password must have at least 10 characters."
 msgstr ""
 
-#: src/Accounts/CompanyForms.php:151
+#: src/Accounts/CompanyForms.php:153
 msgid "Settings saved."
 msgstr ""
 
@@ -269,28 +269,73 @@ msgstr ""
 msgid "Too many sign-ups from this connection. Try again in an hour."
 msgstr ""
 
-#: src/Accounts/Registration.php:49
+#: src/Accounts/Registration.php:50
+#: src/Accounts/Registration.php:55
 msgid "Welcome! Your account is created."
 msgstr ""
 
-#: src/Accounts/Registration.php:149
+#: src/Accounts/Registration.php:155
 msgid "Enter the company name (2 to 120 characters)."
 msgstr ""
 
-#: src/Accounts/Registration.php:163
+#: src/Accounts/Registration.php:169
 msgid "Enter a valid Algerian mobile number (05, 06 or 07 followed by 8 digits)."
 msgstr ""
 
-#: src/Accounts/Registration.php:165
+#: src/Accounts/Registration.php:171
 msgid "This phone number is already used by another account."
 msgstr ""
 
-#: src/Accounts/Registration.php:172
-msgid "An account already exists with this e-mail. Sign in or reset your password."
+#: src/Accounts/Registration.php:178
+msgid "An account already exists with this e-mail. Sign in with your password."
 msgstr ""
 
 #: src/Accounts/Registration.php:182
+msgid "An account already exists with this e-mail. Sign in or reset your password."
+msgstr ""
+
+#: src/Accounts/Registration.php:192
 msgid "Tick the box to accept the terms and the privacy policy."
+msgstr ""
+
+#: src/Accounts/Social.php:192
+msgid "This sign-in method is not available for the moment."
+msgstr ""
+
+#: src/Accounts/Social.php:200
+msgid "Fill in and save the two keys first."
+msgstr ""
+
+#: src/Accounts/Social.php:260
+msgid "The sign-in expired. Try again."
+msgstr ""
+
+#. translators: %s: Google or Facebook.
+#: src/Accounts/Social.php:265
+msgid "Sign-in with %s was cancelled."
+msgstr ""
+
+#. translators: %s: Google or Facebook.
+#: src/Accounts/Social.php:273
+msgid "Sign-in with %s did not work. Try again, or use your e-mail."
+msgstr ""
+
+#. translators: 1: Google or Facebook, 2: e-mail address.
+#: src/Accounts/Social.php:280
+msgid "The keys of %1$s work: account received (%2$s). No account was created."
+msgstr ""
+
+#: src/Accounts/Social.php:498
+msgid "This account is suspended. Write to the platform for details."
+msgstr ""
+
+#. translators: %s: Google or Facebook.
+#: src/Accounts/Social.php:510
+msgid "Your %s account does not give a confirmed e-mail address. Create your account with your e-mail."
+msgstr ""
+
+#: src/Accounts/Social.php:516
+msgid "One more step: complete your account."
 msgstr ""
 
 #: src/Admin/Admin.php:44
@@ -581,52 +626,52 @@ msgstr ""
 msgid "Arabic"
 msgstr ""
 
-#: src/Admin/Admin.php:349
+#: src/Admin/Admin.php:356
 msgid "Default language"
 msgstr ""
 
-#: src/Admin/Admin.php:353
+#: src/Admin/Admin.php:360
 msgid "Pages in the default language have no prefix; the other language uses /ar/ (or its code)."
 msgstr ""
 
-#: src/Admin/Admin.php:354
+#: src/Admin/Admin.php:361
 msgid "Verification code channel"
 msgstr ""
 
-#: src/Admin/Admin.php:354
+#: src/Admin/Admin.php:361
 msgid "SMS"
 msgstr ""
 
-#: src/Admin/Admin.php:354
+#: src/Admin/Admin.php:361
 msgid "E-mail (no SMS gateway configured)"
 msgstr ""
 
-#: src/Admin/Admin.php:354
+#: src/Admin/Admin.php:361
 msgid "An SMS gateway is added by a connector plugin through the sm_sms_provider filter."
 msgstr ""
 
-#: src/Admin/Admin.php:356
+#: src/Admin/Admin.php:363
 msgid "Failed sign-ins before a 15-minute lock"
 msgstr ""
 
-#: src/Admin/Admin.php:357
+#: src/Admin/Admin.php:364
 msgid "Sign-ups per hour from one connection"
 msgstr ""
 
-#: src/Admin/Admin.php:358
+#: src/Admin/Admin.php:365
 msgid "Enquiries per hour per account"
 msgstr ""
 
-#: src/Admin/Admin.php:363
+#: src/Admin/Admin.php:370
 msgid "Uninstall"
 msgstr ""
 
-#: src/Admin/Admin.php:363
+#: src/Admin/Admin.php:370
 msgid "Delete all platform data (companies, enquiries, logs) when the plugin is deleted"
 msgstr ""
 
 #. translators: %d: count.
-#: src/Admin/Admin.php:370
+#: src/Admin/Admin.php:377
 #: src/Admin/MailAdmin.php:350
 #: src/Admin/MailAdmin.php:384
 #: src/Admin/MailAdmin.php:657
@@ -634,13 +679,13 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: src/Admin/Admin.php:370
+#: src/Admin/Admin.php:377
 #: src/Admin/MailAdmin.php:657
 #: src/Admin/MailAdmin.php:690
 msgid "Activity"
 msgstr ""
 
-#: src/Admin/Admin.php:370
+#: src/Admin/Admin.php:377
 #: src/Admin/MailAdmin.php:191
 msgid "User"
 msgstr ""
@@ -1234,6 +1279,95 @@ msgstr ""
 msgid "Action"
 msgstr ""
 
+#: src/Admin/SocialAdmin.php:25
+msgid "General"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:26
+msgid "Google / Facebook sign-in"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:38
+msgid "Turned off"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:41
+msgid "Keys missing: the button is not shown"
+msgstr ""
+
+#. translators: %s: date.
+#: src/Admin/SocialAdmin.php:45
+msgid "Ready — tested on %s"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:47
+msgid "Ready — not tested yet"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:53
+msgid "Client ID"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:53
+msgid "Client secret"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:54
+msgid "App ID"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:54
+msgid "App secret"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:62
+msgid "Sign-up and sign-in in one click. A button is shown on the site only when it is turned on and its two keys are filled in. The person then completes the account (type, activities, wilaya, phone, terms)."
+msgstr ""
+
+#. translators: %s: Google or Facebook.
+#: src/Admin/SocialAdmin.php:72
+msgid "Sign-up and sign-in with %s"
+msgstr ""
+
+#. translators: %s: Google or Facebook.
+#: src/Admin/SocialAdmin.php:72
+msgid "Turned on"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:74
+msgid "(saved — type to replace)"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:75
+msgid "Kept encrypted; never shown again."
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:77
+msgid "Delete the saved secret"
+msgstr ""
+
+#. translators: %s: Google Cloud Console or Meta for Developers.
+#: src/Admin/SocialAdmin.php:81
+msgid "Return address to copy in %s"
+msgstr ""
+
+#. translators: %s: Google Cloud Console or Meta for Developers.
+#: src/Admin/SocialAdmin.php:81
+msgid "Copy"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:84
+msgid "Test"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:84
+msgid "Test the keys with my account"
+msgstr ""
+
+#: src/Admin/SocialAdmin.php:84
+msgid "Opens the provider page, then comes back here with the result. No account is created or changed."
+msgstr ""
+
 #: src/Admin/Terms.php:49
 msgid "Company types"
 msgstr ""
@@ -1406,20 +1540,20 @@ msgstr ""
 msgid "Enquiry not found."
 msgstr ""
 
-#: src/Legal/Legal.php:375
+#: src/Legal/Legal.php:435
 msgid "Terms and privacy policy"
 msgstr ""
 
-#: src/Legal/Legal.php:375
+#: src/Legal/Legal.php:435
 msgid "Accepted"
 msgstr ""
 
 #. translators: 1: version of the texts, 2: date and time.
-#: src/Legal/Legal.php:378
+#: src/Legal/Legal.php:438
 msgid "Version %1$s, on %2$s"
 msgstr ""
 
-#: src/Legal/Legal.php:380
+#: src/Legal/Legal.php:440
 msgid "Not accepted yet (account created before the checkbox)."
 msgstr ""
 
@@ -1570,6 +1704,7 @@ msgid "%1$s registered (%2$s, %3$s)"
 msgstr ""
 
 #: src/Mail/Events.php:176
+#: src/Mail/Events.php:203
 msgid "New registration: {entreprise}"
 msgstr ""
 
@@ -1610,20 +1745,64 @@ msgid ""
 "The {site} team"
 msgstr ""
 
-#: src/Mail/Events.php:187
+#: src/Mail/Events.php:188
+msgid "New registration with Google or Facebook"
+msgstr ""
+
+#. translators: 1: person, 2: company, 3: wilaya, 4: Google or Facebook.
+#: src/Mail/Events.php:200
+msgid "%1$s registered (%2$s, %3$s) with %4$s"
+msgstr ""
+
+#: src/Mail/Events.php:204
+msgid ""
+"A new account was created on {site} with {service}.\n"
+"\n"
+"Name: {nom}\n"
+"E-mail: {email}\n"
+"Phone: {telephone}\n"
+"Company: {entreprise}\n"
+"Wilaya: {wilaya}\n"
+"Account: {type}\n"
+"Activities: {activites}\n"
+"\n"
+"Open the company in the administration:\n"
+"{lien_admin_entreprise}"
+msgstr ""
+
+#: src/Mail/Events.php:207
+msgid "Welcome to {site}"
+msgstr ""
+
+#: src/Mail/Events.php:208
+msgid ""
+"Welcome to {site}, the steel marketplace of Algeria!\n"
+"\n"
+"Your account for {entreprise} is created with {service}: your address is already verified, there is no code to type. To sign in, use the button « Continue with {service} ».\n"
+"\n"
+"Open my account:\n"
+"{lien}\n"
+"\n"
+"Next, complete your page (logo, presentation, location), publish your listings and services, and send your documents to get the \"verified\" badge.\n"
+"\n"
+"You did not create an account? Write to us by answering this e-mail.\n"
+"The {site} team"
+msgstr ""
+
+#: src/Mail/Events.php:214
 msgid "Documents sent for verification"
 msgstr ""
 
 #. translators: %s: company.
-#: src/Mail/Events.php:194
+#: src/Mail/Events.php:221
 msgid "%s sent documents for verification"
 msgstr ""
 
-#: src/Mail/Events.php:197
+#: src/Mail/Events.php:224
 msgid "Verification to review: {entreprise}"
 msgstr ""
 
-#: src/Mail/Events.php:198
+#: src/Mail/Events.php:225
 msgid ""
 "{entreprise} ({wilaya}) sent its documents for verification.\n"
 "\n"
@@ -1633,11 +1812,11 @@ msgid ""
 "{lien_admin}"
 msgstr ""
 
-#: src/Mail/Events.php:201
+#: src/Mail/Events.php:228
 msgid "We received your documents"
 msgstr ""
 
-#: src/Mail/Events.php:202
+#: src/Mail/Events.php:229
 msgid ""
 "We received the documents of {entreprise}. The platform team checks them and you will be told of the result.\n"
 "\n"
@@ -1647,20 +1826,20 @@ msgid ""
 "The {site} team"
 msgstr ""
 
-#: src/Mail/Events.php:208
+#: src/Mail/Events.php:235
 msgid "Phone or e-mail confirmed"
 msgstr ""
 
 #. translators: %s: company.
-#: src/Mail/Events.php:214
+#: src/Mail/Events.php:241
 msgid "%s confirmed its phone or e-mail"
 msgstr ""
 
-#: src/Mail/Events.php:217
+#: src/Mail/Events.php:244
 msgid "Contact confirmed: {entreprise}"
 msgstr ""
 
-#: src/Mail/Events.php:218
+#: src/Mail/Events.php:245
 msgid ""
 "{entreprise} ({wilaya}) confirmed its phone or e-mail.\n"
 "\n"
@@ -1669,20 +1848,20 @@ msgid ""
 "{lien_admin_entreprise}"
 msgstr ""
 
-#: src/Mail/Events.php:224
+#: src/Mail/Events.php:251
 msgid "Enquiry sent to a company"
 msgstr ""
 
 #. translators: 1: sender, 2: company.
-#: src/Mail/Events.php:232
+#: src/Mail/Events.php:259
 msgid "%1$s sent an enquiry to %2$s"
 msgstr ""
 
-#: src/Mail/Events.php:235
+#: src/Mail/Events.php:262
 msgid "Enquiry to {destinataire}"
 msgstr ""
 
-#: src/Mail/Events.php:236
+#: src/Mail/Events.php:263
 msgid ""
 "{nom} ({email}, {telephone}) sent an enquiry to {destinataire}.\n"
 "\n"
@@ -1691,31 +1870,31 @@ msgid ""
 "{message}"
 msgstr ""
 
-#: src/Mail/Events.php:239
+#: src/Mail/Events.php:266
 msgid "Your enquiry was sent to {destinataire}"
 msgstr ""
 
-#: src/Mail/Events.php:240
+#: src/Mail/Events.php:267
 msgid ""
 "Your enquiry \"{sujet}\" was sent to {destinataire}. The company answers you directly by phone or e-mail.\n"
 "\n"
 "The {site} team"
 msgstr ""
 
-#: src/Mail/Events.php:246
+#: src/Mail/Events.php:273
 msgid "Contact form message"
 msgstr ""
 
 #. translators: 1: person, 2: subject.
-#: src/Mail/Events.php:260
+#: src/Mail/Events.php:287
 msgid "%1$s wrote through the contact form: %2$s"
 msgstr ""
 
-#: src/Mail/Events.php:263
+#: src/Mail/Events.php:290
 msgid "Contact: {sujet}"
 msgstr ""
 
-#: src/Mail/Events.php:264
+#: src/Mail/Events.php:291
 msgid ""
 "Message from the contact form of {site}.\n"
 "\n"
@@ -1729,31 +1908,31 @@ msgid ""
 "Answer this e-mail to reply to {nom}."
 msgstr ""
 
-#: src/Mail/Events.php:267
+#: src/Mail/Events.php:294
 msgid "We received your message"
 msgstr ""
 
-#: src/Mail/Events.php:268
+#: src/Mail/Events.php:295
 msgid ""
 "Thank you for your message \"{sujet}\". The {site} team answers you as soon as possible.\n"
 "\n"
 "The {site} team"
 msgstr ""
 
-#: src/Mail/Events.php:274
+#: src/Mail/Events.php:301
 msgid "Sign-in blocked after failed attempts"
 msgstr ""
 
 #. translators: 1: login, 2: IP.
-#: src/Mail/Events.php:280
+#: src/Mail/Events.php:307
 msgid "Sign-in blocked for %1$s (IP %2$s)"
 msgstr ""
 
-#: src/Mail/Events.php:283
+#: src/Mail/Events.php:310
 msgid "Security: sign-in blocked"
 msgstr ""
 
-#: src/Mail/Events.php:284
+#: src/Mail/Events.php:311
 msgid ""
 "Too many failed sign-ins: the account \"{identifiant}\" is blocked for a while.\n"
 "\n"

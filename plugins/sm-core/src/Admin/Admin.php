@@ -343,6 +343,13 @@ final class Admin {
 		$s = get_option( 'sm_core_settings', array() );
 		echo '<div class="wrap sm-admin"><h1>' . esc_html__( 'Settings', 'sm-core' ) . '</h1>';
 		self::notice();
+		$tab = isset( $_GET['tab'] ) && 'social' === $_GET['tab'] ? 'social' : 'general'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		SocialAdmin::tabs( $tab );
+		if ( 'social' === $tab ) {
+			SocialAdmin::page();
+			echo '</div>';
+			return;
+		}
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'sm_admin_settings' );
 		echo '<input type="hidden" name="action" value="sm_admin_settings"><table class="form-table"><tbody>';

@@ -1,5 +1,17 @@
 # Changelog — sm-core
 
+## 0.11.0 — 2026-11-30 (avec le thème 0.65.0 et sm-engineering 0.8.2)
+
+- **Inscription et connexion avec Google ou Facebook** (`Accounts\Social`). Adresse de retour fixe, sans préfixe de langue : `/sm-auth/google/` et `/sm-auth/facebook/` (aucune règle de réécriture à recharger ; réponse jamais mise en cache, LiteSpeed compris).
+  - Le service ne donne que le nom, l'e-mail et la photo. Un compte déjà lié, ou avec le même e-mail **confirmé** par le service, est connecté tout de suite (et lié). Sinon l'identité attend 30 minutes (cookie + transient) et la page d'inscription devient « Complétez votre compte » : type, activités, wilaya, téléphone, case CGU ; pas d'e-mail ni de mot de passe à saisir. « Pas vous ? » efface l'identité en attente.
+  - Compte créé ainsi : contact vérifié (niveau 1) **sans code**, pas de mot de passe tant que la personne n'en crée pas (`sm_social_nopass` ; « Créer un mot de passe » sans l'ancien dans les paramètres ; effacé aussi par « mot de passe oublié »), photo du service en photo de profil si la case est cochée (Google ou Facebook seulement, en https, 4 Mo au plus).
+  - Sécurité : état aléatoire lié à un cookie du navigateur, PKCE et nonce pour Google, signature RS256 du jeton d'identité vérifiée avec les clés publiques de Google (cache 6 h), `appsecret_proof` pour Facebook, clés secrètes chiffrées, un compte suspendu reste refusé. Appels HTTP par le filtre `sm_social_http` (tests).
+- **SM → Réglages → onglet « Connexion Google / Facebook »** : activer ou désactiver chaque bouton, identifiant et clé secrète (jamais réaffichée), adresse de retour à copier, état (« Désactivé », « Clés manquantes », « Prêt — pas encore testé », « Prêt — testé le … ») et bouton « Tester les clés avec mon compte » (aucun compte créé). Un bouton n'est affiché sur le site que s'il est activé **et** que ses deux clés sont remplies.
+- E-mail « Nouvelle inscription avec Google ou Facebook » (`account.registered_social`) : bienvenue sans code pour la personne, alerte à l'administration ; l'e-mail habituel avec le code n'est plus envoyé dans ce cas.
+- Politique de confidentialité : deux lignes « Connexion avec Google ou Facebook » (article 2) et « Google ou Facebook » (article 4) en 3 langues ; ajoutées une fois au texte déjà enregistré dans la page (`Legal::patch_social()`), un texte qui parle déjà de Google n'est pas touché.
+- Donnée `social` (`ctx` : login, register, engineer) : boutons, identité en attente, `nopass`.
+- Tests : `tests/run.php` (214), `tests/e2e-social.py` (35, services simulés par `tests/fixtures/sm-social-fake.php`).
+
 ## 0.10.0 — 2026-11-27 (avec le thème 0.63.0 et sm-seo 0.5.1)
 
 - **Conditions générales d'utilisation** (15 articles) et **Politique de confidentialité** (12 articles, loi 18-07 modifiée par la loi 25-11), textes validés le 2026-11-27 en français, arabe et anglais (`data/legal/`). Ils sont écrits une seule fois dans les pages « Conditions générales » et « Confidentialité » créées par le thème ; un texte modifié n'est jamais réécrit.

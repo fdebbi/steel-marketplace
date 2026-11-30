@@ -19,6 +19,7 @@ get_template_part(
 		'content' => static function () {
 			?>
 			<?php sm_theme_notices( true ); ?>
+			<?php sm_social_buttons( 'login' ); // 0.65.0. ?>
 			<?php sm_theme_form_open( 'login' ); ?>
 				<div class="sm-field">
 					<label for="l-user"><?php esc_html_e( 'Email or phone', 'sm-marketplace' ); ?></label>

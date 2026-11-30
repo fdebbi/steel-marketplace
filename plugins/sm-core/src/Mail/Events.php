@@ -159,7 +159,7 @@ final class Events {
 				'label'     => __( 'New registration', 'sm-core' ),
 				'audit'     => 'account.registered',
 				// Partner engineers get the application e-mails of sm-engineering instead.
-				'when'      => static fn( $e ) => 'engineer' !== ( $e->data['class'] ?? '' ),
+				'when'      => static fn( $e ) => 'engineer' !== ( $e->data['class'] ?? '' ) && empty( $e->data['via'] ),
 				'admin'     => 'now',
 				'user'      => true,
 				'vars'      => static fn( $e ) => Companies::get( $e->company_id ) ? self::user_vars( $e->user_id ) + self::company_vars( $e->company_id ) + array(
@@ -179,6 +179,33 @@ final class Events {
 					'user'  => array(
 						static fn() => __( 'Welcome to {site} — your verification code', 'sm-core' ),
 						static fn() => __( "Welcome to {site}, the steel marketplace of Algeria!\n\nYour account for {entreprise} is created. To activate it, enter this verification code (valid 10 minutes):\n\n{code}\n\nVerify my account:\n{lien_code}\n\nNext, complete your page (logo, presentation, location), publish your listings and services, and send your documents to get the \"verified\" badge.\n\nYou did not create an account? Ignore this message.\nThe {site} team", 'sm-core' ),
+					),
+				),
+			),
+			// 0.11.0: account made with Google or Facebook — no code to type.
+			'account.registered_social' => array(
+				'group'     => 'accounts',
+				'label'     => __( 'New registration with Google or Facebook', 'sm-core' ),
+				'audit'     => 'account.registered',
+				'when'      => static fn( $e ) => 'engineer' !== ( $e->data['class'] ?? '' ) && ! empty( $e->data['via'] ),
+				'admin'     => 'now',
+				'user'      => true,
+				'vars'      => static fn( $e ) => Companies::get( $e->company_id ) ? self::user_vars( $e->user_id ) + self::company_vars( $e->company_id ) + array(
+					'lien'    => Routes::url( 'account' ),
+					'service' => 'facebook' === ( $e->data['via'] ?? '' ) ? 'Facebook' : 'Google',
+				) : array(),
+				'to'        => array( __CLASS__, 'author' ),
+				'reply_to'  => 'email',
+				'variables' => array( 'nom', 'email', 'telephone', 'entreprise', 'wilaya', 'type', 'activites', 'lien', 'lien_admin_entreprise', 'service' ),
+				'describe'  => static fn( $v ) => sprintf( /* translators: 1: person, 2: company, 3: wilaya, 4: Google or Facebook. */ __( '%1$s registered (%2$s, %3$s) with %4$s', 'sm-core' ), $v['nom'], $v['entreprise'], $v['wilaya'], $v['service'] ),
+				'templates' => array(
+					'admin' => array(
+						static fn() => __( 'New registration: {entreprise}', 'sm-core' ),
+						static fn() => __( "A new account was created on {site} with {service}.\n\nName: {nom}\nE-mail: {email}\nPhone: {telephone}\nCompany: {entreprise}\nWilaya: {wilaya}\nAccount: {type}\nActivities: {activites}\n\nOpen the company in the administration:\n{lien_admin_entreprise}", 'sm-core' ),
+					),
+					'user'  => array(
+						static fn() => __( 'Welcome to {site}', 'sm-core' ),
+						static fn() => __( "Welcome to {site}, the steel marketplace of Algeria!\n\nYour account for {entreprise} is created with {service}: your address is already verified, there is no code to type. To sign in, use the button « Continue with {service} ».\n\nOpen my account:\n{lien}\n\nNext, complete your page (logo, presentation, location), publish your listings and services, and send your documents to get the \"verified\" badge.\n\nYou did not create an account? Write to us by answering this e-mail.\nThe {site} team", 'sm-core' ),
 					),
 				),
 			),

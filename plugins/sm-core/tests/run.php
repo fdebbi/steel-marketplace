@@ -651,6 +651,35 @@ require_once ABSPATH . 'wp-admin/includes/user.php';
 wp_delete_user( $u );
 null === $saved_legal ? delete_option( Legal::OPTION ) : update_option( Legal::OPTION, $saved_legal, false );
 
+sm_section( 'Sign-in with Google / Facebook (0.11.0)' );
+use SM\Core\Accounts\Social;
+$saved_social = get_option( Social::OPTION, null );
+Social::save_settings( array( 'google' => array( 'on' => 1, 'id' => 'abc.apps.googleusercontent.com', 'secret' => ' s3cret ' ), 'facebook' => array( 'on' => 1, 'id' => '42' ) ) );
+$ss = get_option( Social::OPTION );
+sm_assert( 's3cret' === Social::secret( 'google' ) && false === strpos( wp_json_encode( $ss ), 's3cret' ), 'secret saved encrypted, spaces removed' );
+sm_assert( Social::ready( 'google' ) && ! Social::ready( 'facebook' ), 'a button is ready only with both keys' );
+Social::save_settings( array( 'google' => array( 'on' => 0, 'id' => 'abc.apps.googleusercontent.com' ) ) );
+sm_assert( ! Social::ready( 'google' ) && 's3cret' === Social::secret( 'google' ), 'turned off: hidden, the secret is kept' );
+sm_assert( (bool) preg_match( '#^https?://[^/]+(/[^?]*)?/sm-auth/google/$#', Social::callback_url( 'google' ) ), 'return address without language prefix nor query' );
+$k = openssl_pkey_new( array( 'private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA ) );
+$det = openssl_pkey_get_details( $k );
+$b64u = static fn( $r ) => rtrim( strtr( base64_encode( $r ), '+/', '-_' ), '=' );
+$pem = Social::jwk_pem( $b64u( $det['rsa']['n'] ), $b64u( $det['rsa']['e'] ) );
+openssl_sign( 'payload', $sig, $k, OPENSSL_ALGO_SHA256 );
+sm_assert( 1 === openssl_verify( 'payload', $sig, $pem, OPENSSL_ALGO_SHA256 ) && 0 === openssl_verify( 'other', $sig, $pem, OPENSSL_ALGO_SHA256 ), 'Google key (JWK) read as PEM: signature checked' );
+$u = wp_insert_user( array( 'user_login' => 'soc-' . wp_generate_password( 6, false ), 'user_pass' => wp_generate_password(), 'user_email' => 'soc' . wp_rand() . '@example.test' ) );
+$em = get_userdata( $u )->user_email;
+sm_assert( null === Social::find_user( 'google', array( 'sub' => 'x1', 'email' => $em, 'verified' => false ) ), 'e-mail not confirmed by the provider: never linked' );
+$fu = Social::find_user( 'google', array( 'sub' => 'x1', 'email' => $em, 'verified' => true ) );
+sm_assert( $fu && (int) $fu->ID === (int) $u && 'x1' === get_user_meta( $u, 'sm_social_google', true ), 'confirmed e-mail: linked to the account' );
+$fu = Social::find_user( 'google', array( 'sub' => 'x1', 'email' => 'other@example.test', 'verified' => true ) );
+sm_assert( $fu && (int) $fu->ID === (int) $u, 'found again by its Google identifier' );
+sm_assert( 0 === Social::import_photo( 'https://evil.example.com/a.jpg' ) && 0 === Social::import_photo( 'http://lh3.googleusercontent.com/a.jpg' ), 'photo only from Google or Facebook, in https' );
+wp_delete_user( $u );
+$dd = Social::data( null, array( 'ctx' => 'register' ) );
+sm_assert( array() === $dd['buttons'] && null === $dd['pending'], 'data: no button when turned off, no identity waiting' );
+null === $saved_social ? delete_option( Social::OPTION ) : update_option( Social::OPTION, $saved_social, false );
+
 sm_test_cleanup();
 
 $t = $GLOBALS['sm_t'];

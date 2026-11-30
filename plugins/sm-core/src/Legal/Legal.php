@@ -40,6 +40,7 @@ final class Legal {
 	public static function init() {
 		add_filter( 'sm_theme_data_legal', array( __CLASS__, 'data' ), 10, 2 );
 		add_action( 'admin_init', array( __CLASS__, 'seed' ) );
+		add_action( 'admin_init', array( __CLASS__, 'patch_social' ), 11 );
 		add_action( 'show_user_profile', array( __CLASS__, 'profile' ) );
 		add_action( 'edit_user_profile', array( __CLASS__, 'profile' ) );
 	}
@@ -140,6 +141,57 @@ final class Legal {
 	public static function default_text( $key, $lang ) {
 		$file = SM_CORE_DIR . '/data/legal/' . $key . '-' . $lang . '.md';
 		return is_readable( $file ) ? trim( (string) file_get_contents( $file ) ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+	}
+
+	/**
+	 * 0.11.0: add the two lines about the sign-in with Google or Facebook to a
+	 * privacy policy already written in the page (once; a text that already
+	 * names Google, or without the expected lines, is left as it is).
+	 */
+	public static function patch_social() {
+		$done = (array) get_option( 'sm_legal_patches', array() );
+		$id   = self::page_id( 'privacy' );
+		if ( ! empty( $done['social'] ) || ! $id ) {
+			return 0;
+		}
+		$anchors = array(
+			'fr' => array( '- **Compte** :', '- **Les autorités**' ),
+			'ar' => array( '- **الحساب**:', '- **السلطات**' ),
+			'en' => array( '- **Account**:', '- **The authorities**' ),
+		);
+		$texts = self::texts( 'privacy' );
+		$n     = 0;
+		foreach ( self::LANGS as $l ) {
+			$text = $texts[ $l ];
+			$add  = array_values( preg_grep( '/Google/', explode( "\n", self::default_text( 'privacy', $l ) ) ) );
+			if ( '' === $text || false !== strpos( $text, 'Google' ) || count( $add ) < 2 ) {
+				continue;
+			}
+			$lines = explode( "\n", $text );
+			$out   = array();
+			$put   = array( false, false );
+			foreach ( $lines as $line ) {
+				if ( ! $put[1] && 0 === strpos( $line, $anchors[ $l ][1] ) ) {
+					$out[]  = $add[1];
+					$put[1] = true;
+				}
+				$out[] = $line;
+				if ( ! $put[0] && 0 === strpos( $line, $anchors[ $l ][0] ) ) {
+					$out[]  = $add[0];
+					$put[0] = true;
+				}
+			}
+			if ( $put[0] && $put[1] ) {
+				$texts[ $l ] = implode( "\n", $out );
+				++$n;
+			}
+		}
+		if ( $n ) {
+			self::save_texts( $id, $texts );
+		}
+		$done['social'] = 1;
+		update_option( 'sm_legal_patches', $done, false );
+		return $n;
 	}
 
 	/** Write the shipped texts once into each page (never over a text). */

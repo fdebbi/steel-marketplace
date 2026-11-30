@@ -163,20 +163,20 @@ msgstr "أدخل اسم المؤسسة أو المكتب (من 2 إلى 120 حر
 msgid "Enter a valid phone number."
 msgstr "أدخل رقم هاتف صحيحا."
 
-#: src/Accounts/CompanyForms.php:41 src/Accounts/Registration.php:158
+#: src/Accounts/CompanyForms.php:41 src/Accounts/Registration.php:164
 #: src/Rest/Api.php:196
 msgid "Choose your wilaya."
 msgstr "اختر ولايتك."
 
-#: src/Accounts/CompanyForms.php:45 src/Accounts/Registration.php:170
+#: src/Accounts/CompanyForms.php:45 src/Accounts/Registration.php:180
 msgid "Enter a valid e-mail address."
 msgstr "أدخل بريدا إلكترونيا صحيحا."
 
-#: src/Accounts/CompanyForms.php:57 src/Accounts/Registration.php:139
+#: src/Accounts/CompanyForms.php:57 src/Accounts/Registration.php:145
 msgid "Choose at least one type of company."
 msgstr "اختر نوع شركة واحدا على الأقل."
 
-#: src/Accounts/CompanyForms.php:57 src/Accounts/Registration.php:139
+#: src/Accounts/CompanyForms.php:57 src/Accounts/Registration.php:145
 msgid "Choose at least one trade."
 msgstr "اختر مهنة واحدة على الأقل."
 
@@ -184,19 +184,19 @@ msgstr "اختر مهنة واحدة على الأقل."
 msgid "Company profile saved."
 msgstr "تم حفظ ملف المؤسسة."
 
-#: src/Accounts/CompanyForms.php:118 src/Accounts/Registration.php:153
+#: src/Accounts/CompanyForms.php:118 src/Accounts/Registration.php:159
 msgid "Enter your full name."
 msgstr "أدخل اسمك الكامل."
 
-#: src/Accounts/CompanyForms.php:131
+#: src/Accounts/CompanyForms.php:132
 msgid "Your current password is not correct."
 msgstr "كلمة المرور الحالية غير صحيحة."
 
-#: src/Accounts/CompanyForms.php:133 src/Accounts/Registration.php:178
+#: src/Accounts/CompanyForms.php:134 src/Accounts/Registration.php:188
 msgid "The password must have at least 10 characters."
 msgstr "يجب أن تتكون كلمة المرور من 10 أحرف على الأقل."
 
-#: src/Accounts/CompanyForms.php:151
+#: src/Accounts/CompanyForms.php:153
 msgid "Settings saved."
 msgstr "تم حفظ الإعدادات."
 
@@ -264,32 +264,82 @@ msgstr "طلبت رموزا كثيرة. أعد المحاولة بعد ساعة.
 msgid "Too many sign-ups from this connection. Try again in an hour."
 msgstr "تسجيلات كثيرة من هذا الاتصال. أعد المحاولة بعد ساعة."
 
-#: src/Accounts/Registration.php:49
+#: src/Accounts/Registration.php:50 src/Accounts/Registration.php:55
 msgid "Welcome! Your account is created."
 msgstr "مرحبا! تم إنشاء حسابك."
 
-#: src/Accounts/Registration.php:149
+#: src/Accounts/Registration.php:155
 msgid "Enter the company name (2 to 120 characters)."
 msgstr "أدخل اسم الشركة (من 2 إلى 120 حرفا)."
 
-#: src/Accounts/Registration.php:163
+#: src/Accounts/Registration.php:169
 msgid ""
 "Enter a valid Algerian mobile number (05, 06 or 07 followed by 8 digits)."
 msgstr "أدخل رقم هاتف نقال جزائري صحيحا (05 أو 06 أو 07 متبوعا بـ 8 أرقام)."
 
-#: src/Accounts/Registration.php:165
+#: src/Accounts/Registration.php:171
 msgid "This phone number is already used by another account."
 msgstr "هذا الرقم مستعمل في حساب آخر."
 
-#: src/Accounts/Registration.php:172
+#: src/Accounts/Registration.php:178
+msgid ""
+"An account already exists with this e-mail. Sign in with your password."
+msgstr "يوجد حساب بهذا البريد الإلكتروني. سجّل الدخول بكلمة المرور."
+
+#: src/Accounts/Registration.php:182
 msgid ""
 "An account already exists with this e-mail. Sign in or reset your password."
 msgstr ""
 "يوجد حساب بهذا البريد الإلكتروني. سجّل الدخول أو أعد تعيين كلمة المرور."
 
-#: src/Accounts/Registration.php:182
+#: src/Accounts/Registration.php:192
 msgid "Tick the box to accept the terms and the privacy policy."
 msgstr "حدّد الخانة للموافقة على الشروط وسياسة الخصوصية."
+
+#: src/Accounts/Social.php:192
+msgid "This sign-in method is not available for the moment."
+msgstr "طريقة الدخول هذه غير متاحة حاليًا."
+
+#: src/Accounts/Social.php:200
+msgid "Fill in and save the two keys first."
+msgstr "املأ المفتاحين واحفظهما أولًا."
+
+#: src/Accounts/Social.php:260
+msgid "The sign-in expired. Try again."
+msgstr "انتهت صلاحية عملية الدخول. أعد المحاولة."
+
+#. translators: %s: Google or Facebook.
+#: src/Accounts/Social.php:265
+msgid "Sign-in with %s was cancelled."
+msgstr "أُلغي الدخول باستخدام %s."
+
+#. translators: %s: Google or Facebook.
+#: src/Accounts/Social.php:273
+msgid "Sign-in with %s did not work. Try again, or use your e-mail."
+msgstr "لم ينجح الدخول باستخدام %s. أعد المحاولة أو استعمل بريدك الإلكتروني."
+
+#. translators: 1: Google or Facebook, 2: e-mail address.
+#: src/Accounts/Social.php:280
+msgid ""
+"The keys of %1$s work: account received (%2$s). No account was created."
+msgstr "مفاتيح %1$s تعمل: تم استلام الحساب (%2$s). لم يُنشأ أي حساب."
+
+#: src/Accounts/Social.php:498
+msgid "This account is suspended. Write to the platform for details."
+msgstr "هذا الحساب معلّق. راسل المنصة لمعرفة التفاصيل."
+
+#. translators: %s: Google or Facebook.
+#: src/Accounts/Social.php:510
+msgid ""
+"Your %s account does not give a confirmed e-mail address. Create your "
+"account with your e-mail."
+msgstr ""
+"حسابك في %s لا يقدّم بريدًا إلكترونيًا مؤكدًا. أنشئ حسابك باستخدام بريدك "
+"الإلكتروني."
+
+#: src/Accounts/Social.php:516
+msgid "One more step: complete your account."
+msgstr "خطوة أخيرة: أكمل حسابك."
 
 #: src/Admin/Admin.php:44
 msgid "Overview"
@@ -582,70 +632,70 @@ msgstr "الفرنسية"
 msgid "Arabic"
 msgstr "العربية"
 
-#: src/Admin/Admin.php:349
+#: src/Admin/Admin.php:356
 msgid "Default language"
 msgstr "اللغة الافتراضية"
 
-#: src/Admin/Admin.php:353
+#: src/Admin/Admin.php:360
 msgid ""
 "Pages in the default language have no prefix; the other language uses /ar/ "
 "(or its code)."
 msgstr ""
 "صفحات اللغة الافتراضية بلا بادئة؛ وتستعمل اللغة الأخرى /ar/ (أو رمزها)."
 
-#: src/Admin/Admin.php:354
+#: src/Admin/Admin.php:361
 msgid "Verification code channel"
 msgstr "قناة رمز التحقق"
 
-#: src/Admin/Admin.php:354
+#: src/Admin/Admin.php:361
 msgid "SMS"
 msgstr "رسالة قصيرة"
 
-#: src/Admin/Admin.php:354
+#: src/Admin/Admin.php:361
 msgid "E-mail (no SMS gateway configured)"
 msgstr "البريد الإلكتروني (لا توجد بوابة رسائل قصيرة)"
 
-#: src/Admin/Admin.php:354
+#: src/Admin/Admin.php:361
 msgid ""
 "An SMS gateway is added by a connector plugin through the sm_sms_provider "
 "filter."
 msgstr "تُضاف بوابة الرسائل القصيرة بإضافة ربط عبر المرشح sm_sms_provider."
 
-#: src/Admin/Admin.php:356
+#: src/Admin/Admin.php:363
 msgid "Failed sign-ins before a 15-minute lock"
 msgstr "محاولات الدخول الفاشلة قبل حظر لمدة 15 دقيقة"
 
-#: src/Admin/Admin.php:357
+#: src/Admin/Admin.php:364
 msgid "Sign-ups per hour from one connection"
 msgstr "التسجيلات في الساعة من اتصال واحد"
 
-#: src/Admin/Admin.php:358
+#: src/Admin/Admin.php:365
 msgid "Enquiries per hour per account"
 msgstr "الاستفسارات في الساعة لكل حساب"
 
-#: src/Admin/Admin.php:363
+#: src/Admin/Admin.php:370
 msgid "Uninstall"
 msgstr "إلغاء التثبيت"
 
-#: src/Admin/Admin.php:363
+#: src/Admin/Admin.php:370
 msgid ""
 "Delete all platform data (companies, enquiries, logs) when the plugin is "
 "deleted"
 msgstr "حذف كل بيانات المنصة (المؤسسات، الاستفسارات، السجلات) عند حذف الإضافة"
 
 #. translators: %d: count.
-#: src/Admin/Admin.php:370 src/Admin/MailAdmin.php:350
+#: src/Admin/Admin.php:377 src/Admin/MailAdmin.php:350
 #: src/Admin/MailAdmin.php:384 src/Admin/MailAdmin.php:657
 #: src/Admin/MailAdmin.php:690
 msgid "Date"
 msgstr "التاريخ"
 
-#: src/Admin/Admin.php:370 src/Admin/MailAdmin.php:657
+#: src/Admin/Admin.php:377 src/Admin/MailAdmin.php:657
 #: src/Admin/MailAdmin.php:690
 msgid "Activity"
 msgstr "النشاط"
 
-#: src/Admin/Admin.php:370 src/Admin/MailAdmin.php:191
+#: src/Admin/Admin.php:377 src/Admin/MailAdmin.php:191
 msgid "User"
 msgstr "المستخدم"
 
@@ -1315,6 +1365,104 @@ msgstr "بواسطة"
 msgid "Action"
 msgstr "الإجراء"
 
+#: src/Admin/SocialAdmin.php:25
+msgid "General"
+msgstr "عام"
+
+#: src/Admin/SocialAdmin.php:26
+msgid "Google / Facebook sign-in"
+msgstr "الدخول عبر Google / Facebook"
+
+#: src/Admin/SocialAdmin.php:38
+msgid "Turned off"
+msgstr "معطّل"
+
+#: src/Admin/SocialAdmin.php:41
+msgid "Keys missing: the button is not shown"
+msgstr "المفاتيح ناقصة: الزر غير معروض"
+
+#. translators: %s: date.
+#: src/Admin/SocialAdmin.php:45
+msgid "Ready — tested on %s"
+msgstr "جاهز — اختُبر في %s"
+
+#: src/Admin/SocialAdmin.php:47
+msgid "Ready — not tested yet"
+msgstr "جاهز — لم يُختبر بعد"
+
+#: src/Admin/SocialAdmin.php:53
+msgid "Client ID"
+msgstr "معرّف العميل (Client ID)"
+
+#: src/Admin/SocialAdmin.php:53
+msgid "Client secret"
+msgstr "المفتاح السري (Client secret)"
+
+#: src/Admin/SocialAdmin.php:54
+msgid "App ID"
+msgstr "معرّف التطبيق (App ID)"
+
+#: src/Admin/SocialAdmin.php:54
+msgid "App secret"
+msgstr "المفتاح السري (App secret)"
+
+#: src/Admin/SocialAdmin.php:62
+msgid ""
+"Sign-up and sign-in in one click. A button is shown on the site only when it"
+" is turned on and its two keys are filled in. The person then completes the "
+"account (type, activities, wilaya, phone, terms)."
+msgstr ""
+"التسجيل والدخول بنقرة واحدة. لا يظهر الزر في الموقع إلا إذا كان مفعّلًا "
+"ومفتاحاه مملوءين. ثم يكمل الشخص حسابه (النوع، الأنشطة، الولاية، الهاتف، "
+"الشروط)."
+
+#. translators: %s: Google or Facebook.
+#: src/Admin/SocialAdmin.php:72
+msgid "Sign-up and sign-in with %s"
+msgstr "التسجيل والدخول باستخدام %s"
+
+#. translators: %s: Google or Facebook.
+#: src/Admin/SocialAdmin.php:72
+msgid "Turned on"
+msgstr "مفعّل"
+
+#: src/Admin/SocialAdmin.php:74
+msgid "(saved — type to replace)"
+msgstr "(محفوظ — اكتب لاستبداله)"
+
+#: src/Admin/SocialAdmin.php:75
+msgid "Kept encrypted; never shown again."
+msgstr "يُحفظ مشفّرًا ولا يُعرض مجددًا."
+
+#: src/Admin/SocialAdmin.php:77
+msgid "Delete the saved secret"
+msgstr "حذف المفتاح المحفوظ"
+
+#. translators: %s: Google Cloud Console or Meta for Developers.
+#: src/Admin/SocialAdmin.php:81
+msgid "Return address to copy in %s"
+msgstr "عنوان الرجوع الذي يُنسخ في %s"
+
+#. translators: %s: Google Cloud Console or Meta for Developers.
+#: src/Admin/SocialAdmin.php:81
+msgid "Copy"
+msgstr "نسخ"
+
+#: src/Admin/SocialAdmin.php:84
+msgid "Test"
+msgstr "اختبار"
+
+#: src/Admin/SocialAdmin.php:84
+msgid "Test the keys with my account"
+msgstr "اختبار المفاتيح بحسابي"
+
+#: src/Admin/SocialAdmin.php:84
+msgid ""
+"Opens the provider page, then comes back here with the result. No account is"
+" created or changed."
+msgstr ""
+"يفتح صفحة الخدمة ثم يعود إلى هنا بالنتيجة. لا يُنشأ أي حساب ولا يُعدَّل."
+
 #: src/Admin/Terms.php:49
 msgid "Company types"
 msgstr "أنواع الشركات"
@@ -1491,20 +1639,20 @@ msgstr "تم إرسال استفسارك. ستتواصل معك المؤسسة �
 msgid "Enquiry not found."
 msgstr "الاستفسار غير موجود."
 
-#: src/Legal/Legal.php:375
+#: src/Legal/Legal.php:435
 msgid "Terms and privacy policy"
 msgstr "الشروط وسياسة الخصوصية"
 
-#: src/Legal/Legal.php:375
+#: src/Legal/Legal.php:435
 msgid "Accepted"
 msgstr "تمت الموافقة"
 
 #. translators: 1: version of the texts, 2: date and time.
-#: src/Legal/Legal.php:378
+#: src/Legal/Legal.php:438
 msgid "Version %1$s, on %2$s"
 msgstr "الإصدار %1$s، بتاريخ %2$s"
 
-#: src/Legal/Legal.php:380
+#: src/Legal/Legal.php:440
 msgid "Not accepted yet (account created before the checkbox)."
 msgstr "لم تتم الموافقة بعد (حساب أُنشئ قبل خانة الموافقة)."
 
@@ -1660,7 +1808,7 @@ msgstr "(أُرسل إليك عبر رسالة قصيرة)"
 msgid "%1$s registered (%2$s, %3$s)"
 msgstr "سجّل %1$s (%2$s، %3$s)"
 
-#: src/Mail/Events.php:176
+#: src/Mail/Events.php:176 src/Mail/Events.php:203
 msgid "New registration: {entreprise}"
 msgstr "تسجيل جديد: {entreprise}"
 
@@ -1726,20 +1874,87 @@ msgstr ""
 "لم تنشئ حسابا؟ تجاهل هذه الرسالة.\n"
 "فريق {site}"
 
-#: src/Mail/Events.php:187
+#: src/Mail/Events.php:188
+msgid "New registration with Google or Facebook"
+msgstr "تسجيل جديد باستخدام Google أو Facebook"
+
+#. translators: 1: person, 2: company, 3: wilaya, 4: Google or Facebook.
+#: src/Mail/Events.php:200
+msgid "%1$s registered (%2$s, %3$s) with %4$s"
+msgstr "سجّل %1$s (%2$s، %3$s) باستخدام %4$s"
+
+#: src/Mail/Events.php:204
+msgid ""
+"A new account was created on {site} with {service}.\n"
+"\n"
+"Name: {nom}\n"
+"E-mail: {email}\n"
+"Phone: {telephone}\n"
+"Company: {entreprise}\n"
+"Wilaya: {wilaya}\n"
+"Account: {type}\n"
+"Activities: {activites}\n"
+"\n"
+"Open the company in the administration:\n"
+"{lien_admin_entreprise}"
+msgstr ""
+"أُنشئ حساب جديد على {site} باستخدام {service}.\n"
+"\n"
+"الاسم: {nom}\n"
+"البريد الإلكتروني: {email}\n"
+"الهاتف: {telephone}\n"
+"المؤسسة: {entreprise}\n"
+"الولاية: {wilaya}\n"
+"الحساب: {type}\n"
+"الأنشطة: {activites}\n"
+"\n"
+"فتح المؤسسة في لوحة الإدارة:\n"
+"{lien_admin_entreprise}"
+
+#: src/Mail/Events.php:207
+msgid "Welcome to {site}"
+msgstr "مرحبًا بك في {site}"
+
+#: src/Mail/Events.php:208
+msgid ""
+"Welcome to {site}, the steel marketplace of Algeria!\n"
+"\n"
+"Your account for {entreprise} is created with {service}: your address is already verified, there is no code to type. To sign in, use the button « Continue with {service} ».\n"
+"\n"
+"Open my account:\n"
+"{lien}\n"
+"\n"
+"Next, complete your page (logo, presentation, location), publish your listings and services, and send your documents to get the \"verified\" badge.\n"
+"\n"
+"You did not create an account? Write to us by answering this e-mail.\n"
+"The {site} team"
+msgstr ""
+"مرحبًا بك في {site}، سوق الفولاذ في الجزائر!\n"
+"\n"
+"أُنشئ حسابك {entreprise} باستخدام {service}: عنوانك موثّق مسبقًا، ولا رمز تكتبه. لتسجيل الدخول، استعمل زر « المتابعة باستخدام {service} ».\n"
+"\n"
+"فتح حسابي:\n"
+"{lien}\n"
+"\n"
+"بعد ذلك، أكمل صفحتك (الشعار، التقديم، الموقع)، وانشر إعلاناتك وخدماتك، وأرسل وثائقك للحصول على شارة «موثّق».\n"
+"\n"
+"لم تنشئ حسابًا؟ راسلنا بالرد على هذا البريد.\n"
+"فريق {site}"
+
+#: src/Mail/Events.php:214
 msgid "Documents sent for verification"
 msgstr "وثائق مرسلة للتوثيق"
 
 #. translators: %s: company.
-#: src/Mail/Events.php:194
+#: src/Mail/Events.php:221
 msgid "%s sent documents for verification"
 msgstr "أرسلت %s وثائقها للتوثيق"
 
-#: src/Mail/Events.php:197
+#: src/Mail/Events.php:224
 msgid "Verification to review: {entreprise}"
 msgstr "توثيق للمراجعة: {entreprise}"
 
-#: src/Mail/Events.php:198
+#: src/Mail/Events.php:225
 msgid ""
 "{entreprise} ({wilaya}) sent its documents for verification.\n"
 "\n"
@@ -1755,11 +1970,11 @@ msgstr ""
 "مراجعة الوثائق:\n"
 "{lien_admin}"
 
-#: src/Mail/Events.php:201
+#: src/Mail/Events.php:228
 msgid "We received your documents"
 msgstr "استلمنا وثائقك"
 
-#: src/Mail/Events.php:202
+#: src/Mail/Events.php:229
 msgid ""
 "We received the documents of {entreprise}. The platform team checks them and you will be told of the result.\n"
 "\n"
@@ -1775,20 +1990,20 @@ msgstr ""
 "\n"
 "فريق {site}"
 
-#: src/Mail/Events.php:208
+#: src/Mail/Events.php:235
 msgid "Phone or e-mail confirmed"
 msgstr "تأكيد الهاتف أو البريد"
 
 #. translators: %s: company.
-#: src/Mail/Events.php:214
+#: src/Mail/Events.php:241
 msgid "%s confirmed its phone or e-mail"
 msgstr "أكّدت %s هاتفها أو بريدها"
 
-#: src/Mail/Events.php:217
+#: src/Mail/Events.php:244
 msgid "Contact confirmed: {entreprise}"
 msgstr "تأكيد الاتصال: {entreprise}"
 
-#: src/Mail/Events.php:218
+#: src/Mail/Events.php:245
 msgid ""
 "{entreprise} ({wilaya}) confirmed its phone or e-mail.\n"
 "\n"
@@ -1802,20 +2017,20 @@ msgstr ""
 "\n"
 "{lien_admin_entreprise}"
 
-#: src/Mail/Events.php:224
+#: src/Mail/Events.php:251
 msgid "Enquiry sent to a company"
 msgstr "استفسار مرسل إلى مؤسسة"
 
 #. translators: 1: sender, 2: company.
-#: src/Mail/Events.php:232
+#: src/Mail/Events.php:259
 msgid "%1$s sent an enquiry to %2$s"
 msgstr "أرسل %1$s استفسارًا إلى %2$s"
 
-#: src/Mail/Events.php:235
+#: src/Mail/Events.php:262
 msgid "Enquiry to {destinataire}"
 msgstr "استفسار إلى {destinataire}"
 
-#: src/Mail/Events.php:236
+#: src/Mail/Events.php:263
 msgid ""
 "{nom} ({email}, {telephone}) sent an enquiry to {destinataire}.\n"
 "\n"
@@ -1829,11 +2044,11 @@ msgstr ""
 "\n"
 "{message}"
 
-#: src/Mail/Events.php:239
+#: src/Mail/Events.php:266
 msgid "Your enquiry was sent to {destinataire}"
 msgstr "تم إرسال استفسارك إلى {destinataire}"
 
-#: src/Mail/Events.php:240
+#: src/Mail/Events.php:267
 msgid ""
 "Your enquiry \"{sujet}\" was sent to {destinataire}. The company answers you directly by phone or e-mail.\n"
 "\n"
@@ -1843,20 +2058,20 @@ msgstr ""
 "\n"
 "فريق {site}"
 
-#: src/Mail/Events.php:246
+#: src/Mail/Events.php:273
 msgid "Contact form message"
 msgstr "رسالة نموذج الاتصال"
 
 #. translators: 1: person, 2: subject.
-#: src/Mail/Events.php:260
+#: src/Mail/Events.php:287
 msgid "%1$s wrote through the contact form: %2$s"
 msgstr "كتب %1$s عبر نموذج الاتصال: %2$s"
 
-#: src/Mail/Events.php:263
+#: src/Mail/Events.php:290
 msgid "Contact: {sujet}"
 msgstr "اتصال: {sujet}"
 
-#: src/Mail/Events.php:264
+#: src/Mail/Events.php:291
 msgid ""
 "Message from the contact form of {site}.\n"
 "\n"
@@ -1880,11 +2095,11 @@ msgstr ""
 "\n"
 "رُدّ على هذا البريد للرد على {nom}."
 
-#: src/Mail/Events.php:267
+#: src/Mail/Events.php:294
 msgid "We received your message"
 msgstr "استلمنا رسالتك"
 
-#: src/Mail/Events.php:268
+#: src/Mail/Events.php:295
 msgid ""
 "Thank you for your message \"{sujet}\". The {site} team answers you as soon as possible.\n"
 "\n"
@@ -1894,20 +2109,20 @@ msgstr ""
 "\n"
 "فريق {site}"
 
-#: src/Mail/Events.php:274
+#: src/Mail/Events.php:301
 msgid "Sign-in blocked after failed attempts"
 msgstr "حظر الدخول بعد محاولات فاشلة"
 
 #. translators: 1: login, 2: IP.
-#: src/Mail/Events.php:280
+#: src/Mail/Events.php:307
 msgid "Sign-in blocked for %1$s (IP %2$s)"
 msgstr "حظر الدخول لـ %1$s (IP %2$s)"
 
-#: src/Mail/Events.php:283
+#: src/Mail/Events.php:310
 msgid "Security: sign-in blocked"
 msgstr "الأمان: حظر تسجيل الدخول"
 
-#: src/Mail/Events.php:284
+#: src/Mail/Events.php:311
 msgid ""
 "Too many failed sign-ins: the account \"{identifiant}\" is blocked for a while.\n"
 "\n"

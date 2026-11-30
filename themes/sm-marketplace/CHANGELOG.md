@@ -1,5 +1,12 @@
 # Changelog — sm-marketplace
 
+## 0.65.0 — 2026-11-30 (avec sm-core 0.11.0, sm-engineering 0.8.2)
+
+- Boutons « Continuer avec Google » et « Continuer avec Facebook » (logos officiels) au-dessus des formulaires de connexion, d'inscription et de candidature d'ingénieur, puis « ou avec votre e-mail » ; aucun bouton quand ils sont désactivés (`sm_social_buttons()`).
+- Retour du service : la page d'inscription devient « Complétez votre compte » (identité avec « Adresse vérifiée par … », « Pas vous ? », case « Utiliser cette photo comme photo de profil » cochée ; plus d'e-mail ni de mot de passe). Candidature d'ingénieur : identité, nom, prénom et e-mail remplis, étape « Conditions » sans mot de passe, dernière étape sans code.
+- Paramètres du compte : « Créer un mot de passe » (sans l'ancien) pour un compte fait avec Google ou Facebook.
+- `assets/css/44-social.css` ; brouillon de la candidature : un champ en lecture seule n'est plus restauré.
+
 ## 0.64.0 — 2026-11-27 (avec sm-seo 0.6.0)
 
 - Pied de page : un lien n'apparaît que si sa page existe et est publiée (`sm_theme_page_ready()`), au lieu d'un lien qui mènerait à l'accueil ; une colonne sans lien n'est pas affichée. Liens construits à partir d'une seule liste (19 liens, 3 colonnes). Le menu du haut n'est pas concerné.

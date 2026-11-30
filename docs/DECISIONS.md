@@ -589,3 +589,11 @@ Validé sur la maquette 0.37.
 - Une image de partage par langue (*SM → SEO*, choisie dans la médiathèque) pour les pages sans photo ; repli : image française puis logo ; annonces, entreprises et services gardent leur photo. Pas d'image par page (peu de gain).
 - Images validées (maquette v3) : logo officiel ReuSteel (« TRADE • REUSE • RECYCLE • BUILD », gardé tel quel aussi en arabe), fond noir, phrase de la page d'accueil dans chaque langue (« Nous donnons une nouvelle vie à l'acier… / …et transformons les ressources usagées en valeur et en opportunités durables. »), « une nouvelle vie » en vert du logo, 5 activités, reusteel.com ; arabe en miroir. JPEG < 300 Ko (WhatsApp).
 - Pied de page : un lien seulement si sa page est publiée ; une colonne vide disparaît. Le menu du haut n'est pas touché (risque de faire disparaître un menu entier). Rappel : vider le cache LiteSpeed après chaque mise à jour (cause du lien « Guides » vers l'accueil).
+
+## Inscription et connexion avec Google ou Facebook (2026-11-30)
+
+- Demandée avant les bons de commande et la facturation, pour faciliter l'inscription. Validé : 2e étape « Complétez votre compte » (type, activités, wilaya, téléphone, CGU) ; compte vérifié sans code (adresse confirmée par le service) ; compte existant avec le même e-mail confirmé : connexion directe et liaison ; ingénieurs : nom et e-mail préremplis, le reste du dossier inchangé ; photo du service proposée, modifiable ; Facebook livré en même temps que Google.
+- Remarque du client retenue : chaque bouton s'active ou se désactive dans l'administration ; il n'apparaît que s'il est activé **et** que ses clés sont remplies (jamais un bouton qui mène à une erreur).
+- Choix techniques : code propre dans SM Core (pas d'extension « Nextend » ou autre), droits demandés au minimum (nom, e-mail, photo), jamais de liaison sans e-mail confirmé, téléphone toujours obligatoire, adresse de retour sans préfixe de langue.
+- À faire par le client : projet Google Cloud (écran de consentement avec logo et liens CGU / confidentialité) et application Meta for Developers (validation de l'entreprise par Meta avant l'ouverture au public), puis coller les clés et tester depuis *SM → Réglages*.
+

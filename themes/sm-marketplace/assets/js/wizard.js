@@ -227,7 +227,7 @@
 
 	/* ---- Draft on this device (texts only) ------------------------------- */
 	var draftKey = cfg.draft + ( cfg.guest ? '' : '-again' ), saved = $( '[data-wz-saved]' ), timer;
-	var skip = function ( el ) { return ! el.name || 'file' === el.type || 'password' === el.type || /^_|^action$|^sm_|^redirect_to$/.test( el.name ); };
+	var skip = function ( el ) { return ! el.name || el.readOnly || 'file' === el.type || 'password' === el.type || /^_|^action$|^sm_|^redirect_to$/.test( el.name ); };
 	function save() {
 		clearTimeout( timer );
 		timer = setTimeout( function () {
@@ -276,7 +276,7 @@
 		r2.appendChild( line( [ deg, spe, fmt( t.years, val( 'experience' ) ) ] ) );
 		r2.appendChild( line( [ $$( '[data-wz-ms] input:checked' ).map( function ( b ) { return b.parentNode.textContent.trim(); } ).join( ', ' ) ] ) );
 		r3.appendChild( line( [ $$( '[data-wz-doc]' ).filter( function ( d ) { return ! d.hidden && d.classList.contains( 'is-done' ); } ).map( function ( d ) { return '✓ ' + $( 'strong', d ).firstChild.textContent.trim(); } ).join( ' · ' ) ] ) );
-		r4.appendChild( line( [ '✓ ' + ( pass ? $( 'label[for="w-pass"]' ).textContent : '' ), $( 'input[name="terms"]' ).checked ? '✓ ' + $( '.wz__check span' ).textContent.split( ' ' ).slice( 0, 3 ).join( ' ' ) + '…' : '' ] ) );
+		r4.appendChild( line( [ pass ? '✓ ' + $( 'label[for="w-pass"]' ).textContent : '', $( 'input[name="terms"]' ).checked ? '✓ ' + $( '.wz__check span' ).textContent.split( ' ' ).slice( 0, 3 ).join( ' ' ) + '…' : '' ] ) );
 	}
 	var otpBoxes = $$( '[data-wz-boxes] input' ), otpMsg = $( '[data-wz-otp-msg]' ), otpTo = $( '[data-wz-otp-to] span' ), resend = $( '[data-wz-resend]' );
 	var sentFor = '', wait = 0, tick, confirmed = '';

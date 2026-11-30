@@ -22,6 +22,7 @@ final class Plugin {
 		Routing\Routes::init();
 		Accounts\Auth::init();
 		Accounts\Registration::init();
+		Accounts\Social::init(); // 0.11.0
 		Accounts\PhoneVerification::init();
 		Accounts\CompanyForms::init();
 		Support\Forms::init();
@@ -41,6 +42,7 @@ final class Plugin {
 
 		if ( is_admin() ) {
 			Admin\Admin::init();
+			Admin\SocialAdmin::init(); // 0.11.0
 			Admin\Terms::init();
 			Admin\MailAdmin::init();
 			Admin\LegalAdmin::init(); // 0.10.0

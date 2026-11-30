@@ -31,13 +31,22 @@ $lang = sm_theme_old( 'language', $account['language'] ?? sm_theme_current_langu
 			</div>
 		</fieldset>
 	</section>
+	<?php $sm_nopass = ! empty( sm_social( 'login' )['nopass'] ); // 0.65.0: account made with Google or Facebook. ?>
 	<section class="sm-panel">
-		<h2 class="sm-panel__title"><?php esc_html_e( 'Change password', 'sm-marketplace' ); ?></h2>
+		<h2 class="sm-panel__title"><?php echo esc_html( $sm_nopass ? __( 'Create a password', 'sm-marketplace' ) : __( 'Change password', 'sm-marketplace' ) ); ?></h2>
+		<?php if ( $sm_nopass ) : ?>
+			<p class="sm-help"><?php esc_html_e( 'Your account was created with Google or Facebook. You can also create a password to sign in with your e-mail or your phone.', 'sm-marketplace' ); ?></p>
+			<div class="sm-field">
+				<div><label for="s-new"><?php esc_html_e( 'New password', 'sm-marketplace' ); ?></label><input id="s-new" name="new_password" type="password" autocomplete="new-password" minlength="10" dir="ltr"<?php sm_theme_aria( 'new_password' ); ?>><?php sm_theme_error( 'new_password' ); ?></div>
+			</div>
+			<p class="sm-help"><?php esc_html_e( 'At least 10 characters. Leave empty to keep signing in with Google or Facebook only.', 'sm-marketplace' ); ?></p>
+		<?php else : ?>
 		<div class="sm-field sm-field--row">
 			<div><label for="s-cur"><?php esc_html_e( 'Current password', 'sm-marketplace' ); ?></label><input id="s-cur" name="current_password" type="password" autocomplete="current-password" dir="ltr"<?php sm_theme_aria( 'current_password' ); ?>><?php sm_theme_error( 'current_password' ); ?></div>
 			<div><label for="s-new"><?php esc_html_e( 'New password', 'sm-marketplace' ); ?></label><input id="s-new" name="new_password" type="password" autocomplete="new-password" minlength="10" dir="ltr"<?php sm_theme_aria( 'new_password' ); ?>><?php sm_theme_error( 'new_password' ); ?></div>
 		</div>
 		<p class="sm-help"><?php esc_html_e( 'Leave empty to keep your current password. At least 10 characters.', 'sm-marketplace' ); ?></p>
+		<?php endif; ?>
 	</section>
 	<div class="sm-stepper__nav">
 		<button class="sm-btn sm-btn--accent" type="submit"><?php sm_icon( 'check' ); ?><?php esc_html_e( 'Save', 'sm-marketplace' ); ?></button>

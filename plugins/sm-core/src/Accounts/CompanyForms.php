@@ -127,7 +127,8 @@ final class CompanyForms {
 		$new_pw     = isset( $_POST['new_password'] ) ? (string) wp_unslash( $_POST['new_password'] ) : '';
 		// phpcs:enable
 		if ( '' !== $new_pw ) {
-			if ( ! wp_check_password( $current_pw, $user->user_pass, $user_id ) ) {
+			// 0.11.0: an account made with Google or Facebook creates its first password without the current one.
+			if ( ! Social::no_password( $user_id ) && ! wp_check_password( $current_pw, $user->user_pass, $user_id ) ) {
 				$errors['current_password'] = __( 'Your current password is not correct.', 'sm-core' );
 			} elseif ( strlen( $new_pw ) < 10 ) {
 				$errors['new_password'] = __( 'The password must have at least 10 characters.', 'sm-core' );
@@ -142,6 +143,7 @@ final class CompanyForms {
 		Language::remember( $lang );
 		if ( '' !== $new_pw ) {
 			wp_set_password( $new_pw, $user_id );
+			delete_user_meta( $user_id, Social::NOPASS );
 			wp_set_auth_cookie( $user_id, true, is_ssl() );
 			AuditLog::add( 'auth.password_changed', 'user', $user_id, array(), $user_id );
 		}

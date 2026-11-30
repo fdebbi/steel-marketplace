@@ -83,12 +83,14 @@ if ( empty( $d['open'] ) ) {
 }
 
 $guest = 'guest' === $state;
+$soc   = $guest ? sm_social( 'engineer' ) : array( 'buttons' => array(), 'pending' => null );
+$sp    = $soc['pending']; // 0.65.0: identity received from Google or Facebook.
 $v     = (array) $d['values'];
 $old   = static fn( $k, $def = '' ) => sm_theme_old( $k, $v[ $k ] ?? $def );
 $bet   = 'bet' === (string) $old( 'partner_type', 'independent' );
 $specs = array_map( 'strval', (array) sm_theme_old( 'specialties', $v['specialties'] ?? array() ) );
 $steps = $guest
-	? array( 1 => __( 'Personal information', 'sm-marketplace' ), 2 => __( 'Professional information', 'sm-marketplace' ), 3 => __( 'Documents', 'sm-marketplace' ), 4 => __( 'Password and terms', 'sm-marketplace' ), 5 => __( 'Verification', 'sm-marketplace' ) )
+	? array( 1 => __( 'Personal information', 'sm-marketplace' ), 2 => __( 'Professional information', 'sm-marketplace' ), 3 => __( 'Documents', 'sm-marketplace' ), 4 => $sp ? __( 'Terms', 'sm-marketplace' ) : __( 'Password and terms', 'sm-marketplace' ), 5 => $sp ? __( 'Check', 'sm-marketplace' ) : __( 'Verification', 'sm-marketplace' ) )
 	: array( 2 => __( 'Professional information', 'sm-marketplace' ), 3 => __( 'Documents', 'sm-marketplace' ), 4 => __( 'Terms', 'sm-marketplace' ) );
 $total = count( $steps );
 $req   = static fn() => '<span class="wz__req" aria-hidden="true">*</span>';
@@ -161,9 +163,16 @@ $cfg   = array(
 			<section class="wz__panel" data-wz-step="1" aria-labelledby="wz-h1">
 				<h2 class="wz__h" id="wz-h1"><?php esc_html_e( 'Your personal information', 'sm-marketplace' ); ?></h2>
 				<p class="wz__lead"><?php esc_html_e( 'It is used to create your account and to reach you. It is never shown to clients.', 'sm-marketplace' ); ?> <?php esc_html_e( 'Already a partner?', 'sm-marketplace' ); ?> <a href="<?php echo esc_url( sm_page_url( 'login' ) ); ?>"><?php esc_html_e( 'Sign in', 'sm-marketplace' ); ?></a></p>
+				<?php
+				if ( $sp ) {
+					sm_social_identity( $sp, false );
+				} else {
+					sm_social_buttons( 'engineer' );
+				}
+				?>
 				<div class="wz__grid">
-					<div><label class="l" for="w-last"><?php esc_html_e( 'Last name', 'sm-marketplace' ); ?></label><input class="i" id="w-last" name="last_name" autocomplete="family-name" dir="auto" required maxlength="60" value="<?php echo esc_attr( sm_theme_old( 'last_name', $d['last_name'] ) ); ?>"<?php sm_theme_aria( 'last_name' ); ?>><?php sm_theme_error( 'last_name' ); ?></div>
-					<div><label class="l" for="w-first"><?php esc_html_e( 'First name', 'sm-marketplace' ); ?></label><input class="i" id="w-first" name="first_name" autocomplete="given-name" dir="auto" required maxlength="60" value="<?php echo esc_attr( sm_theme_old( 'first_name', $d['first_name'] ) ); ?>"<?php sm_theme_aria( 'first_name' ); ?>><?php sm_theme_error( 'first_name' ); ?></div>
+					<div><label class="l" for="w-last"><?php esc_html_e( 'Last name', 'sm-marketplace' ); ?></label><input class="i" id="w-last" name="last_name" autocomplete="family-name" dir="auto" required maxlength="60" value="<?php echo esc_attr( sm_theme_old( 'last_name', $sp ? $sp['last'] : $d['last_name'] ) ); ?>"<?php sm_theme_aria( 'last_name' ); ?>><?php sm_theme_error( 'last_name' ); ?></div>
+					<div><label class="l" for="w-first"><?php esc_html_e( 'First name', 'sm-marketplace' ); ?></label><input class="i" id="w-first" name="first_name" autocomplete="given-name" dir="auto" required maxlength="60" value="<?php echo esc_attr( sm_theme_old( 'first_name', $sp ? $sp['first'] : $d['first_name'] ) ); ?>"<?php sm_theme_aria( 'first_name' ); ?>><?php sm_theme_error( 'first_name' ); ?></div>
 					<div><label class="l" for="w-phone"><?php esc_html_e( 'Mobile phone', 'sm-marketplace' ); ?></label><input class="i" id="w-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05 / 06 / 07 …" required data-wz-phone value="<?php echo esc_attr( sm_theme_old( 'phone' ) ); ?>"<?php sm_theme_aria( 'phone' ); ?>><?php sm_theme_error( 'phone' ); ?></div>
 					<div>
 						<label class="l" for="w-wilaya"><?php esc_html_e( 'Wilaya', 'sm-marketplace' ); ?></label>
@@ -173,7 +182,11 @@ $cfg   = array(
 						</select>
 						<?php sm_theme_error( 'wilaya' ); ?>
 					</div>
+					<?php if ( $sp ) : ?>
+					<div class="full"><label class="l" for="w-email"><?php esc_html_e( 'Email', 'sm-marketplace' ); ?></label><input class="i" id="w-email" name="email" type="email" dir="ltr" readonly value="<?php echo esc_attr( $sp['email'] ); ?>"><?php sm_theme_error( 'email' ); ?></div>
+					<?php else : ?>
 					<div class="full"><label class="l" for="w-email"><?php esc_html_e( 'Email', 'sm-marketplace' ); ?></label><input class="i" id="w-email" name="email" type="email" autocomplete="email" dir="ltr" required value="<?php echo esc_attr( sm_theme_old( 'email' ) ); ?>"<?php sm_theme_aria( 'email' ); ?>><p class="hint"><?php esc_html_e( 'A verification code is sent to it at the last step.', 'sm-marketplace' ); ?></p><?php sm_theme_error( 'email' ); ?></div>
+					<?php endif; ?>
 				</div>
 			</section>
 			<?php endif; ?>
@@ -261,9 +274,9 @@ $cfg   = array(
 			</section>
 
 			<section class="wz__panel" data-wz-step="4" aria-labelledby="wz-h4">
-				<h2 class="wz__h" id="wz-h4"><?php echo esc_html( $guest ? __( 'Password and terms', 'sm-marketplace' ) : __( 'Terms', 'sm-marketplace' ) ); ?></h2>
-				<p class="wz__lead"><?php echo esc_html( $guest ? __( 'Last step before the check of your e-mail address.', 'sm-marketplace' ) : __( 'Accept the rules, then send your application again.', 'sm-marketplace' ) ); ?></p>
-				<?php if ( $guest ) : ?>
+				<h2 class="wz__h" id="wz-h4"><?php echo esc_html( $guest && ! $sp ? __( 'Password and terms', 'sm-marketplace' ) : __( 'Terms', 'sm-marketplace' ) ); ?></h2>
+				<p class="wz__lead"><?php echo esc_html( $guest && ! $sp ? __( 'Last step before the check of your e-mail address.', 'sm-marketplace' ) : ( $sp ? __( 'Accept the rules, then check your application.', 'sm-marketplace' ) : __( 'Accept the rules, then send your application again.', 'sm-marketplace' ) ) ); ?></p>
+				<?php if ( $guest && ! $sp ) : ?>
 					<div class="wz__grid">
 						<div>
 							<label class="l" for="w-pass"><?php esc_html_e( 'Password', 'sm-marketplace' ); ?></label>
@@ -299,13 +312,14 @@ $cfg   = array(
 			<?php if ( $guest ) : ?>
 			<section class="wz__panel" data-wz-step="5" aria-labelledby="wz-h5">
 				<h2 class="wz__h" id="wz-h5"><?php esc_html_e( 'Check and confirm', 'sm-marketplace' ); ?></h2>
-				<p class="wz__lead"><?php esc_html_e( 'Read your application again, then type the code sent to your e-mail address.', 'sm-marketplace' ); ?></p>
+				<p class="wz__lead"><?php echo esc_html( $sp ? __( 'Read your application again, then send it.', 'sm-marketplace' ) : __( 'Read your application again, then type the code sent to your e-mail address.', 'sm-marketplace' ) ); ?></p>
 				<div class="wz__recap">
 					<div class="wz__card"><h3><?php esc_html_e( 'Personal', 'sm-marketplace' ); ?> <button type="button" data-wz-go="1"><?php esc_html_e( 'Edit', 'sm-marketplace' ); ?></button></h3><div data-wz-recap="1"></div></div>
 					<div class="wz__card"><h3><?php esc_html_e( 'Professional', 'sm-marketplace' ); ?> <button type="button" data-wz-go="2"><?php esc_html_e( 'Edit', 'sm-marketplace' ); ?></button></h3><div data-wz-recap="2"></div></div>
 					<div class="wz__card"><h3><?php esc_html_e( 'Documents', 'sm-marketplace' ); ?> <button type="button" data-wz-go="3"><?php esc_html_e( 'Edit', 'sm-marketplace' ); ?></button></h3><div data-wz-recap="3"></div></div>
 					<div class="wz__card"><h3><?php esc_html_e( 'Account', 'sm-marketplace' ); ?> <button type="button" data-wz-go="4"><?php esc_html_e( 'Edit', 'sm-marketplace' ); ?></button></h3><div data-wz-recap="4"></div></div>
 				</div>
+				<?php if ( ! $sp ) : ?>
 				<div class="wz__otp">
 					<p data-wz-otp-to><?php sm_icon( 'mail' ); ?> <span></span></p>
 					<div class="wz__boxes" dir="ltr" data-wz-boxes>
@@ -314,6 +328,7 @@ $cfg   = array(
 					<p class="wz__otp-msg" role="alert" data-wz-otp-msg><?php sm_theme_error( 'email_code' ); ?></p>
 					<p class="wz__resend"><?php esc_html_e( 'Not received? Check your spam folder.', 'sm-marketplace' ); ?> <button type="button" class="sm-link" data-wz-resend disabled></button></p>
 				</div>
+				<?php endif; ?>
 			</section>
 			<?php endif; ?>
 		</div>

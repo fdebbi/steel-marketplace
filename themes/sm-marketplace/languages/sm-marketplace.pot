@@ -2,14 +2,14 @@
 # This file is distributed under the Proprietary.
 msgid ""
 msgstr ""
-"Project-Id-Version: SM Marketplace 0.64.0\n"
+"Project-Id-Version: SM Marketplace 0.65.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sm-marketplace\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T12:36:01+00:00\n"
+"POT-Creation-Date: 2026-11-30T08:07:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: sm-marketplace\n"
@@ -222,7 +222,7 @@ msgstr ""
 #: template-parts/components/enquiry-form.php:46
 #: template-parts/components/rfq-single.php:158
 #: template-parts/drawer-foot.php:17
-#: templates/auth-login.php:40
+#: templates/auth-login.php:41
 #: templates/company-profile.php:312
 #: templates/dashboard.php:47
 #: templates/mission-request.php:45
@@ -291,7 +291,7 @@ msgstr ""
 #: footer.php:83
 #: templates/dashboard.php:87
 #: templates/dashboard.php:166
-#: templates/engineer-apply.php:307
+#: templates/engineer-apply.php:320
 msgid "Account"
 msgstr ""
 
@@ -356,9 +356,9 @@ msgid "View all listings"
 msgstr ""
 
 #: inc/assets.php:67
-#: templates/auth-login.php:32
-#: templates/auth-register.php:92
-#: templates/engineer-apply.php:272
+#: templates/auth-login.php:33
+#: templates/auth-register.php:104
+#: templates/engineer-apply.php:285
 msgid "Show"
 msgstr ""
 
@@ -421,7 +421,7 @@ msgstr ""
 #: template-parts/components/listing-place.php:82
 #: templates/company-profile.php:270
 #: templates/engineer-apply.php:38
-#: templates/engineer-apply.php:144
+#: templates/engineer-apply.php:146
 msgid "Close"
 msgstr ""
 
@@ -839,20 +839,20 @@ msgstr ""
 
 #: inc/template-tags.php:353
 #: template-parts/dashboard/company.php:41
-#: templates/auth-register.php:30
+#: templates/auth-register.php:33
 msgid "Company"
 msgstr ""
 
 #: inc/template-tags.php:354
-#: templates/auth-register.php:31
-#: templates/engineer-apply.php:305
+#: templates/auth-register.php:34
+#: templates/engineer-apply.php:318
 msgid "Professional"
 msgstr ""
 
 #: inc/template-tags.php:355
 #: inc/template-tags.php:358
 #: template-parts/dashboard/engineer-files.php:22
-#: templates/auth-register.php:32
+#: templates/auth-register.php:35
 msgid "Client"
 msgstr ""
 
@@ -1019,7 +1019,7 @@ msgid "Keep"
 msgstr ""
 
 #: inc/template-tags.php:618
-#: templates/engineer-apply.php:124
+#: templates/engineer-apply.php:126
 msgid "Replace"
 msgstr ""
 
@@ -1145,6 +1145,32 @@ msgstr ""
 #. translators: %s: link "Privacy policy".
 #: inc/template-tags.php:981
 msgid "Your data is only used to handle your request. See the %s."
+msgstr ""
+
+#. translators: %s: Google or Facebook.
+#: inc/template-tags.php:1028
+msgid "Continue with %s"
+msgstr ""
+
+#: inc/template-tags.php:1032
+msgid "or with your e-mail"
+msgstr ""
+
+#. translators: %s: Google or Facebook.
+#: inc/template-tags.php:1048
+msgid "Address verified by %s"
+msgstr ""
+
+#: inc/template-tags.php:1049
+msgid "Not you?"
+msgstr ""
+
+#: inc/template-tags.php:1051
+msgid "Use this photo as profile photo"
+msgstr ""
+
+#: inc/template-tags.php:1051
+msgid "You can change it at any time in your profile."
 msgstr ""
 
 #: index.php:21
@@ -1828,10 +1854,10 @@ msgstr ""
 #: template-parts/drawer-foot.php:16
 #: template-parts/header-actions.php:31
 #: templates/auth-login.php:17
-#: templates/auth-login.php:39
-#: templates/auth-register.php:101
+#: templates/auth-login.php:40
+#: templates/auth-register.php:122
 #: templates/company-profile.php:311
-#: templates/engineer-apply.php:163
+#: templates/engineer-apply.php:165
 #: templates/mission-request.php:40
 #: templates/single-service.php:130
 msgid "Sign in"
@@ -1880,7 +1906,7 @@ msgstr ""
 
 #: template-parts/components/ai-photo-tools.php:50
 #: template-parts/components/plan-card.php:82
-#: templates/engineer-apply.php:254
+#: templates/engineer-apply.php:267
 msgid "Choose"
 msgstr ""
 
@@ -2580,10 +2606,10 @@ msgstr ""
 #: template-parts/components/engineer-fields.php:49
 #: template-parts/components/engineer-fields.php:58
 #: template-parts/components/mission-request-form.php:412
-#: templates/auth-register.php:78
-#: templates/engineer-apply.php:171
-#: templates/engineer-apply.php:194
-#: templates/engineer-apply.php:203
+#: templates/auth-register.php:85
+#: templates/engineer-apply.php:180
+#: templates/engineer-apply.php:207
+#: templates/engineer-apply.php:216
 msgid "Select"
 msgstr ""
 
@@ -2774,8 +2800,8 @@ msgstr ""
 #: template-parts/dashboard/portfolio.php:66
 #: template-parts/dashboard/publish.php:184
 #: template-parts/directory.php:47
-#: templates/auth-register.php:76
-#: templates/engineer-apply.php:169
+#: templates/auth-register.php:83
+#: templates/engineer-apply.php:178
 #: templates/marketplace-engineers.php:93
 msgid "Wilaya"
 msgstr ""
@@ -3283,22 +3309,22 @@ msgid "Pagination"
 msgstr ""
 
 #: template-parts/components/engineer-fields.php:27
-#: templates/engineer-apply.php:184
+#: templates/engineer-apply.php:197
 msgid "You are"
 msgstr ""
 
 #: template-parts/components/engineer-fields.php:29
-#: templates/engineer-apply.php:185
+#: templates/engineer-apply.php:198
 msgid "Independent engineer"
 msgstr ""
 
 #: template-parts/components/engineer-fields.php:30
-#: templates/engineer-apply.php:186
+#: templates/engineer-apply.php:199
 msgid "Engineering office (BET)"
 msgstr ""
 
 #: template-parts/components/engineer-fields.php:35
-#: templates/engineer-apply.php:189
+#: templates/engineer-apply.php:202
 msgid "Name of the engineering office"
 msgstr ""
 
@@ -3307,27 +3333,27 @@ msgid "BET only"
 msgstr ""
 
 #: template-parts/components/engineer-fields.php:40
-#: templates/engineer-apply.php:190
+#: templates/engineer-apply.php:203
 msgid "Years of experience"
 msgstr ""
 
 #: template-parts/components/engineer-fields.php:47
-#: templates/engineer-apply.php:192
+#: templates/engineer-apply.php:205
 msgid "Professional title"
 msgstr ""
 
 #: template-parts/components/engineer-fields.php:52
-#: templates/engineer-apply.php:197
+#: templates/engineer-apply.php:210
 msgid "Specify your title"
 msgstr ""
 
 #: template-parts/components/engineer-fields.php:56
-#: templates/engineer-apply.php:201
+#: templates/engineer-apply.php:214
 msgid "Speciality"
 msgstr ""
 
 #: template-parts/components/engineer-fields.php:61
-#: templates/engineer-apply.php:206
+#: templates/engineer-apply.php:219
 msgid "Specify your speciality"
 msgstr ""
 
@@ -3345,7 +3371,7 @@ msgid "Experience and references"
 msgstr ""
 
 #: template-parts/components/engineer-fields.php:77
-#: templates/engineer-apply.php:222
+#: templates/engineer-apply.php:235
 msgid "Projects you designed or checked, software, standards (Eurocode 3, RPA, CCM 97)…"
 msgstr ""
 
@@ -3727,7 +3753,7 @@ msgstr ""
 #: template-parts/components/listing-product.php:240
 #: template-parts/components/stock-warehouse.php:83
 #: template-parts/dashboard/company.php:149
-#: template-parts/dashboard/settings.php:43
+#: template-parts/dashboard/settings.php:52
 #: templates/single-listing.php:154
 msgid "Save"
 msgstr ""
@@ -4519,9 +4545,9 @@ msgid "Let the platform choose"
 msgstr ""
 
 #: template-parts/components/mission-request-form.php:459
-#: templates/engineer-apply.php:91
-#: templates/engineer-apply.php:92
-#: templates/engineer-apply.php:306
+#: templates/engineer-apply.php:93
+#: templates/engineer-apply.php:94
+#: templates/engineer-apply.php:319
 msgid "Documents"
 msgstr ""
 
@@ -4682,10 +4708,10 @@ msgstr ""
 #: template-parts/dashboard/listings.php:52
 #: template-parts/dashboard/rfq.php:57
 #: template-parts/dashboard/services.php:58
-#: templates/engineer-apply.php:304
-#: templates/engineer-apply.php:305
-#: templates/engineer-apply.php:306
-#: templates/engineer-apply.php:307
+#: templates/engineer-apply.php:317
+#: templates/engineer-apply.php:318
+#: templates/engineer-apply.php:319
+#: templates/engineer-apply.php:320
 #: templates/single-service.php:88
 msgid "Edit"
 msgstr ""
@@ -4836,7 +4862,7 @@ msgstr ""
 #: template-parts/components/weight-calculator.php:127
 #: template-parts/components/weight-calculator.php:170
 #: template-parts/dashboard/publish.php:210
-#: templates/engineer-apply.php:325
+#: templates/engineer-apply.php:340
 #: templates/styleguide.php:35
 msgid "Continue"
 msgstr ""
@@ -6375,7 +6401,7 @@ msgstr ""
 #: template-parts/components/service-form.php:74
 #: templates/company-profile.php:62
 #: templates/company-profile.php:129
-#: templates/engineer-apply.php:222
+#: templates/engineer-apply.php:235
 msgid "Presentation"
 msgstr ""
 
@@ -7310,7 +7336,7 @@ msgid "Remove the image"
 msgstr ""
 
 #: template-parts/dashboard/company.php:56
-#: templates/auth-register.php:69
+#: templates/auth-register.php:76
 msgid "Company or trade name"
 msgstr ""
 
@@ -7336,13 +7362,13 @@ msgid "Professional title in Arabic"
 msgstr ""
 
 #: template-parts/dashboard/company.php:67
-#: templates/auth-register.php:55
+#: templates/auth-register.php:62
 msgid "Your trades"
 msgstr ""
 
 #: template-parts/dashboard/company.php:67
 #: template-parts/directory.php:60
-#: templates/auth-register.php:55
+#: templates/auth-register.php:62
 msgid "Type of company"
 msgstr ""
 
@@ -7439,7 +7465,7 @@ msgstr ""
 #: template-parts/dashboard/invoice.php:34
 #: template-parts/dashboard/order.php:28
 #: template-parts/dashboard/publish.php:208
-#: templates/engineer-apply.php:324
+#: templates/engineer-apply.php:339
 msgid "Back"
 msgstr ""
 
@@ -7530,7 +7556,7 @@ msgstr ""
 
 #: template-parts/dashboard/deal.php:147
 #: template-parts/dashboard/publish.php:42
-#: templates/engineer-apply.php:146
+#: templates/engineer-apply.php:148
 msgid "Steps"
 msgstr ""
 
@@ -7872,12 +7898,12 @@ msgid "JPG, PNG or WebP, 4 MB maximum."
 msgstr ""
 
 #: template-parts/dashboard/engineer-partner.php:79
-#: templates/engineer-apply.php:165
+#: templates/engineer-apply.php:174
 msgid "Last name"
 msgstr ""
 
 #: template-parts/dashboard/engineer-partner.php:80
-#: templates/engineer-apply.php:166
+#: templates/engineer-apply.php:175
 msgid "First name"
 msgstr ""
 
@@ -7891,8 +7917,8 @@ msgstr ""
 
 #: template-parts/dashboard/engineer-partner.php:95
 #: template-parts/dashboard/engineer-partner.php:98
-#: templates/auth-register.php:85
-#: templates/engineer-apply.php:167
+#: templates/auth-register.php:92
+#: templates/engineer-apply.php:176
 msgid "Mobile phone"
 msgstr ""
 
@@ -8887,7 +8913,7 @@ msgid "Sign in with a real account to change your settings."
 msgstr ""
 
 #: template-parts/dashboard/settings.php:22
-#: templates/auth-register.php:74
+#: templates/auth-register.php:81
 msgid "Full name"
 msgstr ""
 
@@ -8896,8 +8922,9 @@ msgid "To change your name, send a change request from your partner profile."
 msgstr ""
 
 #: template-parts/dashboard/settings.php:23
-#: templates/auth-register.php:86
-#: templates/engineer-apply.php:176
+#: templates/auth-register.php:94
+#: templates/engineer-apply.php:186
+#: templates/engineer-apply.php:188
 msgid "Email"
 msgstr ""
 
@@ -8905,19 +8932,32 @@ msgstr ""
 msgid "Language of the site and of your e-mails"
 msgstr ""
 
-#: template-parts/dashboard/settings.php:35
+#: template-parts/dashboard/settings.php:36
+msgid "Create a password"
+msgstr ""
+
+#: template-parts/dashboard/settings.php:36
 msgid "Change password"
 msgstr ""
 
-#: template-parts/dashboard/settings.php:37
-msgid "Current password"
-msgstr ""
-
 #: template-parts/dashboard/settings.php:38
-msgid "New password"
+msgid "Your account was created with Google or Facebook. You can also create a password to sign in with your e-mail or your phone."
 msgstr ""
 
 #: template-parts/dashboard/settings.php:40
+#: template-parts/dashboard/settings.php:46
+msgid "New password"
+msgstr ""
+
+#: template-parts/dashboard/settings.php:42
+msgid "At least 10 characters. Leave empty to keep signing in with Google or Facebook only."
+msgstr ""
+
+#: template-parts/dashboard/settings.php:45
+msgid "Current password"
+msgstr ""
+
+#: template-parts/dashboard/settings.php:48
 msgid "Leave empty to keep your current password. At least 10 characters."
 msgstr ""
 
@@ -9136,7 +9176,7 @@ msgid "I received the study — close the request"
 msgstr ""
 
 #: template-parts/dashboard/studies.php:183
-#: templates/engineer-apply.php:227
+#: templates/engineer-apply.php:240
 msgid "Your documents"
 msgstr ""
 
@@ -9293,7 +9333,7 @@ msgstr ""
 
 #: template-parts/directory.php:67
 #: templates/dashboard.php:169
-#: templates/engineer-apply.php:91
+#: templates/engineer-apply.php:93
 msgid "Verification"
 msgstr ""
 
@@ -9687,26 +9727,26 @@ msgstr ""
 msgid "Welcome back. Sign in with your email or phone number."
 msgstr ""
 
-#: templates/auth-login.php:24
+#: templates/auth-login.php:25
 #: templates/auth-lost.php:20
 msgid "Email or phone"
 msgstr ""
 
-#: templates/auth-login.php:29
-#: templates/auth-register.php:89
-#: templates/engineer-apply.php:269
+#: templates/auth-login.php:30
+#: templates/auth-register.php:101
+#: templates/engineer-apply.php:282
 msgid "Password"
 msgstr ""
 
-#: templates/auth-login.php:36
+#: templates/auth-login.php:37
 msgid "Remember me"
 msgstr ""
 
-#: templates/auth-login.php:37
+#: templates/auth-login.php:38
 msgid "Forgot password?"
 msgstr ""
 
-#: templates/auth-login.php:40
+#: templates/auth-login.php:41
 msgid "New on the platform?"
 msgstr ""
 
@@ -9734,65 +9774,78 @@ msgstr ""
 msgid "SM — Register"
 msgstr ""
 
-#: templates/auth-register.php:22
+#: templates/auth-register.php:25
+msgid "Complete your account"
+msgstr ""
+
+#: templates/auth-register.php:25
 msgid "Create your account"
 msgstr ""
 
-#: templates/auth-register.php:23
+#: templates/auth-register.php:26
+msgid "One more step: this information is used by your buyers and sellers."
+msgstr ""
+
+#: templates/auth-register.php:26
 msgid "Choose the kind of account that describes you. Every account can buy and sell."
 msgstr ""
 
-#: templates/auth-register.php:30
+#: templates/auth-register.php:33
 msgid "Steel construction, manufacturing, supply, recycling, dismantling. A public company page."
 msgstr ""
 
-#: templates/auth-register.php:31
+#: templates/auth-register.php:34
 msgid "Welder, erector, roofer, boilermaker… Publish your services and your completed projects."
 msgstr ""
 
-#: templates/auth-register.php:32
+#: templates/auth-register.php:35
 msgid "Private account: buy, sell, ask for quotes, services and engineering studies."
 msgstr ""
 
-#: templates/auth-register.php:38
+#: templates/auth-register.php:45
 msgid "Account type"
 msgstr ""
 
-#: templates/auth-register.php:52
+#: templates/auth-register.php:59
 msgid "Are you an engineer?"
 msgstr ""
 
-#: templates/auth-register.php:52
+#: templates/auth-register.php:59
 msgid "Become a partner engineer of the platform"
 msgstr ""
 
-#: templates/auth-register.php:63
+#: templates/auth-register.php:70
 msgid "Choose one or more. You can change them later in your company profile."
 msgstr ""
 
-#: templates/auth-register.php:63
+#: templates/auth-register.php:70
 msgid "Choose one or more trades."
 msgstr ""
 
-#: templates/auth-register.php:69
+#: templates/auth-register.php:76
 msgid "Business name (optional)"
 msgstr ""
 
-#: templates/auth-register.php:94
-#: templates/engineer-apply.php:106
-#: templates/engineer-apply.php:275
+#: templates/auth-register.php:106
+#: templates/engineer-apply.php:108
+#: templates/engineer-apply.php:288
 msgid "At least 10 characters."
 msgstr ""
 
-#: templates/auth-register.php:99
+#: templates/auth-register.php:112
 msgid "Create my account"
 msgstr ""
 
-#: templates/auth-register.php:100
+#. translators: %s: Google or Facebook.
+#: templates/auth-register.php:117
+msgid "No password and no code to type: your address is already verified by %s."
+msgstr ""
+
+#: templates/auth-register.php:121
 msgid "You will receive a 6-digit code to verify your account. Sending your documents later unlocks the verified badge."
 msgstr ""
 
-#: templates/auth-register.php:101
+#: templates/auth-register.php:122
 msgid "Already registered?"
 msgstr ""
 
@@ -10198,7 +10251,7 @@ msgid "SM — Become a partner engineer"
 msgstr ""
 
 #: templates/engineer-apply.php:37
-#: templates/engineer-apply.php:141
+#: templates/engineer-apply.php:143
 #: templates/marketplace-engineers.php:82
 #: templates/marketplace-engineers.php:117
 msgid "Become a partner engineer"
@@ -10273,278 +10326,292 @@ msgstr ""
 msgid "Applications are closed for the moment. Come back later or write to the platform."
 msgstr ""
 
-#: templates/engineer-apply.php:91
+#: templates/engineer-apply.php:93
 msgid "Personal information"
 msgstr ""
 
-#: templates/engineer-apply.php:91
-#: templates/engineer-apply.php:92
+#: templates/engineer-apply.php:93
+#: templates/engineer-apply.php:94
 msgid "Professional information"
 msgstr ""
 
-#: templates/engineer-apply.php:91
-#: templates/engineer-apply.php:264
-msgid "Password and terms"
-msgstr ""
-
-#: templates/engineer-apply.php:92
-#: templates/engineer-apply.php:264
+#: templates/engineer-apply.php:93
+#: templates/engineer-apply.php:94
+#: templates/engineer-apply.php:277
 msgid "Terms"
 msgstr ""
 
-#: templates/engineer-apply.php:96
-msgid "Step %1$d of %2$d"
+#: templates/engineer-apply.php:93
+#: templates/engineer-apply.php:277
+msgid "Password and terms"
 msgstr ""
 
-#: templates/engineer-apply.php:97
-msgid "%d services chosen"
+#: templates/engineer-apply.php:93
+#: templates/front-page-template.php:189
+msgid "Check"
 msgstr ""
 
 #: templates/engineer-apply.php:98
-msgid "Choose the services"
+msgid "Step %1$d of %2$d"
 msgstr ""
 
 #: templates/engineer-apply.php:99
-msgid "Complete this field."
+msgid "%d services chosen"
 msgstr ""
 
 #: templates/engineer-apply.php:100
-msgid "Enter a valid e-mail address."
+msgid "Choose the services"
 msgstr ""
 
 #: templates/engineer-apply.php:101
-msgid "Enter a valid Algerian mobile number (05, 06 or 07 followed by 8 digits)."
+msgid "Complete this field."
 msgstr ""
 
 #: templates/engineer-apply.php:102
-msgid "Choose at least one service."
+msgid "Enter a valid e-mail address."
 msgstr ""
 
 #: templates/engineer-apply.php:103
-msgid "Add this document."
+msgid "Enter a valid Algerian mobile number (05, 06 or 07 followed by 8 digits)."
 msgstr ""
 
 #: templates/engineer-apply.php:104
-msgid "This file is too heavy (%s MB maximum)."
+msgid "Choose at least one service."
 msgstr ""
 
 #: templates/engineer-apply.php:105
-msgid "The two passwords are different."
+msgid "Add this document."
+msgstr ""
+
+#: templates/engineer-apply.php:106
+msgid "This file is too heavy (%s MB maximum)."
 msgstr ""
 
 #: templates/engineer-apply.php:107
-msgid "Weak password"
-msgstr ""
-
-#: templates/engineer-apply.php:108
-msgid "Fair password"
+msgid "The two passwords are different."
 msgstr ""
 
 #: templates/engineer-apply.php:109
-msgid "Good password"
+msgid "Weak password"
 msgstr ""
 
 #: templates/engineer-apply.php:110
-msgid "Strong password"
+msgid "Fair password"
 msgstr ""
 
 #: templates/engineer-apply.php:111
-msgid "Identical"
+msgid "Good password"
 msgstr ""
 
 #: templates/engineer-apply.php:112
-msgid "Send the code again in %s"
+msgid "Strong password"
 msgstr ""
 
 #: templates/engineer-apply.php:113
-msgid "Send the code again"
+msgid "Identical"
 msgstr ""
 
 #: templates/engineer-apply.php:114
-msgid "Sending the code…"
+msgid "Send the code again in %s"
 msgstr ""
 
 #: templates/engineer-apply.php:115
-msgid "Code sent to %s"
+msgid "Send the code again"
 msgstr ""
 
 #: templates/engineer-apply.php:116
-msgid "Checking…"
+msgid "Sending the code…"
 msgstr ""
 
 #: templates/engineer-apply.php:117
-msgid "Enter the 6 digits of the code."
+msgid "Code sent to %s"
 msgstr ""
 
 #: templates/engineer-apply.php:118
-msgid "The connection failed. Check your network and try again."
+msgid "Checking…"
 msgstr ""
 
 #: templates/engineer-apply.php:119
-msgid "Making the photo lighter…"
+msgid "Enter the 6 digits of the code."
 msgstr ""
 
 #: templates/engineer-apply.php:120
-msgid "Draft saved on this device"
+msgid "The connection failed. Check your network and try again."
 msgstr ""
 
 #: templates/engineer-apply.php:121
-msgid "%s years"
+msgid "Making the photo lighter…"
 msgstr ""
 
 #: templates/engineer-apply.php:122
-msgid "%d documents added"
+msgid "Draft saved on this device"
 msgstr ""
 
 #: templates/engineer-apply.php:123
+msgid "%s years"
+msgstr ""
+
+#: templates/engineer-apply.php:124
+msgid "%d documents added"
+msgstr ""
+
+#: templates/engineer-apply.php:125
 msgid "Add your documents again: files are never kept in the draft."
 msgstr ""
 
-#: templates/engineer-apply.php:141
+#: templates/engineer-apply.php:143
 msgid "Send your application again"
 msgstr ""
 
 #. translators: %d: number of steps.
-#: templates/engineer-apply.php:142
+#: templates/engineer-apply.php:144
 msgid "%d steps · about 5 minutes"
 msgstr ""
 
-#: templates/engineer-apply.php:156
+#: templates/engineer-apply.php:158
 msgid "Your application was not approved:"
 msgstr ""
 
-#: templates/engineer-apply.php:156
+#: templates/engineer-apply.php:158
 msgid "Correct it and send it again."
 msgstr ""
 
-#: templates/engineer-apply.php:158
+#: templates/engineer-apply.php:160
 msgid "This form needs JavaScript. Turn it on in your browser, then reload the page."
 msgstr ""
 
-#: templates/engineer-apply.php:162
+#: templates/engineer-apply.php:164
 msgid "Your personal information"
 msgstr ""
 
-#: templates/engineer-apply.php:163
+#: templates/engineer-apply.php:165
 msgid "It is used to create your account and to reach you. It is never shown to clients."
 msgstr ""
 
-#: templates/engineer-apply.php:163
+#: templates/engineer-apply.php:165
 msgid "Already a partner?"
 msgstr ""
 
-#: templates/engineer-apply.php:176
+#: templates/engineer-apply.php:188
 msgid "A verification code is sent to it at the last step."
 msgstr ""
 
-#: templates/engineer-apply.php:182
+#: templates/engineer-apply.php:195
 msgid "Your professional profile"
 msgstr ""
 
-#: templates/engineer-apply.php:183
+#: templates/engineer-apply.php:196
 msgid "The platform uses it to give you the missions that suit you."
 msgstr ""
 
-#: templates/engineer-apply.php:210
+#: templates/engineer-apply.php:223
 msgid "Services you carry out"
 msgstr ""
 
-#: templates/engineer-apply.php:217
+#: templates/engineer-apply.php:230
 msgid "OK"
 msgstr ""
 
-#: templates/engineer-apply.php:228
+#: templates/engineer-apply.php:241
 msgid "All documents are required. Choose your files or take them in photo: photos are made lighter before sending."
 msgstr ""
 
 #. translators: %d: MB.
-#: templates/engineer-apply.php:235
+#: templates/engineer-apply.php:248
 msgid "PDF, JPG or PNG, %d MB maximum"
 msgstr ""
 
-#: templates/engineer-apply.php:240
+#: templates/engineer-apply.php:253
 msgid "Add"
 msgstr ""
 
-#: templates/engineer-apply.php:248
-#: templates/engineer-apply.php:255
+#: templates/engineer-apply.php:261
+#: templates/engineer-apply.php:268
 msgid "Photo or logo"
 msgstr ""
 
-#: templates/engineer-apply.php:249
+#: templates/engineer-apply.php:262
 msgid "JPG or PNG — resized automatically"
 msgstr ""
 
-#: templates/engineer-apply.php:259
+#: templates/engineer-apply.php:272
 msgid "Your documents are kept in a private space: only the platform team sees them."
 msgstr ""
 
-#: templates/engineer-apply.php:265
+#: templates/engineer-apply.php:278
 msgid "Last step before the check of your e-mail address."
 msgstr ""
 
-#: templates/engineer-apply.php:265
+#: templates/engineer-apply.php:278
+msgid "Accept the rules, then check your application."
+msgstr ""
+
+#: templates/engineer-apply.php:278
 msgid "Accept the rules, then send your application again."
 msgstr ""
 
-#: templates/engineer-apply.php:279
+#: templates/engineer-apply.php:292
 msgid "Confirm the password"
 msgstr ""
 
-#: templates/engineer-apply.php:285
+#: templates/engineer-apply.php:298
 msgid "Rules of partner engineers"
 msgstr ""
 
-#: templates/engineer-apply.php:287
+#: templates/engineer-apply.php:300
 msgid "In short:"
 msgstr ""
 
-#: templates/engineer-apply.php:289
+#: templates/engineer-apply.php:302
 msgid "The platform offers you missions; you are free to accept them."
 msgstr ""
 
-#: templates/engineer-apply.php:290
+#: templates/engineer-apply.php:303
 msgid "You never contact the clients of the platform directly."
 msgstr ""
 
-#: templates/engineer-apply.php:291
+#: templates/engineer-apply.php:304
 msgid "Your fee is set when the mission is given to you and paid by the platform."
 msgstr ""
 
-#: templates/engineer-apply.php:292
+#: templates/engineer-apply.php:305
 msgid "Your documents and studies stay confidential."
 msgstr ""
 
-#: templates/engineer-apply.php:295
+#: templates/engineer-apply.php:308
 msgid "I also accept the rules of partner engineers above."
 msgstr ""
 
-#: templates/engineer-apply.php:301
+#: templates/engineer-apply.php:314
 msgid "Check and confirm"
 msgstr ""
 
-#: templates/engineer-apply.php:302
+#: templates/engineer-apply.php:315
+msgid "Read your application again, then send it."
+msgstr ""
+
+#: templates/engineer-apply.php:315
 msgid "Read your application again, then type the code sent to your e-mail address."
 msgstr ""
 
-#: templates/engineer-apply.php:304
+#: templates/engineer-apply.php:317
 msgid "Personal"
 msgstr ""
 
 #. translators: %d: position.
-#: templates/engineer-apply.php:312
+#: templates/engineer-apply.php:326
 msgid "Digit %d of the code"
 msgstr ""
 
-#: templates/engineer-apply.php:315
+#: templates/engineer-apply.php:329
 msgid "Not received? Check your spam folder."
 msgstr ""
 
-#: templates/engineer-apply.php:326
+#: templates/engineer-apply.php:341
 msgid "Confirm and send"
 msgstr ""
 
-#: templates/engineer-apply.php:326
+#: templates/engineer-apply.php:341
 msgid "Send my application again"
 msgstr ""
 
@@ -10778,10 +10845,6 @@ msgstr ""
 
 #: templates/front-page-template.php:188
 msgid "Inventory by profile, weight calculated"
-msgstr ""
-
-#: templates/front-page-template.php:189
-msgid "Check"
 msgstr ""
 
 #: templates/front-page-template.php:189

@@ -9,6 +9,7 @@ Le responsable du traitement est :
 ## Article 2 — Données collectées
 
 - **Compte** : nom, téléphone, e-mail, mot de passe (enregistré chiffré, jamais lisible), langue, type de compte.
+- **Connexion avec Google ou Facebook** (si vous la choisissez) : nom, e-mail, photo de profil et identifiant du compte, transmis par Google ou Facebook. ReuSteel ne reçoit jamais votre mot de passe Google ou Facebook.
 - **Entreprise ou professionnel** : nom de l'entreprise, métier, wilaya et commune, repère sur la carte posé par l'utilisateur, logo ; pour le repère vérifié : numéros et copies du RC, du NIF et du NIS.
 - **Ingénieur partenaire** : diplôme, pièce d'identité, agrément, photo, spécialités, disponibilité.
 - **Activité sur le site** : annonces et photos, demandes de devis, offres, commandes, messages, demandes d'étude et documents joints, formule, preuves de paiement et factures.
@@ -36,6 +37,7 @@ Ces traitements reposent sur le **consentement** donné à l'inscription, sur l'
 - **L'ingénieur partenaire** : le dossier de la mission (ouvrage, wilaya, documents), **sans** les coordonnées du client ; le client ne voit pas non plus celles de l'ingénieur.
 - **L'équipe ReuSteel** : ce qui est nécessaire à la vérification, à la modération et au support.
 - **Nos prestataires techniques**, qui n'agissent que sur nos instructions : l'hébergeur du site ({host}), le service d'envoi d'e-mails, le fournisseur de l'assistant IA (seulement pour les envois faits à l'assistant) et, quand il sera actif, le service d'envoi de SMS. Les cartes du site sont affichées depuis OpenStreetMap, qui reçoit l'adresse IP du visiteur.
+- **Google ou Facebook**, seulement si vous vous connectez avec eux : ils savent alors que vous utilisez ReuSteel ; leurs propres politiques de confidentialité s'appliquent.
 - **Les autorités**, sur demande légale.
 
 ## Article 5 — Données envoyées hors d'Algérie

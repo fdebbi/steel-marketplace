@@ -214,7 +214,8 @@ final class Apply {
 			$errors['photo'] = __( 'Add your photo or the logo of your office (JPG or PNG).', 'sm-engineering' );
 		}
 		// The e-mail address is confirmed with a code before the account is created.
-		if ( ! isset( $errors['email'] ) && ! EmailCode::confirmed( $account['email'] ) ) {
+		// sm-core 0.11.0: with Google or Facebook the address is already confirmed by the provider.
+		if ( empty( $account['social'] ) && ! isset( $errors['email'] ) && ! EmailCode::confirmed( $account['email'] ) ) {
 			$errors['email_code'] = __( 'Confirm your e-mail address with the code you received.', 'sm-engineering' );
 		}
 		if ( $errors ) {
@@ -239,11 +240,16 @@ final class Apply {
 		if ( '' !== $first || '' !== $last ) {
 			wp_update_user( array( 'ID' => $new_user, 'first_name' => $first, 'last_name' => $last ) );
 		}
-		// The address was confirmed with the code: the contact of the account is verified.
-		update_user_meta( $new_user, 'sm_contact_verified', 'email' );
-		update_user_meta( $new_user, 'sm_contact_verified_at', time() );
-		Companies::raise_level( $company_id, 1 );
-		EmailCode::forget( $account['email'] );
+		if ( ! empty( $account['social'] ) ) {
+			// Google or Facebook: linked, verified, no password yet (the photo is the one sent above).
+			\SM\Core\Accounts\Social::complete( $new_user, $company_id, $account['social'], false );
+		} else {
+			// The address was confirmed with the code: the contact of the account is verified.
+			update_user_meta( $new_user, 'sm_contact_verified', 'email' );
+			update_user_meta( $new_user, 'sm_contact_verified_at', time() );
+			Companies::raise_level( $company_id, 1 );
+			EmailCode::forget( $account['email'] );
+		}
 		Registration::sign_in( $new_user, $account );
 		AuditLog::add( 'engineer.applied', 'engineer', $company_id, array( 'specialties' => $profile['data']['specialties'], 'partner_type' => $profile['data']['partner_type'] ), $new_user, $company_id );
 		Notify::notify_moderators( 'engineer.applied', array( 'company_id' => $company_id ) );

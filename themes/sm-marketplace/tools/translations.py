@@ -3049,3 +3049,19 @@ T.update({  # 0.63.0: legal pages (sm-core 0.10.0).
 'in force from %s': ('en vigueur le %s', 'ساري ابتداءً من %s'),
 })
 T['General terms'] = ('Conditions générales', 'الشروط العامة')
+T.update({  # 0.65.0: sign-in with Google or Facebook.
+'Continue with %s': ('Continuer avec %s', 'المتابعة باستخدام %s'),
+'or with your e-mail': ('ou avec votre e-mail', 'أو باستخدام بريدك الإلكتروني'),
+'Address verified by %s': ('Adresse vérifiée par %s', 'عنوان موثّق من %s'),
+'Not you?': ('Pas vous ?', 'لست أنت؟'),
+'Use this photo as profile photo': ('Utiliser cette photo comme photo de profil', 'استعمال هذه الصورة كصورة للملف الشخصي'),
+'You can change it at any time in your profile.': ('Vous pourrez la changer à tout moment dans votre profil.', 'يمكنك تغييرها في أي وقت من ملفك الشخصي.'),
+'Create a password': ('Créer un mot de passe', 'إنشاء كلمة مرور'),
+'Your account was created with Google or Facebook. You can also create a password to sign in with your e-mail or your phone.': ('Votre compte a été créé avec Google ou Facebook. Vous pouvez aussi créer un mot de passe pour vous connecter avec votre e-mail ou votre téléphone.', 'أُنشئ حسابك باستخدام Google أو Facebook. يمكنك أيضًا إنشاء كلمة مرور للدخول ببريدك الإلكتروني أو هاتفك.'),
+'At least 10 characters. Leave empty to keep signing in with Google or Facebook only.': ('Au moins 10 caractères. Laissez vide pour continuer à vous connecter seulement avec Google ou Facebook.', '10 أحرف على الأقل. اتركه فارغًا لمواصلة الدخول باستخدام Google أو Facebook فقط.'),
+'Complete your account': ('Complétez votre compte', 'أكمل حسابك'),
+'One more step: this information is used by your buyers and sellers.': ('Encore une étape : ces informations servent à vos acheteurs et vendeurs.', 'خطوة أخيرة: هذه المعلومات تفيد المشترين والبائعين.'),
+'No password and no code to type: your address is already verified by %s.': ('Pas de mot de passe ni de code à saisir : votre adresse est déjà vérifiée par %s.', 'لا كلمة مرور ولا رمز: عنوانك موثّق مسبقًا من %s.'),
+'Accept the rules, then check your application.': ('Acceptez les règles, puis vérifiez votre candidature.', 'وافق على القواعد، ثم راجع طلبك.'),
+'Read your application again, then send it.': ('Relisez votre candidature, puis envoyez-la.', 'أعد قراءة طلبك ثم أرسله.'),
+})

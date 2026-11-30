@@ -9,6 +9,7 @@ The data controller is:
 ## Article 2 — Data collected
 
 - **Account**: name, phone, e-mail, password (stored encrypted, never readable), language, type of account.
+- **Sign-in with Google or Facebook** (if you choose it): name, e-mail, profile photo and account identifier, sent by Google or Facebook. ReuSteel never receives your Google or Facebook password.
 - **Company or professional**: company name, trade, wilaya and commune, map pin placed by the user, logo; for the verified badge: numbers and copies of the RC, NIF and NIS.
 - **Partner engineer**: diploma, identity document, approval, photo, specialties, availability.
 - **Activity on the site**: listings and photos, requests for quotation, offers, orders, messages, study requests and attached documents, plan, proofs of payment and invoices.
@@ -36,6 +37,7 @@ This processing is based on the **consent** given at sign-up, on the **performan
 - **The partner engineer**: the mission file (structure, wilaya, documents), **without** the client's contact details; the client does not see the engineer's either.
 - **The ReuSteel team**: what is needed for verification, moderation and support.
 - **Our technical providers**, acting only on our instructions: the website host ({host}), the e-mail sending service, the AI assistant provider (only for what is sent to the assistant) and, once active, the SMS sending service. The site's maps are displayed from OpenStreetMap, which receives the visitor's IP address.
+- **Google or Facebook**, only if you sign in with them: they then know that you use ReuSteel; their own privacy policies apply.
 - **The authorities**, upon lawful request.
 
 ## Article 5 — Data sent outside Algeria
