@@ -41,6 +41,7 @@ final class Legal {
 		add_filter( 'sm_theme_data_legal', array( __CLASS__, 'data' ), 10, 2 );
 		add_action( 'admin_init', array( __CLASS__, 'seed' ) );
 		add_action( 'admin_init', array( __CLASS__, 'patch_social' ), 11 );
+		add_action( 'admin_init', array( __CLASS__, 'patch_whatsapp' ), 12 );
 		add_action( 'show_user_profile', array( __CLASS__, 'profile' ) );
 		add_action( 'edit_user_profile', array( __CLASS__, 'profile' ) );
 	}
@@ -190,6 +191,32 @@ final class Legal {
 			self::save_texts( $id, $texts );
 		}
 		$done['social'] = 1;
+		update_option( 'sm_legal_patches', $done, false );
+		return $n;
+	}
+
+	/** 0.12.0: add the line « WhatsApp (Meta) » to the recipients of a privacy policy already written (once). */
+	public static function patch_whatsapp() {
+		$done = (array) get_option( 'sm_legal_patches', array() );
+		$id   = self::page_id( 'privacy' );
+		if ( ! empty( $done['whatsapp'] ) || ! $id ) {
+			return 0;
+		}
+		$anchors = array( 'fr' => '- **Les autorités**', 'ar' => '- **السلطات**', 'en' => '- **The authorities**' );
+		$texts   = self::texts( 'privacy' );
+		$n       = 0;
+		foreach ( self::LANGS as $l ) {
+			$add = array_values( preg_grep( '/^- \*\*WhatsApp/', explode( "\n", self::default_text( 'privacy', $l ) ) ) );
+			if ( '' === $texts[ $l ] || false !== strpos( $texts[ $l ], 'WhatsApp (Meta)' ) || ! $add || false === strpos( $texts[ $l ], $anchors[ $l ] ) ) {
+				continue;
+			}
+			$texts[ $l ] = preg_replace( '/^' . preg_quote( $anchors[ $l ], '/' ) . '/mu', $add[0] . "\n" . $anchors[ $l ], $texts[ $l ], 1 );
+			++$n;
+		}
+		if ( $n ) {
+			self::save_texts( $id, $texts );
+		}
+		$done['whatsapp'] = 1;
 		update_option( 'sm_legal_patches', $done, false );
 		return $n;
 	}

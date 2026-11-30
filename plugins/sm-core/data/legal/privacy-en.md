@@ -38,6 +38,7 @@ This processing is based on the **consent** given at sign-up, on the **performan
 - **The ReuSteel team**: what is needed for verification, moderation and support.
 - **Our technical providers**, acting only on our instructions: the website host ({host}), the e-mail sending service, the AI assistant provider (only for what is sent to the assistant) and, once active, the SMS sending service. The site's maps are displayed from OpenStreetMap, which receives the visitor's IP address.
 - **Google or Facebook**, only if you sign in with them: they then know that you use ReuSteel; their own privacy policies apply.
+- **WhatsApp (Meta)**, for the verification codes and, if you chose them, the important alerts: your mobile number and a short message with a link. You can stop the alerts from your account or by answering STOP.
 - **The authorities**, upon lawful request.
 
 ## Article 5 — Data sent outside Algeria

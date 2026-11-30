@@ -102,7 +102,7 @@ final class Admin {
 		printf( '<div><span>%s</span><strong>%d</strong></div>', esc_html__( 'Verifications to review', 'sm-core' ), count( Verifications::pending() ) );
 		printf( '<div><span>%s</span><strong>%d</strong></div>', esc_html__( 'Enquiries (30 days)', 'sm-core' ), $count( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . sm_table( 'enquiries' ) . ' WHERE created_at > %s', gmdate( 'Y-m-d H:i:s', time() - 30 * DAY_IN_SECONDS ) ) ) ); // phpcs:ignore
 		echo '</div>';
-		if ( 'email' === PhoneVerification::channel() ) {
+		if ( ! PhoneVerification::sms_provider() && ! \SM\Core\WhatsApp\WhatsApp::ready() ) {
 			echo '<div class="notice notice-info inline"><p>' . esc_html__( 'No SMS gateway is configured: verification codes are sent by e-mail. Make sure the site can send e-mails (Hostinger: create the mailbox and set up SMTP).', 'sm-core' ) . '</p></div>';
 		}
 		echo '<h2>' . esc_html__( 'Modules', 'sm-core' ) . '</h2><table class="widefat striped" style="max-width:600px"><tbody>';
@@ -343,10 +343,10 @@ final class Admin {
 		$s = get_option( 'sm_core_settings', array() );
 		echo '<div class="wrap sm-admin"><h1>' . esc_html__( 'Settings', 'sm-core' ) . '</h1>';
 		self::notice();
-		$tab = isset( $_GET['tab'] ) && 'social' === $_GET['tab'] ? 'social' : 'general'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$tab = isset( $_GET['tab'] ) && in_array( $_GET['tab'], array( 'social', 'whatsapp' ), true ) ? sanitize_key( $_GET['tab'] ) : 'general'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		SocialAdmin::tabs( $tab );
-		if ( 'social' === $tab ) {
-			SocialAdmin::page();
+		if ( 'social' === $tab || 'whatsapp' === $tab ) {
+			'social' === $tab ? SocialAdmin::page() : WhatsAppAdmin::page();
 			echo '</div>';
 			return;
 		}
@@ -358,7 +358,7 @@ final class Admin {
 			echo '<option value="' . esc_attr( $code ) . '"' . selected( $s['default_language'] ?? 'fr', $code, false ) . '>' . esc_html( $lang['label'] ) . '</option>';
 		}
 		echo '</select><p class="description">' . esc_html__( 'Pages in the default language have no prefix; the other language uses /ar/ (or its code).', 'sm-core' ) . '</p></td></tr>';
-		echo '<tr><th>' . esc_html__( 'Verification code channel', 'sm-core' ) . '</th><td>' . esc_html( 'sms' === PhoneVerification::channel() ? __( 'SMS', 'sm-core' ) : __( 'E-mail (no SMS gateway configured)', 'sm-core' ) ) . '<p class="description">' . esc_html__( 'An SMS gateway is added by a connector plugin through the sm_sms_provider filter.', 'sm-core' ) . '</p></td></tr>';
+		echo '<tr><th>' . esc_html__( 'Verification code channel', 'sm-core' ) . '</th><td>' . esc_html( PhoneVerification::sms_provider() ? __( 'SMS', 'sm-core' ) : ( \SM\Core\WhatsApp\WhatsApp::ready() ? __( 'WhatsApp (Algerian mobiles), otherwise e-mail', 'sm-core' ) : __( 'E-mail (no SMS gateway configured)', 'sm-core' ) ) ) . '<p class="description">' . esc_html__( 'An SMS gateway is added by a connector plugin through the sm_sms_provider filter.', 'sm-core' ) . '</p></td></tr>';
 		$numbers = array(
 			'login_attempts'    => __( 'Failed sign-ins before a 15-minute lock', 'sm-core' ),
 			'register_per_hour' => __( 'Sign-ups per hour from one connection', 'sm-core' ),

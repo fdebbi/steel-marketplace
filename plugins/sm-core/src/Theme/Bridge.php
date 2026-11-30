@@ -346,7 +346,8 @@ final class Bridge {
 		return array(
 			'level'        => (int) $company->verification_level,
 			'target_level' => Verifications::target_level( $company->account_class ),
-			'channel'      => PhoneVerification::channel(),
+			'channel'      => is_array( $state ) && ! empty( $state['channel'] ) ? $state['channel'] : PhoneVerification::channel( get_current_user_id() ),
+			'can_email'    => is_array( $state ) && 'whatsapp' === ( $state['channel'] ?? '' ),
 			'code_pending' => is_array( $state ) && ! empty( $state['hash'] ) && time() < (int) $state['expires'],
 			'sent_message' => PhoneVerification::sent_message( get_current_user_id() ),
 			'documents'    => Verifications::document_types( $company->account_class ),

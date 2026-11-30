@@ -1,0 +1,27 @@
+/* ==========================================================================
+   WhatsApp alerts (0.66.0)
+   ========================================================================== */
+.sm-wa__head { display: flex; align-items: center; gap: 10px; margin-bottom: var(--sm-s3); }
+.sm-wa__head .sm-panel__title { margin: 0; }
+.sm-wa__mark { flex: none; }
+.sm-wa__main { font-weight: 600; }
+.sm-wa__num {
+	display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: var(--sm-s3) 0;
+	padding: 12px 14px; border: 1px solid var(--sm-line); border-radius: var(--sm-radius); background: var(--sm-bg);
+}
+.sm-wa__num bdi { font-weight: 700; font-size: 16px; }
+.sm-wa__num a { margin-inline-start: auto; font-size: 13px; }
+.sm-wa__ok { display: inline-flex; align-items: center; gap: 4px; color: var(--sm-accent-ink); font-size: 13px; font-weight: 600; }
+.sm-wa__ok .sm-icon { width: 14px; height: 14px; }
+.sm-wa__for { margin: var(--sm-s3) 0 var(--sm-s2); font-weight: 600; }
+.sm-wa__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; margin-bottom: var(--sm-s3); }
+.sm-wa__lock { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border: 1px dashed var(--sm-line); border-radius: var(--sm-radius-lg); }
+.sm-wa__lock > .sm-icon { width: 22px; height: 22px; flex: none; color: var(--sm-muted); }
+.sm-wa__lock b { display: block; margin-bottom: 4px; }
+.sm-wa__lock .sm-muted { margin: 0 0 var(--sm-s3); }
+.sm-wa__signup { margin-bottom: var(--sm-s3); }
+.sm-otp__icon--wa { display: flex; justify-content: center; margin-bottom: 8px; }
+@media (max-width: 640px) {
+	.sm-wa__list { grid-template-columns: 1fr; }
+	.sm-wa__num a { margin-inline-start: 0; flex-basis: 100%; }
+}

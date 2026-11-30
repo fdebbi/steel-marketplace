@@ -1,5 +1,9 @@
 # Changelog — sm-subscriptions
 
+## 0.6.0 — 2026-11-30 (avec SM Core 0.12.0)
+
+- Nouvelle case **« Alertes WhatsApp »** dans les formules (*SM → Formules*) : décochée pour les formules gratuites, cochée pour les formules payantes ; ligne affichée dans les cartes des formules. Filtre `sm_whatsapp_allowed` : un compte sans formules (client particulier) n'en reçoit pas. Ligne masquée sans SM Core 0.12.0.
+
 ## 0.5.1 — 2026-11-21 (pour sm-ai 0.7.0)
 
 - Outils de plusieurs crédits : refus avec le prix quand il ne reste pas assez de crédits ; après l'appel, les crédits du mois d'abord, puis le bon nombre de crédits achetés.

@@ -680,6 +680,23 @@ $dd = Social::data( null, array( 'ctx' => 'register' ) );
 sm_assert( array() === $dd['buttons'] && null === $dd['pending'], 'data: no button when turned off, no identity waiting' );
 null === $saved_social ? delete_option( Social::OPTION ) : update_option( Social::OPTION, $saved_social, false );
 
+sm_section( 'WhatsApp (0.12.0)' );
+use SM\Core\WhatsApp\WhatsApp;
+sm_assert( '213779816242' === WhatsApp::normalize( '0779 81 62 42' ) && '213661234567' === WhatsApp::normalize( '+213 661 23 45 67' ) && '213551234567' === WhatsApp::normalize( '00213551234567' ), 'Algerian mobiles written as 213…' );
+sm_assert( '' === WhatsApp::normalize( '021 12 34 56' ) && '' === WhatsApp::normalize( '0479 81 62 42' ) && '' === WhatsApp::normalize( '' ), 'fixed lines and wrong numbers refused' );
+sm_assert( '+213 779 81 62 42' === WhatsApp::pretty( '213779816242' ), 'number shown as +213 779 81 62 42' );
+sm_assert( 'compte/ventes/' === WhatsApp::suffix( untrailingslashit( get_option( 'home' ) ) . '/compte/ventes/' ) && 'compte/' === WhatsApp::suffix( 'https://evil.example/x' ), 'button of the alert: only a page of the site' );
+$saved_wa = get_option( WhatsApp::OPTION, null );
+delete_option( WhatsApp::OPTION );
+sm_assert( ! WhatsApp::ready() && 'off' === WhatsApp::refusal( 1, 'offer_received' ), 'off by default: nothing sent' );
+WhatsApp::save_settings( array( 'on' => 1, 'phone_id' => '12 34', 'token' => 'tok', 'groups' => array( 'offer_received' => 1 ) ) );
+sm_assert( WhatsApp::ready() && '1234' === WhatsApp::settings()['phone_id'] && 'tok' === WhatsApp::secret( 'token' ), 'ready with the number and the token (encrypted)' );
+sm_assert( 'group' === WhatsApp::refusal( 1, 'visit' ), 'a group turned off in the administration is not sent' );
+sm_assert( 'trade.order' === WhatsApp::groups()['offer_received'][1][0] && 'offer_received' === WhatsApp::group_of( 'trade.offer' ) && '' === WhatsApp::group_of( 'product.approved' ), 'only the important notifications become alerts' );
+$tp = WhatsApp::template_payloads();
+sm_assert( 21 === count( $tp ) && 'AUTHENTICATION' === $tp['rs_code|ar']['category'] && 1 === substr_count( $tp['rs_mission|fr']['components'][0]['text'], '{{1}}' ), '7 templates × 3 languages, one variable each' );
+null === $saved_wa ? delete_option( WhatsApp::OPTION ) : update_option( WhatsApp::OPTION, $saved_wa, false );
+
 sm_test_cleanup();
 
 $t = $GLOBALS['sm_t'];

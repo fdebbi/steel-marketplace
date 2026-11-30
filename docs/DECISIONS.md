@@ -597,3 +597,13 @@ Validé sur la maquette 0.37.
 - Choix techniques : code propre dans SM Core (pas d'extension « Nextend » ou autre), droits demandés au minimum (nom, e-mail, photo), jamais de liaison sans e-mail confirmé, téléphone toujours obligatoire, adresse de retour sans préfixe de langue.
 - À faire par le client : projet Google Cloud (écran de consentement avec logo et liens CGU / confidentialité) et application Meta for Developers (validation de l'entreprise par Meta avant l'ouverture au public), puis coller les clés et tester depuis *SM → Réglages*.
 
+## Alertes et codes WhatsApp (2026-11-30)
+
+- Demandées avant les bons de commande et la facturation. Validé : API officielle de Meta seulement (jamais de solution non officielle ni de numéro personnel), messages courts avec un lien (pas de prix ni de coordonnées), pas de publicité.
+- Alertes retenues : nouvel achat ou offre, offre acceptée, demande de visite et réponse, offre reçue sur une demande de devis, nouvelle mission (ingénieur), abonnement activé ou bientôt terminé.
+- Alertes **réservées aux formules payantes** (case « Alertes WhatsApp » des formules) ; un client particulier sans formule n'en reçoit pas. Exceptions validées : le **code de vérification** pour tout nouveau compte (vérifie vraiment le téléphone) et la **nouvelle mission** d'un ingénieur partenaire (24 h pour répondre).
+- Consentement : case non cochée d'avance, à l'inscription et dans le compte ; « STOP » sur WhatsApp ; l'e-mail est toujours envoyé.
+- Remarques du client retenues : interrupteur Activé / Désactivé dans l'admin comme pour Google (rien sur le site sans les clés) ; **pas de bouton « message d'essai » dans le compte des utilisateurs** — l'essai se fait par l'admin.
+- Coût maîtrisé : plafond mensuel réglable, alerte à 80 %, compteur ; cases par message ; au-delà du plafond, codes par e-mail.
+- À faire par le client : compte Meta Business vérifié, numéro dédié à ReuSteel, nom affiché, moyen de paiement chez Meta, puis clés, webhook et validation des modèles (guide `docs/WHATSAPP-SETUP.md`).
+

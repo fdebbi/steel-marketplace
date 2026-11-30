@@ -1052,3 +1052,32 @@ function sm_social_identity( array $p, $photo_choice = true ) {
 		echo '<label class="sm-check sm-social__photo"><input type="checkbox" name="social_photo" value="1" checked><span>' . esc_html__( 'Use this photo as profile photo', 'sm-marketplace' ) . '<small>' . esc_html__( 'You can change it at any time in your profile.', 'sm-marketplace' ) . '</small></span></label>';
 	}
 }
+
+/* ---- WhatsApp alerts (0.66.0, sm-core 0.12.0) ---------------------------------- */
+
+/** State of WhatsApp: { ready, signup, allowed, optin, stopped, phone, mobile, verified, alerts[] }. */
+function sm_whatsapp() {
+	static $d = null;
+	if ( null === $d ) {
+		$x = sm_theme_data( 'whatsapp' );
+		$d = is_array( $x ) && ! empty( $x['ready'] ) ? $x : array( 'ready' => false );
+	}
+	return $d;
+}
+
+/** Official WhatsApp mark. */
+function sm_whatsapp_mark( $size = 22 ) {
+	return '<svg class="sm-wa__mark" viewBox="0 0 32 32" width="' . (int) $size . '" height="' . (int) $size . '" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25D366"/><path fill="#fff" d="M23.2 18.9c-.4-.2-2.3-1.1-2.6-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.5-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7l-1.2-2.8c-.3-.7-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.7 4.2 6.6 5.8.9.4 1.7.6 2.2.8.9.3 1.8.2 2.4.1.7-.1 2.3-.9 2.6-1.9.3-.9.3-1.7.2-1.9-.1-.1-.3-.2-.7-.4z"/></svg>';
+}
+
+/** Box of the sign-up (never ticked in advance). */
+function sm_whatsapp_signup_box( $engineer = false ) {
+	$w = sm_whatsapp();
+	if ( empty( $w['signup'] ) ) {
+		return;
+	}
+	$text = $engineer
+		? __( 'Also send me the new missions on WhatsApp.', 'sm-marketplace' )
+		: __( 'Also send me the important alerts on WhatsApp (with a paid plan).', 'sm-marketplace' );
+	echo '<label class="' . ( $engineer ? 'wz__check' : 'sm-check' ) . ' sm-wa__signup"><input type="checkbox" name="whatsapp" value="1"' . checked( (bool) sm_theme_old( 'whatsapp' ), true, false ) . '><span>' . esc_html( $text ) . ' ' . esc_html__( 'The verification code also arrives on WhatsApp.', 'sm-marketplace' ) . '</span></label>';
+}

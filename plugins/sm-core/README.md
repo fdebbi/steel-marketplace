@@ -14,6 +14,7 @@ Extension centrale dont dépendent toutes les autres extensions `sm-*`. Version 
 | Journal d'activité (0.4.0) | *SM → Journal d'activité* : phrases lisibles, filtres (type, dates, recherche nom / e-mail / entreprise / IP), activité d'une entreprise, export CSV ; conservation réglable |
 | Contact (0.4.0) | Formulaire de contact (`sm_contact`) : alerte aux administrateurs avec « Répondre à » = visiteur, accusé de réception dans sa langue |
 | Pages légales (0.10.0) | *SM → Informations légales* (société, délégué à la protection des données, ANPDP, version) ; textes des Conditions générales et de la Politique de confidentialité en FR/AR/EN dans l'éditeur de chaque page (Markdown) ; acceptation (version, date) gardée dans chaque compte à l'inscription |
+| WhatsApp (0.12.0) | Codes de vérification et alertes importantes par l'API officielle de Meta ; *SM → Réglages → WhatsApp* : activer, clés chiffrées, webhook `/sm-whatsapp/webhook/`, plafond mensuel et compteur, modèles (validation Meta, état par langue, textes), essai par l'admin. Alertes réservées aux formules payantes (`sm_whatsapp_allowed`), sauf missions d'ingénieurs. Guide : `docs/WHATSAPP-SETUP.md` |
 | Google / Facebook (0.11.0) | Boutons « Continuer avec Google / Facebook » (connexion, inscription, candidature d'ingénieur) ; nouveau compte : « Complétez votre compte » (type, activités, wilaya, téléphone, CGU), vérifié sans code, photo du service proposée ; compte existant au même e-mail confirmé : connecté et lié. *SM → Réglages → Connexion Google / Facebook* : activer chaque bouton, clés (secret chiffré), adresse de retour `/sm-auth/{google,facebook}/`, test avec son propre compte. Guide : `docs/GOOGLE-FACEBOOK-SETUP.md` |
 | Sécurité | Nonces, limitation de débit, champ piège anti-robots, numéros RC/NIF/NIS chiffrés, documents hors du dossier public, journal d'audit (365 jours) |
 | API | REST `sm/v1` (voir `docs/rest.md`) |
@@ -31,7 +32,7 @@ Extension centrale dont dépendent toutes les autres extensions `sm-*`. Version 
 ## Développement
 
 ```bash
-wp eval-file wp-content/plugins/sm-core/tests/run.php          # 214 tests (site de TEST uniquement)
+wp eval-file wp-content/plugins/sm-core/tests/run.php          # 223 tests (site de TEST uniquement)
 python3 tests/e2e.py http://localhost:8080 /chemin/wordpress out  # 43 vérifications navigateur (racine du dépôt)
 python3 tools/compile-translations.py                           # tools/translations.py -> languages/*.po|mo
 wp i18n make-pot . languages/sm-core.pot --domain=sm-core --exclude=tests --skip-js

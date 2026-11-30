@@ -30,6 +30,7 @@ final class Limits {
 		add_filter( 'sm_stock_capacity_kg', array( __CLASS__, 'stock_capacity' ), 10, 2 );
 		add_filter( 'sm_stock_tools', array( __CLASS__, 'stock_tools' ), 10, 2 );
 		add_filter( 'sm_insights_access', array( __CLASS__, 'report' ), 10, 2 ); // 0.5.0: Business report (sm-insights).
+		add_filter( 'sm_whatsapp_allowed', array( __CLASS__, 'whatsapp' ), 10, 2 ); // 0.6.0: WhatsApp alerts (sm-core 0.12.0).
 		add_filter( 'sm_ai_remaining', array( __CLASS__, 'ai_remaining' ), 10, 2 );
 		add_action( 'sm_ai_used', array( Credits::class, 'on_used' ), 10, 3 );
 		add_filter( 'sm_company_contacts_visible', array( __CLASS__, 'contacts' ), 10, 2 );
@@ -120,6 +121,16 @@ final class Limits {
 	public static function stock_tools( $ok, $company ) {
 		$plan = Subscriptions::plan_of( $company );
 		return $plan['has_plans'] ? ! empty( $plan['data']['stock_tools'] ) : $ok;
+	}
+
+	/** WhatsApp alerts (0.6.0): the plans with the box « WhatsApp alerts » (paid plans by default). */
+	public static function whatsapp( $ok, $company ) {
+		if ( ! $company ) {
+			return false;
+		}
+		$plan = Subscriptions::plan_of( $company );
+		// Reserved to the paid plans: an account without plans (private buyer) gets none.
+		return $plan['has_plans'] && ! empty( $plan['data']['whatsapp'] );
 	}
 
 	/** Business report (0.5.0): the plans that include it (Business by default). */

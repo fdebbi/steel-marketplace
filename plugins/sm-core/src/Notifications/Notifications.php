@@ -97,6 +97,8 @@ final class Notifications {
 			if ( $def && ! empty( $def['email'] ) && MailSettings::notice_on( $type ) ) {
 				self::email_notice( $user_id, $type, $def, $payload );
 			}
+			// 0.12.0: WhatsApp alerts listen here (the e-mail is always sent too).
+			do_action( 'sm_notification_created', $user_id, $type, $payload, $def );
 		}
 		sm_event( 'notification.sent', array( 'type' => $type, 'users' => $user_ids ) );
 	}

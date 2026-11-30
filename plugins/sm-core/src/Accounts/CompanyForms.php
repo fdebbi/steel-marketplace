@@ -137,6 +137,7 @@ final class CompanyForms {
 		if ( $errors ) {
 			Forms::back( $errors );
 		}
+		\SM\Core\WhatsApp\WhatsApp::save_prefs( $user_id ); // 0.12.0: WhatsApp alerts.
 
 		wp_update_user( array( 'ID' => $user_id, 'display_name' => $name, 'first_name' => $name ) );
 		update_user_meta( $user_id, Language::META, $lang );

@@ -36,9 +36,16 @@ final class PhoneVerification {
 		return ( is_object( $provider ) && method_exists( $provider, 'send' ) ) ? $provider : null;
 	}
 
-	/** "sms" or "email". */
-	public static function channel() {
-		return self::sms_provider() ? 'sms' : 'email';
+	/**
+	 * "sms", "whatsapp" (0.12.0: when WhatsApp is ready and the phone is an
+	 * Algerian mobile) or "email".
+	 */
+	public static function channel( $user_id = 0 ) {
+		if ( self::sms_provider() ) {
+			return 'sms';
+		}
+		$user_id = $user_id ? (int) $user_id : get_current_user_id();
+		return $user_id && \SM\Core\WhatsApp\WhatsApp::code_ready( $user_id ) ? 'whatsapp' : 'email';
 	}
 
 	private static function hash( $code ) {
@@ -46,7 +53,7 @@ final class PhoneVerification {
 	}
 
 	/** @return true|\WP_Error */
-	public static function send_code( $user_id ) {
+	public static function send_code( $user_id, $force = '' ) {
 		$user = get_user_by( 'id', $user_id );
 		if ( ! $user ) {
 			return new \WP_Error( 'sm_no_user', 'No user' );
@@ -55,8 +62,19 @@ final class PhoneVerification {
 		if ( ! empty( $state['sent_at'] ) && time() - (int) $state['sent_at'] < self::RESEND ) {
 			return new \WP_Error( 'sm_wait', __( 'Wait one minute before asking for a new code.', 'sm-core' ) );
 		}
-		$code    = self::issue( $user_id );
-		$channel = self::channel();
+		$channel = 'email' === $force ? 'email' : self::channel( $user_id );
+		$code    = self::issue( $user_id, $channel );
+		if ( 'whatsapp' === $channel ) {
+			$sent = \SM\Core\WhatsApp\WhatsApp::send_code( $user_id, $code );
+			if ( ! is_wp_error( $sent ) ) {
+				return true;
+			}
+			// WhatsApp did not take it: the same code goes by e-mail.
+			$channel = 'email';
+			$state   = (array) get_user_meta( $user_id, self::META, true );
+			$state['channel'] = 'email';
+			update_user_meta( $user_id, self::META, $state );
+		}
 		$lang    = \SM\Core\I18n\Language::user_language( $user_id );
 		if ( 'sms' === $channel ) {
 			$phone = get_user_meta( $user_id, 'sm_phone', true );
@@ -88,7 +106,7 @@ final class PhoneVerification {
 	 * Create and store a new code without sending it (the welcome e-mail of a
 	 * new account carries it). Returns the 6-digit code.
 	 */
-	public static function issue( $user_id ) {
+	public static function issue( $user_id, $channel = '' ) {
 		$code = (string) random_int( 100000, 999999 );
 		update_user_meta(
 			$user_id,
@@ -98,7 +116,7 @@ final class PhoneVerification {
 				'expires'  => time() + self::TTL,
 				'attempts' => 0,
 				'sent_at'  => time(),
-				'channel'  => self::channel(),
+				'channel'  => $channel ? $channel : self::channel( $user_id ),
 			)
 		);
 		// Development helper: the code is exposed to tests in a "local" environment only.
@@ -110,7 +128,13 @@ final class PhoneVerification {
 
 	/** Translated "code sent to …" message. */
 	public static function sent_message( $user_id ) {
-		if ( 'sms' === self::channel() ) {
+		$state = get_user_meta( $user_id, self::META, true );
+		if ( is_array( $state ) && 'whatsapp' === ( $state['channel'] ?? '' ) ) {
+			$n = \SM\Core\WhatsApp\WhatsApp::user_phone( $user_id );
+			/* translators: %s: masked phone number. */
+			return sprintf( __( 'A 6-digit code was sent on WhatsApp to %s.', 'sm-core' ), '+213 ' . substr( $n, 3, 3 ) . ' •• •• ' . substr( $n, -2 ) );
+		}
+		if ( 'sms' === self::channel( $user_id ) ) {
 			$phone = (string) get_user_meta( $user_id, 'sm_phone', true );
 			/* translators: %s: masked phone number. */
 			return sprintf( __( 'A 6-digit code was sent by SMS to %s.', 'sm-core' ), substr( $phone, 0, 4 ) . '••••' . substr( $phone, -2 ) );
@@ -143,6 +167,9 @@ final class PhoneVerification {
 		delete_user_meta( $user_id, self::META );
 		delete_user_meta( $user_id, 'sm_otp_dev' );
 		update_user_meta( $user_id, 'sm_contact_verified', $state['channel'] );
+		if ( 'whatsapp' === $state['channel'] ) {
+			update_user_meta( $user_id, 'sm_wa_verified', \SM\Core\WhatsApp\WhatsApp::user_phone( $user_id ) ); // 0.12.0: number checked by the code.
+		}
 		update_user_meta( $user_id, 'sm_contact_verified_at', time() );
 
 		$company = Companies::for_user( $user_id );
@@ -171,7 +198,7 @@ final class PhoneVerification {
 		if ( ! Forms::rate_limit( 'otp_resend|' . get_current_user_id(), 5, HOUR_IN_SECONDS ) ) {
 			Forms::back( array( __( 'Too many codes requested. Try again in an hour.', 'sm-core' ) ) );
 		}
-		$sent = self::send_code( get_current_user_id() );
+		$sent = self::send_code( get_current_user_id(), 'email' === Forms::post( 'via' ) ? 'email' : '' );
 		if ( is_wp_error( $sent ) ) {
 			Forms::back( array( $sent->get_error_message() ) );
 		}

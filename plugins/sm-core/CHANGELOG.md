@@ -1,5 +1,18 @@
 # Changelog — sm-core
 
+## 0.12.0 — 2026-11-30 (avec sm-subscriptions 0.6.0 et le thème 0.66.0)
+
+- **Alertes et codes WhatsApp** (`WhatsApp\WhatsApp`) par l'API officielle de Meta (WhatsApp Business Platform, Cloud API). Rien n'apparaît sur le site tant que WhatsApp est désactivé ou que les clés manquent.
+  - **Code de vérification** (modèle d'authentification `rs_code`, bouton « Copier le code ») pour tout nouveau compte dont le téléphone est un mobile algérien (05, 06, 07) ; « Recevoir par e-mail » reste possible ; si WhatsApp refuse, le même code part par e-mail. Numéro vérifié gardé (`sm_wa_verified`).
+  - **Alertes** (modèles « utilité ») sur 6 groupes de notifications : nouvel achat ou offre (`trade.order`, `trade.offer`, `trade.countered`), offre acceptée (`trade.accepted`, `rfq.offer_accepted`), visite (`visit.*`), offre sur une demande de devis (`rfq.offer_received`), nouvelle mission d'ingénieur (`mission.offered`), abonnement (`sub.paid`, `sub.ending`). Un résumé (le sujet de la notification) et un bouton vers la page du compte ; jamais de prix ni de coordonnées. Envoyées après la réponse au navigateur, une par numéro.
+  - Seulement pour qui a coché la case (inscription ou *Paramètres*), pas après « STOP », par groupe choisi ; réservées aux formules payantes (filtre `sm_whatsapp_allowed`) sauf la nouvelle mission d'un ingénieur partenaire. L'e-mail est toujours envoyé aussi.
+  - Numéro : le téléphone de l'entreprise (profil), sinon celui de l'inscription.
+- **SM → Réglages → onglet « WhatsApp »** : Activé / Désactivé, identifiant du numéro, identifiant du compte WhatsApp Business, jeton d'accès et clé secrète de l'application (chiffrés, jamais réaffichés), webhook et jeton de vérification à copier, **plafond mensuel** (alerte e-mail aux administrateurs à 80 % ; au-delà plus d'alertes et codes par e-mail) et compteur du mois (codes, alertes, échecs), tableau des 7 modèles × 3 langues avec leur état chez Meta, cases par message, textes modifiables (FR/AR/EN), « Envoyer les modèles à Meta pour validation », « Actualiser l'état » (aussi chaque jour), message d'essai par l'administrateur seulement.
+- **Webhook** `/sm-whatsapp/webhook/` : vérification de Meta (jeton), signature `X-Hub-Signature-256` contrôlée avec la clé secrète de l'application ; échecs de livraison comptés ; « STOP » (ou ARRÊT, توقف) arrête les alertes, « START » les reprend.
+- Notifications : action `sm_notification_created( $user_id, $type, $payload, $def )` ; `PhoneVerification::channel( $user_id )` (sms, whatsapp, email), `send_code( $user_id, $force )`.
+- Politique de confidentialité : ligne « WhatsApp (Meta) » parmi les destinataires (3 langues), ajoutée une fois au texte déjà enregistré (`Legal::patch_whatsapp()`).
+- Tests : `tests/run.php` (223), `tests/e2e-whatsapp.py` (35, API simulée par `tests/fixtures/sm-whatsapp-fake.php`).
+
 ## 0.11.0 — 2026-11-30 (avec le thème 0.65.0 et sm-engineering 0.8.2)
 
 - **Inscription et connexion avec Google ou Facebook** (`Accounts\Social`). Adresse de retour fixe, sans préfixe de langue : `/sm-auth/google/` et `/sm-auth/facebook/` (aucune règle de réécriture à recharger ; réponse jamais mise en cache, LiteSpeed compris).

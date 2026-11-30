@@ -23,7 +23,8 @@ final class SocialAdmin {
 	public static function tabs( $current ) {
 		$tabs = array(
 			'general' => __( 'General', 'sm-core' ),
-			'social'  => __( 'Google / Facebook sign-in', 'sm-core' ),
+			'social'   => __( 'Google / Facebook sign-in', 'sm-core' ),
+			'whatsapp' => 'WhatsApp', // 0.12.0
 		);
 		echo '<nav class="nav-tab-wrapper" style="margin-bottom:12px">';
 		foreach ( $tabs as $k => $label ) {

@@ -3065,3 +3065,21 @@ T.update({  # 0.65.0: sign-in with Google or Facebook.
 'Accept the rules, then check your application.': ('Acceptez les règles, puis vérifiez votre candidature.', 'وافق على القواعد، ثم راجع طلبك.'),
 'Read your application again, then send it.': ('Relisez votre candidature, puis envoyez-la.', 'أعد قراءة طلبك ثم أرسله.'),
 })
+T.update({  # 0.66.0: WhatsApp alerts.
+'Also send me the new missions on WhatsApp.': ("M'envoyer aussi les nouvelles missions sur WhatsApp.", 'أرسل لي أيضًا المهام الجديدة عبر WhatsApp.'),
+'Also send me the important alerts on WhatsApp (with a paid plan).': ("M'envoyer aussi les alertes importantes sur WhatsApp (avec une formule payante).", 'أرسل لي أيضًا التنبيهات المهمة عبر WhatsApp (مع صيغة مدفوعة).'),
+'The verification code also arrives on WhatsApp.': ('Le code de vérification arrive aussi sur WhatsApp.', 'يصل رمز التحقق أيضًا عبر WhatsApp.'),
+'WhatsApp alerts': ('Alertes WhatsApp', 'تنبيهات WhatsApp'),
+'Available with the paid plans': ('Disponible avec les formules payantes', 'متاح مع الصيغ المدفوعة'),
+'Receive on WhatsApp the new offers, the accepted offers and the visit requests, in addition to the e-mail.': ("Recevez sur WhatsApp les nouvelles offres, les offres acceptées et les demandes de visite, en plus de l'e-mail.", 'استقبل عبر WhatsApp العروض الجديدة والعروض المقبولة وطلبات الزيارة، إضافة إلى البريد الإلكتروني.'),
+'Receive the important alerts on WhatsApp': ('Recevoir les alertes importantes sur WhatsApp', 'استقبال التنبيهات المهمة عبر WhatsApp'),
+'You answered STOP on WhatsApp: tick the box again to receive the alerts.': ('Vous avez répondu STOP sur WhatsApp : cochez à nouveau la case pour recevoir les alertes.', 'أرسلت STOP عبر WhatsApp: أعد تحديد الخانة لاستقبال التنبيهات.'),
+'Number:': ('Numéro :', 'الرقم:'),
+'verified': ('vérifié', 'موثّق'),
+'The phone of your account is not an Algerian mobile number (05, 06, 07): the alerts cannot be sent.': ("Le téléphone de votre compte n'est pas un mobile algérien (05, 06, 07) : les alertes ne peuvent pas être envoyées.", 'هاتف حسابك ليس رقمًا محمولًا جزائريًا (05، 06، 07): لا يمكن إرسال التنبيهات.'),
+'Change it in the company profile': ("Changer dans le profil de l'entreprise", 'تغييره في ملف المؤسسة'),
+'Tell me about:': ('Me prévenir pour :', 'نبّهني عند:'),
+'The e-mail is always sent too. To stop from WhatsApp, answer « STOP ». The message only holds a summary and a link: the details stay on ReuSteel.': ("L'e-mail reste toujours envoyé. Pour arrêter depuis WhatsApp, répondez « STOP ». Le message ne contient qu'un résumé et un lien : les détails restent sur ReuSteel.", 'يُرسل البريد الإلكتروني دائمًا أيضًا. للإيقاف من WhatsApp أرسل « STOP ». لا تحتوي الرسالة إلا على ملخص ورابط: التفاصيل تبقى على ReuSteel.'),
+'Send again on WhatsApp': ('Renvoyer sur WhatsApp', 'إعادة الإرسال عبر WhatsApp'),
+'Receive it by e-mail': ('Recevoir par e-mail', 'استلامه بالبريد الإلكتروني'),
+})

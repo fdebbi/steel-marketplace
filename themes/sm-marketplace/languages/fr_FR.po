@@ -226,7 +226,7 @@ msgid "Enquiries"
 msgstr "Demandes"
 
 #: footer.php:83 templates/dashboard.php:87 templates/dashboard.php:166
-#: templates/engineer-apply.php:320
+#: templates/engineer-apply.php:321
 msgid "Account"
 msgstr "Compte"
 
@@ -772,7 +772,7 @@ msgid "Company"
 msgstr "Entreprise"
 
 #: inc/template-tags.php:354 templates/auth-register.php:34
-#: templates/engineer-apply.php:318
+#: templates/engineer-apply.php:319
 msgid "Professional"
 msgstr "Professionnel"
 
@@ -1070,21 +1070,35 @@ msgid "or with your e-mail"
 msgstr "ou avec votre e-mail"
 
 #. translators: %s: Google or Facebook.
-#: inc/template-tags.php:1048
+#: inc/template-tags.php:1049
 msgid "Address verified by %s"
 msgstr "Adresse vérifiée par %s"
 
-#: inc/template-tags.php:1049
+#: inc/template-tags.php:1050
 msgid "Not you?"
 msgstr "Pas vous ?"
 
-#: inc/template-tags.php:1051
+#: inc/template-tags.php:1052
 msgid "Use this photo as profile photo"
 msgstr "Utiliser cette photo comme photo de profil"
 
-#: inc/template-tags.php:1051
+#: inc/template-tags.php:1052
 msgid "You can change it at any time in your profile."
 msgstr "Vous pourrez la changer à tout moment dans votre profil."
+
+#: inc/template-tags.php:1080
+msgid "Also send me the new missions on WhatsApp."
+msgstr "M'envoyer aussi les nouvelles missions sur WhatsApp."
+
+#: inc/template-tags.php:1081
+msgid "Also send me the important alerts on WhatsApp (with a paid plan)."
+msgstr ""
+"M'envoyer aussi les alertes importantes sur WhatsApp (avec une formule "
+"payante)."
+
+#: inc/template-tags.php:1082
+msgid "The verification code also arrives on WhatsApp."
+msgstr "Le code de vérification arrive aussi sur WhatsApp."
 
 #: index.php:21 template-parts/components/stock-warehouse.php:145
 msgid "Nothing here yet"
@@ -1517,6 +1531,7 @@ msgstr ""
 #: template-parts/components/ai-describe-button.php:43
 #: template-parts/components/ai-gate.php:27
 #: template-parts/components/my-products.php:166
+#: template-parts/dashboard/settings.php:46
 #: template-parts/dashboard/stock-prices.php:22
 #: templates/front-page-template.php:257
 msgid "See the plans"
@@ -1830,7 +1845,7 @@ msgstr "Connectez-vous pour utiliser cet outil."
 #: template-parts/components/rfq-single.php:157
 #: template-parts/drawer-foot.php:16 template-parts/header-actions.php:31
 #: templates/auth-login.php:17 templates/auth-login.php:40
-#: templates/auth-register.php:122 templates/company-profile.php:311
+#: templates/auth-register.php:123 templates/company-profile.php:311
 #: templates/engineer-apply.php:165 templates/mission-request.php:40
 #: templates/single-service.php:130
 msgid "Sign in"
@@ -3832,7 +3847,7 @@ msgstr "Devis"
 #: template-parts/components/listing-product.php:240
 #: template-parts/components/stock-warehouse.php:83
 #: template-parts/dashboard/company.php:149
-#: template-parts/dashboard/settings.php:52 templates/single-listing.php:154
+#: template-parts/dashboard/settings.php:92 templates/single-listing.php:154
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -4690,7 +4705,7 @@ msgstr "Laisser la plateforme choisir"
 
 #: template-parts/components/mission-request-form.php:459
 #: templates/engineer-apply.php:93 templates/engineer-apply.php:94
-#: templates/engineer-apply.php:319
+#: templates/engineer-apply.php:320
 msgid "Documents"
 msgstr "Documents"
 
@@ -4853,9 +4868,9 @@ msgstr "Vendu dans :"
 #: template-parts/components/stock-warehouse.php:185
 #: template-parts/dashboard/listings.php:52
 #: template-parts/dashboard/rfq.php:57
-#: template-parts/dashboard/services.php:58 templates/engineer-apply.php:317
-#: templates/engineer-apply.php:318 templates/engineer-apply.php:319
-#: templates/engineer-apply.php:320 templates/single-service.php:88
+#: template-parts/dashboard/services.php:58 templates/engineer-apply.php:318
+#: templates/engineer-apply.php:319 templates/engineer-apply.php:320
+#: templates/engineer-apply.php:321 templates/single-service.php:88
 msgid "Edit"
 msgstr "Modifier"
 
@@ -5010,7 +5025,7 @@ msgstr "Facture"
 #: template-parts/components/order-history.php:41
 #: template-parts/components/weight-calculator.php:127
 #: template-parts/components/weight-calculator.php:170
-#: template-parts/dashboard/publish.php:210 templates/engineer-apply.php:340
+#: template-parts/dashboard/publish.php:210 templates/engineer-apply.php:341
 #: templates/styleguide.php:35
 msgid "Continue"
 msgstr "Continuer"
@@ -7906,7 +7921,7 @@ msgstr "%1$s pièces · %2$s kg"
 #: template-parts/dashboard/deal.php:30
 #: template-parts/dashboard/invoice.php:34
 #: template-parts/dashboard/order.php:28
-#: template-parts/dashboard/publish.php:208 templates/engineer-apply.php:339
+#: template-parts/dashboard/publish.php:208 templates/engineer-apply.php:340
 msgid "Back"
 msgstr "Retour"
 
@@ -9521,15 +9536,75 @@ msgstr "E-mail"
 msgid "Language of the site and of your e-mails"
 msgstr "Langue du site et de vos e-mails"
 
-#: template-parts/dashboard/settings.php:36
+#: template-parts/dashboard/settings.php:39
+msgid "WhatsApp alerts"
+msgstr "Alertes WhatsApp"
+
+#: template-parts/dashboard/settings.php:44
+msgid "Available with the paid plans"
+msgstr "Disponible avec les formules payantes"
+
+#: template-parts/dashboard/settings.php:45
+msgid ""
+"Receive on WhatsApp the new offers, the accepted offers and the visit "
+"requests, in addition to the e-mail."
+msgstr ""
+"Recevez sur WhatsApp les nouvelles offres, les offres acceptées et les "
+"demandes de visite, en plus de l'e-mail."
+
+#: template-parts/dashboard/settings.php:51
+msgid "Receive the important alerts on WhatsApp"
+msgstr "Recevoir les alertes importantes sur WhatsApp"
+
+#: template-parts/dashboard/settings.php:53
+msgid ""
+"You answered STOP on WhatsApp: tick the box again to receive the alerts."
+msgstr ""
+"Vous avez répondu STOP sur WhatsApp : cochez à nouveau la case pour recevoir"
+" les alertes."
+
+#: template-parts/dashboard/settings.php:57
+msgid "Number:"
+msgstr "Numéro :"
+
+#: template-parts/dashboard/settings.php:58
+msgid "verified"
+msgstr "vérifié"
+
+#: template-parts/dashboard/settings.php:60
+msgid ""
+"The phone of your account is not an Algerian mobile number (05, 06, 07): the"
+" alerts cannot be sent."
+msgstr ""
+"Le téléphone de votre compte n'est pas un mobile algérien (05, 06, 07) : les"
+" alertes ne peuvent pas être envoyées."
+
+#: template-parts/dashboard/settings.php:62
+msgid "Change it in the company profile"
+msgstr "Changer dans le profil de l'entreprise"
+
+#: template-parts/dashboard/settings.php:64
+msgid "Tell me about:"
+msgstr "Me prévenir pour :"
+
+#: template-parts/dashboard/settings.php:70
+msgid ""
+"The e-mail is always sent too. To stop from WhatsApp, answer « STOP ». The "
+"message only holds a summary and a link: the details stay on ReuSteel."
+msgstr ""
+"L'e-mail reste toujours envoyé. Pour arrêter depuis WhatsApp, répondez « "
+"STOP ». Le message ne contient qu'un résumé et un lien : les détails restent"
+" sur ReuSteel."
+
+#: template-parts/dashboard/settings.php:76
 msgid "Create a password"
 msgstr "Créer un mot de passe"
 
-#: template-parts/dashboard/settings.php:36
+#: template-parts/dashboard/settings.php:76
 msgid "Change password"
 msgstr "Changer le mot de passe"
 
-#: template-parts/dashboard/settings.php:38
+#: template-parts/dashboard/settings.php:78
 msgid ""
 "Your account was created with Google or Facebook. You can also create a "
 "password to sign in with your e-mail or your phone."
@@ -9537,12 +9612,12 @@ msgstr ""
 "Votre compte a été créé avec Google ou Facebook. Vous pouvez aussi créer un "
 "mot de passe pour vous connecter avec votre e-mail ou votre téléphone."
 
-#: template-parts/dashboard/settings.php:40
-#: template-parts/dashboard/settings.php:46
+#: template-parts/dashboard/settings.php:80
+#: template-parts/dashboard/settings.php:86
 msgid "New password"
 msgstr "Nouveau mot de passe"
 
-#: template-parts/dashboard/settings.php:42
+#: template-parts/dashboard/settings.php:82
 msgid ""
 "At least 10 characters. Leave empty to keep signing in with Google or "
 "Facebook only."
@@ -9550,11 +9625,11 @@ msgstr ""
 "Au moins 10 caractères. Laissez vide pour continuer à vous connecter "
 "seulement avec Google ou Facebook."
 
-#: template-parts/dashboard/settings.php:45
+#: template-parts/dashboard/settings.php:85
 msgid "Current password"
 msgstr "Mot de passe actuel"
 
-#: template-parts/dashboard/settings.php:48
+#: template-parts/dashboard/settings.php:88
 msgid "Leave empty to keep your current password. At least 10 characters."
 msgstr ""
 "Laissez vide pour garder le mot de passe actuel. Au moins 10 caractères."
@@ -9932,25 +10007,33 @@ msgstr "Envoyer pour vérification"
 msgid "Your contact details are verified."
 msgstr "Vos coordonnées sont vérifiées."
 
-#: template-parts/dashboard/verify-phone.php:19
+#: template-parts/dashboard/verify-phone.php:25
 msgid "Enter your verification code"
 msgstr "Saisissez votre code de vérification"
 
-#: template-parts/dashboard/verify-phone.php:22
+#: template-parts/dashboard/verify-phone.php:28
 msgid "Verification code"
 msgstr "Code de vérification"
 
-#: template-parts/dashboard/verify-phone.php:25
+#: template-parts/dashboard/verify-phone.php:31
 msgid "Verify"
 msgstr "Vérifier"
 
-#: template-parts/dashboard/verify-phone.php:28
+#: template-parts/dashboard/verify-phone.php:34
 msgid "No code received?"
 msgstr "Pas de code reçu ?"
 
-#: template-parts/dashboard/verify-phone.php:28
+#: template-parts/dashboard/verify-phone.php:34
+msgid "Send again on WhatsApp"
+msgstr "Renvoyer sur WhatsApp"
+
+#: template-parts/dashboard/verify-phone.php:34
 msgid "Send a new code"
 msgstr "Envoyer un nouveau code"
+
+#: template-parts/dashboard/verify-phone.php:36
+msgid "Receive it by e-mail"
+msgstr "Recevoir par e-mail"
 
 #: template-parts/directory.php:37
 msgid ""
@@ -10560,19 +10643,19 @@ msgstr "Nom commercial (facultatif)"
 msgid "At least 10 characters."
 msgstr "Au moins 10 caractères."
 
-#: templates/auth-register.php:112
+#: templates/auth-register.php:113
 msgid "Create my account"
 msgstr "Créer mon compte"
 
 #. translators: %s: Google or Facebook.
-#: templates/auth-register.php:117
+#: templates/auth-register.php:118
 msgid ""
 "No password and no code to type: your address is already verified by %s."
 msgstr ""
 "Pas de mot de passe ni de code à saisir : votre adresse est déjà vérifiée "
 "par %s."
 
-#: templates/auth-register.php:121
+#: templates/auth-register.php:122
 msgid ""
 "You will receive a 6-digit code to verify your account. Sending your "
 "documents later unlocks the verified badge."
@@ -10580,7 +10663,7 @@ msgstr ""
 "Vous recevrez un code à 6 chiffres pour vérifier votre compte. L’envoi de "
 "vos documents débloque ensuite le badge vérifié."
 
-#: templates/auth-register.php:122
+#: templates/auth-register.php:123
 msgid "Already registered?"
 msgstr "Déjà inscrit ?"
 
@@ -11382,43 +11465,43 @@ msgstr ""
 msgid "Your documents and studies stay confidential."
 msgstr "Vos documents et études restent confidentiels."
 
-#: templates/engineer-apply.php:308
+#: templates/engineer-apply.php:309
 msgid "I also accept the rules of partner engineers above."
 msgstr "J'accepte aussi les règles des ingénieurs partenaires ci-dessus."
 
-#: templates/engineer-apply.php:314
+#: templates/engineer-apply.php:315
 msgid "Check and confirm"
 msgstr "Vérifiez et confirmez"
 
-#: templates/engineer-apply.php:315
+#: templates/engineer-apply.php:316
 msgid "Read your application again, then send it."
 msgstr "Relisez votre candidature, puis envoyez-la."
 
-#: templates/engineer-apply.php:315
+#: templates/engineer-apply.php:316
 msgid ""
 "Read your application again, then type the code sent to your e-mail address."
 msgstr ""
 "Relisez votre candidature, puis saisissez le code envoyé à votre adresse "
 "e-mail."
 
-#: templates/engineer-apply.php:317
+#: templates/engineer-apply.php:318
 msgid "Personal"
 msgstr "Personnel"
 
 #. translators: %d: position.
-#: templates/engineer-apply.php:326
+#: templates/engineer-apply.php:327
 msgid "Digit %d of the code"
 msgstr "Chiffre %d du code"
 
-#: templates/engineer-apply.php:329
+#: templates/engineer-apply.php:330
 msgid "Not received? Check your spam folder."
 msgstr "Pas reçu ? Vérifiez les spams."
 
-#: templates/engineer-apply.php:341
+#: templates/engineer-apply.php:342
 msgid "Confirm and send"
 msgstr "Confirmer et envoyer"
 
-#: templates/engineer-apply.php:341
+#: templates/engineer-apply.php:342
 msgid "Send my application again"
 msgstr "Renvoyer ma candidature"
 

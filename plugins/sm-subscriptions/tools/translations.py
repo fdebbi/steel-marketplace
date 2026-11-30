@@ -225,3 +225,6 @@ T.update({
 T.update({
 'This tool uses %1$s credits and you have %2$s left. Buy a pack of AI credits or upgrade your plan.': ('Cet outil utilise %1$s crédits et il vous en reste %2$s. Achetez un pack de crédits IA ou passez à une formule supérieure.', 'تستعمل هذه الأداة %1$s أرصدة ويتبقى لك %2$s. اشترِ باقة أرصدة أو رقِّ اشتراكك.'),
 })
+T.update({  # 0.6.0
+'WhatsApp alerts': ('Alertes WhatsApp', 'تنبيهات WhatsApp'),
+})

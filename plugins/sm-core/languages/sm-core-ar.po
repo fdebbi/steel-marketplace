@@ -163,20 +163,20 @@ msgstr "أدخل اسم المؤسسة أو المكتب (من 2 إلى 120 حر
 msgid "Enter a valid phone number."
 msgstr "أدخل رقم هاتف صحيحا."
 
-#: src/Accounts/CompanyForms.php:41 src/Accounts/Registration.php:164
+#: src/Accounts/CompanyForms.php:41 src/Accounts/Registration.php:168
 #: src/Rest/Api.php:196
 msgid "Choose your wilaya."
 msgstr "اختر ولايتك."
 
-#: src/Accounts/CompanyForms.php:45 src/Accounts/Registration.php:180
+#: src/Accounts/CompanyForms.php:45 src/Accounts/Registration.php:184
 msgid "Enter a valid e-mail address."
 msgstr "أدخل بريدا إلكترونيا صحيحا."
 
-#: src/Accounts/CompanyForms.php:57 src/Accounts/Registration.php:145
+#: src/Accounts/CompanyForms.php:57 src/Accounts/Registration.php:149
 msgid "Choose at least one type of company."
 msgstr "اختر نوع شركة واحدا على الأقل."
 
-#: src/Accounts/CompanyForms.php:57 src/Accounts/Registration.php:145
+#: src/Accounts/CompanyForms.php:57 src/Accounts/Registration.php:149
 msgid "Choose at least one trade."
 msgstr "اختر مهنة واحدة على الأقل."
 
@@ -184,7 +184,7 @@ msgstr "اختر مهنة واحدة على الأقل."
 msgid "Company profile saved."
 msgstr "تم حفظ ملف المؤسسة."
 
-#: src/Accounts/CompanyForms.php:118 src/Accounts/Registration.php:159
+#: src/Accounts/CompanyForms.php:118 src/Accounts/Registration.php:163
 msgid "Enter your full name."
 msgstr "أدخل اسمك الكامل."
 
@@ -192,29 +192,29 @@ msgstr "أدخل اسمك الكامل."
 msgid "Your current password is not correct."
 msgstr "كلمة المرور الحالية غير صحيحة."
 
-#: src/Accounts/CompanyForms.php:134 src/Accounts/Registration.php:188
+#: src/Accounts/CompanyForms.php:134 src/Accounts/Registration.php:192
 msgid "The password must have at least 10 characters."
 msgstr "يجب أن تتكون كلمة المرور من 10 أحرف على الأقل."
 
-#: src/Accounts/CompanyForms.php:153
+#: src/Accounts/CompanyForms.php:154
 msgid "Settings saved."
 msgstr "تم حفظ الإعدادات."
 
-#: src/Accounts/PhoneVerification.php:56
+#: src/Accounts/PhoneVerification.php:63
 msgid "Wait one minute before asking for a new code."
 msgstr "انتظر دقيقة قبل طلب رمز جديد."
 
 #. translators: 1: platform name, 2: 6-digit code.
-#: src/Accounts/PhoneVerification.php:65
+#: src/Accounts/PhoneVerification.php:83
 msgid "%1$s: your verification code is %2$s. It expires in 10 minutes."
 msgstr "%1$s: رمز التحقق الخاص بك هو %2$s. تنتهي صلاحيته خلال 10 دقائق."
 
-#: src/Accounts/PhoneVerification.php:74
+#: src/Accounts/PhoneVerification.php:92
 msgid "Your verification code"
 msgstr "رمز التحقق الخاص بك"
 
 #. translators: 1: platform name, 2: 6-digit code.
-#: src/Accounts/PhoneVerification.php:77
+#: src/Accounts/PhoneVerification.php:95
 msgid ""
 "Your %1$s verification code is %2$s. It expires in 10 minutes. If you did "
 "not create an account, ignore this message."
@@ -223,40 +223,45 @@ msgstr ""
 "تنشئ حسابا، تجاهل هذه الرسالة."
 
 #. translators: %s: masked phone number.
-#: src/Accounts/PhoneVerification.php:116
+#: src/Accounts/PhoneVerification.php:135
+msgid "A 6-digit code was sent on WhatsApp to %s."
+msgstr "أُرسل رمز من 6 أرقام عبر WhatsApp إلى %s."
+
+#. translators: %s: masked phone number.
+#: src/Accounts/PhoneVerification.php:140
 msgid "A 6-digit code was sent by SMS to %s."
 msgstr "أُرسل رمز من 6 أرقام عبر رسالة قصيرة إلى %s."
 
 #. translators: %s: masked e-mail address.
-#: src/Accounts/PhoneVerification.php:121
+#: src/Accounts/PhoneVerification.php:145
 msgid "A 6-digit code was sent to %s."
 msgstr "أُرسل رمز من 6 أرقام إلى %s."
 
-#: src/Accounts/PhoneVerification.php:128
+#: src/Accounts/PhoneVerification.php:152
 msgid "Ask for a new code."
 msgstr "اطلب رمزا جديدا."
 
-#: src/Accounts/PhoneVerification.php:131
+#: src/Accounts/PhoneVerification.php:155
 msgid "This code has expired. Ask for a new one."
 msgstr "انتهت صلاحية هذا الرمز. اطلب رمزا جديدا."
 
-#: src/Accounts/PhoneVerification.php:134
+#: src/Accounts/PhoneVerification.php:158
 msgid "Too many wrong codes. Ask for a new one."
 msgstr "رموز خاطئة كثيرة. اطلب رمزا جديدا."
 
-#: src/Accounts/PhoneVerification.php:140
+#: src/Accounts/PhoneVerification.php:164
 msgid "Wrong code. Check it and try again."
 msgstr "رمز خاطئ. تحقق منه وأعد المحاولة."
 
-#: src/Accounts/PhoneVerification.php:164
+#: src/Accounts/PhoneVerification.php:191
 msgid "Your account is verified."
 msgstr "حسابك موثّق."
 
-#: src/Accounts/PhoneVerification.php:165
+#: src/Accounts/PhoneVerification.php:192
 msgid "Your account is verified. You can now publish."
 msgstr "تم توثيق حسابك. يمكنك الآن النشر."
 
-#: src/Accounts/PhoneVerification.php:172
+#: src/Accounts/PhoneVerification.php:199
 msgid "Too many codes requested. Try again in an hour."
 msgstr "طلبت رموزا كثيرة. أعد المحاولة بعد ساعة."
 
@@ -268,31 +273,31 @@ msgstr "تسجيلات كثيرة من هذا الاتصال. أعد المحا�
 msgid "Welcome! Your account is created."
 msgstr "مرحبا! تم إنشاء حسابك."
 
-#: src/Accounts/Registration.php:155
+#: src/Accounts/Registration.php:159
 msgid "Enter the company name (2 to 120 characters)."
 msgstr "أدخل اسم الشركة (من 2 إلى 120 حرفا)."
 
-#: src/Accounts/Registration.php:169
+#: src/Accounts/Registration.php:173
 msgid ""
 "Enter a valid Algerian mobile number (05, 06 or 07 followed by 8 digits)."
 msgstr "أدخل رقم هاتف نقال جزائري صحيحا (05 أو 06 أو 07 متبوعا بـ 8 أرقام)."
 
-#: src/Accounts/Registration.php:171
+#: src/Accounts/Registration.php:175
 msgid "This phone number is already used by another account."
 msgstr "هذا الرقم مستعمل في حساب آخر."
 
-#: src/Accounts/Registration.php:178
+#: src/Accounts/Registration.php:182
 msgid ""
 "An account already exists with this e-mail. Sign in with your password."
 msgstr "يوجد حساب بهذا البريد الإلكتروني. سجّل الدخول بكلمة المرور."
 
-#: src/Accounts/Registration.php:182
+#: src/Accounts/Registration.php:186
 msgid ""
 "An account already exists with this e-mail. Sign in or reset your password."
 msgstr ""
 "يوجد حساب بهذا البريد الإلكتروني. سجّل الدخول أو أعد تعيين كلمة المرور."
 
-#: src/Accounts/Registration.php:192
+#: src/Accounts/Registration.php:196
 msgid "Tick the box to accept the terms and the privacy policy."
 msgstr "حدّد الخانة للموافقة على الشروط وسياسة الخصوصية."
 
@@ -337,10 +342,6 @@ msgstr ""
 "حسابك في %s لا يقدّم بريدًا إلكترونيًا مؤكدًا. أنشئ حسابك باستخدام بريدك "
 "الإلكتروني."
 
-#: src/Accounts/Social.php:516
-msgid "One more step: complete your account."
-msgstr "خطوة أخيرة: أكمل حسابك."
-
 #: src/Admin/Admin.php:44
 msgid "Overview"
 msgstr "نظرة عامة"
@@ -375,6 +376,7 @@ msgstr "سجل النشاط"
 
 #: src/Admin/Admin.php:65 src/Admin/LegalAdmin.php:67
 #: src/Admin/MailAdmin.php:74 src/Admin/Terms.php:233
+#: src/Admin/WhatsAppAdmin.php:133
 msgid "Saved."
 msgstr "تم الحفظ."
 
@@ -650,6 +652,10 @@ msgstr "قناة رمز التحقق"
 #: src/Admin/Admin.php:361
 msgid "SMS"
 msgstr "رسالة قصيرة"
+
+#: src/Admin/Admin.php:361
+msgid "WhatsApp (Algerian mobiles), otherwise e-mail"
+msgstr "WhatsApp (الهواتف المحمولة الجزائرية)، وإلا فالبريد الإلكتروني"
 
 #: src/Admin/Admin.php:361
 msgid "E-mail (no SMS gateway configured)"
@@ -943,6 +949,7 @@ msgid "Templates"
 msgstr "النماذج"
 
 #: src/Admin/MailAdmin.php:188 src/Admin/MailAdmin.php:222
+#: src/Admin/WhatsAppAdmin.php:94 src/Admin/WhatsAppAdmin.php:122
 msgid "Send"
 msgstr "إرسال"
 
@@ -969,7 +976,7 @@ msgstr ""
 msgid "Notification"
 msgstr "الإشعار"
 
-#: src/Admin/MailAdmin.php:214
+#: src/Admin/MailAdmin.php:214 src/Admin/WhatsAppAdmin.php:94
 msgid "Template"
 msgstr "النموذج"
 
@@ -1258,7 +1265,7 @@ msgstr ""
 "{titre} و{message} هما النصان الأصليان للإشعار؛ إن لم يُستعمل {lien} يُضاف "
 "زر «فتح»."
 
-#: src/Admin/MailAdmin.php:442
+#: src/Admin/MailAdmin.php:442 src/Admin/WhatsAppAdmin.php:94
 msgid "Message"
 msgstr "الرسالة"
 
@@ -1373,40 +1380,40 @@ msgstr "عام"
 msgid "Google / Facebook sign-in"
 msgstr "الدخول عبر Google / Facebook"
 
-#: src/Admin/SocialAdmin.php:38
+#: src/Admin/SocialAdmin.php:39 src/Admin/WhatsAppAdmin.php:59
 msgid "Turned off"
 msgstr "معطّل"
 
-#: src/Admin/SocialAdmin.php:41
+#: src/Admin/SocialAdmin.php:42
 msgid "Keys missing: the button is not shown"
 msgstr "المفاتيح ناقصة: الزر غير معروض"
 
 #. translators: %s: date.
-#: src/Admin/SocialAdmin.php:45
+#: src/Admin/SocialAdmin.php:46
 msgid "Ready — tested on %s"
 msgstr "جاهز — اختُبر في %s"
 
-#: src/Admin/SocialAdmin.php:47
+#: src/Admin/SocialAdmin.php:48 src/Admin/WhatsAppAdmin.php:66
 msgid "Ready — not tested yet"
 msgstr "جاهز — لم يُختبر بعد"
 
-#: src/Admin/SocialAdmin.php:53
+#: src/Admin/SocialAdmin.php:54
 msgid "Client ID"
 msgstr "معرّف العميل (Client ID)"
 
-#: src/Admin/SocialAdmin.php:53
+#: src/Admin/SocialAdmin.php:54
 msgid "Client secret"
 msgstr "المفتاح السري (Client secret)"
 
-#: src/Admin/SocialAdmin.php:54
+#: src/Admin/SocialAdmin.php:55
 msgid "App ID"
 msgstr "معرّف التطبيق (App ID)"
 
-#: src/Admin/SocialAdmin.php:54
+#: src/Admin/SocialAdmin.php:55
 msgid "App secret"
 msgstr "المفتاح السري (App secret)"
 
-#: src/Admin/SocialAdmin.php:62
+#: src/Admin/SocialAdmin.php:63
 msgid ""
 "Sign-up and sign-in in one click. A button is shown on the site only when it"
 " is turned on and its two keys are filled in. The person then completes the "
@@ -1417,46 +1424,46 @@ msgstr ""
 "الشروط)."
 
 #. translators: %s: Google or Facebook.
-#: src/Admin/SocialAdmin.php:72
+#: src/Admin/SocialAdmin.php:73
 msgid "Sign-up and sign-in with %s"
 msgstr "التسجيل والدخول باستخدام %s"
 
 #. translators: %s: Google or Facebook.
-#: src/Admin/SocialAdmin.php:72
+#: src/Admin/SocialAdmin.php:73 src/Admin/WhatsAppAdmin.php:73
 msgid "Turned on"
 msgstr "مفعّل"
 
-#: src/Admin/SocialAdmin.php:74
+#: src/Admin/SocialAdmin.php:75 src/Admin/WhatsAppAdmin.php:77
 msgid "(saved — type to replace)"
 msgstr "(محفوظ — اكتب لاستبداله)"
 
-#: src/Admin/SocialAdmin.php:75
+#: src/Admin/SocialAdmin.php:76 src/Admin/WhatsAppAdmin.php:77
 msgid "Kept encrypted; never shown again."
 msgstr "يُحفظ مشفّرًا ولا يُعرض مجددًا."
 
-#: src/Admin/SocialAdmin.php:77
+#: src/Admin/SocialAdmin.php:78 src/Admin/WhatsAppAdmin.php:79
 msgid "Delete the saved secret"
 msgstr "حذف المفتاح المحفوظ"
 
 #. translators: %s: Google Cloud Console or Meta for Developers.
-#: src/Admin/SocialAdmin.php:81
+#: src/Admin/SocialAdmin.php:82
 msgid "Return address to copy in %s"
 msgstr "عنوان الرجوع الذي يُنسخ في %s"
 
 #. translators: %s: Google Cloud Console or Meta for Developers.
-#: src/Admin/SocialAdmin.php:81
+#: src/Admin/SocialAdmin.php:82 src/Admin/WhatsAppAdmin.php:83
 msgid "Copy"
 msgstr "نسخ"
 
-#: src/Admin/SocialAdmin.php:84
+#: src/Admin/SocialAdmin.php:85
 msgid "Test"
 msgstr "اختبار"
 
-#: src/Admin/SocialAdmin.php:84
+#: src/Admin/SocialAdmin.php:85
 msgid "Test the keys with my account"
 msgstr "اختبار المفاتيح بحسابي"
 
-#: src/Admin/SocialAdmin.php:84
+#: src/Admin/SocialAdmin.php:85
 msgid ""
 "Opens the provider page, then comes back here with the result. No account is"
 " created or changed."
@@ -1599,6 +1606,180 @@ msgstr "عنصر غير معروف."
 msgid "The image must be a JPG, PNG or WEBP file."
 msgstr "يجب أن تكون الصورة ملف JPG أو PNG أو WEBP."
 
+#: src/Admin/WhatsAppAdmin.php:38
+msgid "Approved"
+msgstr "مقبول"
+
+#: src/Admin/WhatsAppAdmin.php:41
+msgid "Rejected"
+msgstr "مرفوض"
+
+#: src/Admin/WhatsAppAdmin.php:44
+msgid "Not sent"
+msgstr "غير مرسل"
+
+#: src/Admin/WhatsAppAdmin.php:46
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#: src/Admin/WhatsAppAdmin.php:61
+msgid "Keys missing: nothing is shown on the site"
+msgstr "المفاتيح ناقصة: لا يظهر شيء في الموقع"
+
+#. translators: %s: date.
+#: src/Admin/WhatsAppAdmin.php:64
+msgid "Ready — test message received on %s"
+msgstr "جاهز — استُلمت رسالة الاختبار في %s"
+
+#: src/Admin/WhatsAppAdmin.php:68
+msgid ""
+"WhatsApp alerts and verification codes through the official API of Meta "
+"(WhatsApp Business Platform). The e-mail is always sent too. Each delivered "
+"message is charged by Meta to ReuSteel."
+msgstr ""
+"تنبيهات ورموز التحقق عبر WhatsApp من خلال الواجهة الرسمية لـ Meta (WhatsApp "
+"Business Platform). يُرسل البريد الإلكتروني دائمًا أيضًا. تفوتر Meta كل "
+"رسالة مُسلّمة على ReuSteel."
+
+#: src/Admin/WhatsAppAdmin.php:72
+msgid "Connection to Meta"
+msgstr "الاتصال بـ Meta"
+
+#: src/Admin/WhatsAppAdmin.php:73
+msgid "WhatsApp alerts and codes"
+msgstr "تنبيهات ورموز WhatsApp"
+
+#: src/Admin/WhatsAppAdmin.php:74
+msgid "Phone number ID"
+msgstr "معرّف الرقم (Phone number ID)"
+
+#: src/Admin/WhatsAppAdmin.php:75
+msgid "WhatsApp Business account ID"
+msgstr "معرّف حساب WhatsApp Business (WABA ID)"
+
+#: src/Admin/WhatsAppAdmin.php:75
+msgid "Needed to send the message templates to Meta and read their state."
+msgstr "ضروري لإرسال نماذج الرسائل إلى Meta وقراءة حالتها."
+
+#: src/Admin/WhatsAppAdmin.php:76
+msgid "Permanent access token"
+msgstr "رمز الوصول الدائم"
+
+#: src/Admin/WhatsAppAdmin.php:76
+msgid "App secret (signature of the webhook)"
+msgstr "المفتاح السري للتطبيق (توقيع الـ webhook)"
+
+#: src/Admin/WhatsAppAdmin.php:83
+msgid "Webhook to copy in Meta"
+msgstr "Webhook يُنسخ في Meta"
+
+#: src/Admin/WhatsAppAdmin.php:83
+msgid "Verify token:"
+msgstr "رمز التحقق:"
+
+#: src/Admin/WhatsAppAdmin.php:83
+msgid ""
+"Receives the state of the messages (failures) and the « STOP » of the users."
+" Subscribe to the field « messages »."
+msgstr ""
+"يستقبل حالة الرسائل (الإخفاقات) و« STOP » المستخدمين. اشترك في الحقل « "
+"messages »."
+
+#: src/Admin/WhatsAppAdmin.php:86
+msgid "Cost"
+msgstr "التكلفة"
+
+#: src/Admin/WhatsAppAdmin.php:87
+msgid "Cap per month"
+msgstr "الحد الشهري"
+
+#: src/Admin/WhatsAppAdmin.php:87
+msgid "messages"
+msgstr "رسالة"
+
+#: src/Admin/WhatsAppAdmin.php:87
+msgid ""
+"Beyond it, no more WhatsApp alerts until next month and the codes go by "
+"e-mail; you are warned at 80 %. 0 = no cap."
+msgstr ""
+"بعده تتوقف تنبيهات WhatsApp حتى الشهر الموالي وتُرسل الرموز بالبريد "
+"الإلكتروني؛ تُنبَّه عند 80 %. 0 = بلا حد."
+
+#. translators: 1: messages this month, 2: cap, 3: codes, 4: alerts, 5:
+#. failures.
+#: src/Admin/WhatsAppAdmin.php:90
+msgid "This month"
+msgstr "هذا الشهر"
+
+#. translators: 1: messages this month, 2: cap, 3: codes, 4: alerts, 5:
+#. failures.
+#: src/Admin/WhatsAppAdmin.php:90
+msgid "%1$d / %2$s messages — codes: %3$d · alerts: %4$d · failures: %5$d"
+msgstr "%1$d / %2$s رسالة — رموز: %3$d · تنبيهات: %4$d · إخفاقات: %5$d"
+
+#: src/Admin/WhatsAppAdmin.php:93
+msgid "Messages (templates validated by Meta)"
+msgstr "الرسائل (نماذج تعتمدها Meta)"
+
+#: src/Admin/WhatsAppAdmin.php:95
+msgid "Verification code (every new account)"
+msgstr "رمز التحقق (كل حساب جديد)"
+
+#: src/Admin/WhatsAppAdmin.php:98
+msgid "Partner engineer, any plan"
+msgstr "المهندس الشريك، أي صيغة"
+
+#: src/Admin/WhatsAppAdmin.php:98
+msgid "Paid plans"
+msgstr "الصيغ المدفوعة"
+
+#: src/Admin/WhatsAppAdmin.php:104
+msgid "Texts (FR, AR, EN)"
+msgstr "النصوص (FR، AR، EN)"
+
+#: src/Admin/WhatsAppAdmin.php:104
+msgid ""
+"{{1}} = the subject of the alert (for example the reference and the "
+"product). A changed text is sent again to Meta for validation."
+msgstr ""
+"{{1}} = موضوع التنبيه (مثلًا المرجع والمنتج). يُعاد إرسال النص المعدّل إلى "
+"Meta للاعتماد."
+
+#: src/Admin/WhatsAppAdmin.php:107
+msgid "Button"
+msgstr "الزر"
+
+#: src/Admin/WhatsAppAdmin.php:116
+msgid "Templates at Meta and test"
+msgstr "النماذج لدى Meta والاختبار"
+
+#: src/Admin/WhatsAppAdmin.php:119
+msgid "Send the templates to Meta for validation"
+msgstr "إرسال النماذج إلى Meta للاعتماد"
+
+#: src/Admin/WhatsAppAdmin.php:119
+msgid "Refresh the state"
+msgstr "تحديث الحالة"
+
+#: src/Admin/WhatsAppAdmin.php:122
+msgid "Send a test message (a fictitious code) to"
+msgstr "إرسال رسالة اختبار (رمز وهمي) إلى"
+
+#. translators: %d: number of templates.
+#: src/Admin/WhatsAppAdmin.php:144
+msgid ""
+"%d templates sent to Meta for validation (usually a few minutes to a few "
+"hours)."
+msgstr "أُرسل %d نموذجًا إلى Meta للاعتماد (عادة من بضع دقائق إلى بضع ساعات)."
+
+#: src/Admin/WhatsAppAdmin.php:148
+msgid "State of the templates read again."
+msgstr "أُعيدت قراءة حالة النماذج."
+
+#: src/Admin/WhatsAppAdmin.php:157
+msgid "Test message sent: check WhatsApp on this phone."
+msgstr "أُرسلت رسالة الاختبار: تحقق من WhatsApp على هذا الهاتف."
+
 #. translators: %d: maximum number of files.
 #: src/Content/Media.php:76
 msgid "Only the first %d files were kept."
@@ -1639,20 +1820,20 @@ msgstr "تم إرسال استفسارك. ستتواصل معك المؤسسة �
 msgid "Enquiry not found."
 msgstr "الاستفسار غير موجود."
 
-#: src/Legal/Legal.php:435
+#: src/Legal/Legal.php:462
 msgid "Terms and privacy policy"
 msgstr "الشروط وسياسة الخصوصية"
 
-#: src/Legal/Legal.php:435
+#: src/Legal/Legal.php:462
 msgid "Accepted"
 msgstr "تمت الموافقة"
 
 #. translators: 1: version of the texts, 2: date and time.
-#: src/Legal/Legal.php:438
+#: src/Legal/Legal.php:465
 msgid "Version %1$s, on %2$s"
 msgstr "الإصدار %1$s، بتاريخ %2$s"
 
-#: src/Legal/Legal.php:440
+#: src/Legal/Legal.php:467
 msgid "Not accepted yet (account created before the checkbox)."
 msgstr "لم تتم الموافقة بعد (حساب أُنشئ قبل خانة الموافقة)."
 
@@ -2208,12 +2389,12 @@ msgstr "طلب التوثيق يحتاج إلى تعديلات"
 msgid "The platform team could not validate your documents."
 msgstr "لم يتمكن فريق المنصة من قبول وثائقك."
 
-#: src/Notifications/Notifications.php:137
+#: src/Notifications/Notifications.php:139
 msgid "Open"
 msgstr "فتح"
 
-#: src/Notifications/Notifications.php:139
-#: src/Notifications/Notifications.php:157
+#: src/Notifications/Notifications.php:141
+#: src/Notifications/Notifications.php:159
 msgid "You receive this e-mail because you have an account on the platform."
 msgstr "تصلك هذه الرسالة لأن لديك حسابا على المنصة."
 
@@ -2404,3 +2585,50 @@ msgstr "الوثيقة غير موجودة."
 #: src/Verification/Verifications.php:277
 msgid "You are not allowed to view this document."
 msgstr "غير مسموح لك بالاطلاع على هذه الوثيقة."
+
+#: src/WhatsApp/WhatsApp.php:64
+msgid "New purchase or new offer on my listings"
+msgstr "طلب شراء أو عرض جديد على إعلاناتي"
+
+#: src/WhatsApp/WhatsApp.php:65
+msgid "Offer accepted (contact details available)"
+msgstr "قبول عرض (معلومات الاتصال متاحة)"
+
+#: src/WhatsApp/WhatsApp.php:66
+msgid "Visit request and answer"
+msgstr "طلب زيارة والرد عليه"
+
+#: src/WhatsApp/WhatsApp.php:67
+msgid "Offer received on my request for quotation"
+msgstr "عرض مستلم على طلب عرض الأسعار"
+
+#: src/WhatsApp/WhatsApp.php:68
+msgid "New mission (partner engineer)"
+msgstr "مهمة جديدة (مهندس شريك)"
+
+#: src/WhatsApp/WhatsApp.php:69
+msgid "Plan activated or ending soon"
+msgstr "تفعيل الاشتراك أو قرب انتهائه"
+
+#. translators: 1: messages sent, 2: monthly cap.
+#: src/WhatsApp/WhatsApp.php:233
+msgid ""
+"WhatsApp: %1$d messages sent this month out of a cap of %2$d. When the cap "
+"is reached, the alerts stop until next month and the codes go by e-mail. "
+"Change the cap in SM → Settings → WhatsApp."
+msgstr ""
+"WhatsApp: أُرسلت %1$d رسالة هذا الشهر من حد %2$d. عند بلوغ الحد تتوقف "
+"التنبيهات حتى الشهر الموالي وتُرسل الرموز بالبريد. غيّر الحد في SM ← "
+"الإعدادات ← WhatsApp."
+
+#: src/WhatsApp/WhatsApp.php:234
+msgid "WhatsApp: 80 % of the monthly cap"
+msgstr "WhatsApp: 80 % من الحد الشهري"
+
+#: src/WhatsApp/WhatsApp.php:529
+msgid "Fill in the WhatsApp Business account ID first."
+msgstr "املأ أولًا معرّف حساب WhatsApp Business."
+
+#: src/WhatsApp/WhatsApp.php:576
+msgid "Enter an Algerian mobile number (05, 06 or 07)."
+msgstr "أدخل رقم هاتف محمول جزائري (05 أو 06 أو 07)."

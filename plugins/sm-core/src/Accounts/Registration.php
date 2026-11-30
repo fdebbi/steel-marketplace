@@ -101,8 +101,12 @@ final class Registration {
 			return $company_id;
 		}
 		// The welcome e-mail carries the verification code (e-mail channel).
-		if ( empty( $data['social'] ) && 'engineer' !== $data['class'] && 'email' === PhoneVerification::channel() && \SM\Core\Mail\Settings::user_on( 'account.registered' ) ) {
+		if ( empty( $data['social'] ) && 'engineer' !== $data['class'] && 'email' === PhoneVerification::channel( $user_id ) && \SM\Core\Mail\Settings::user_on( 'account.registered' ) ) {
 			self::$welcome_codes[ $user_id ] = PhoneVerification::issue( $user_id );
+		}
+		// 0.12.0: box « Also send me the important alerts on WhatsApp ».
+		if ( Forms::post( 'whatsapp' ) && \SM\Core\WhatsApp\WhatsApp::signup_box() ) {
+			update_user_meta( $user_id, \SM\Core\WhatsApp\WhatsApp::OPTIN, time() );
 		}
 		AuditLog::add( 'account.registered', 'company', $company_id, array( 'class' => $data['class'], 'activities' => $data['activities'], 'via' => $data['social']['provider'] ?? '' ), $user_id, $company_id );
 		return array( $user_id, $company_id );

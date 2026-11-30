@@ -1,5 +1,12 @@
 # Changelog — sm-marketplace
 
+## 0.66.0 — 2026-11-30 (avec sm-core 0.12.0, sm-subscriptions 0.6.0)
+
+- *Compte → Paramètres* : bloc **« Alertes WhatsApp »** — case « Recevoir les alertes importantes sur WhatsApp », numéro du compte (avec « vérifié » quand il l'a été par le code WhatsApp), choix des alertes ; verrouillé avec « Disponible avec les formules payantes » et « Voir les formules » sinon ; pas de message d'essai pour les utilisateurs.
+- Inscription et candidature d'ingénieur : case « M'envoyer aussi les alertes importantes sur WhatsApp » (« … les nouvelles missions » pour un ingénieur), jamais cochée d'avance.
+- Page de vérification : logo WhatsApp, « envoyé sur WhatsApp au +213 … », « Renvoyer sur WhatsApp » et « Recevoir par e-mail ».
+- `sm_whatsapp()`, `sm_whatsapp_mark()`, `sm_whatsapp_signup_box()`, `assets/css/45-whatsapp.css`.
+
 ## 0.65.0 — 2026-11-30 (avec sm-core 0.11.0, sm-engineering 0.8.2)
 
 - Boutons « Continuer avec Google » et « Continuer avec Facebook » (logos officiels) au-dessus des formulaires de connexion, d'inscription et de candidature d'ingénieur, puis « ou avec votre e-mail » ; aucun bouton quand ils sont désactivés (`sm_social_buttons()`).

@@ -107,6 +107,7 @@ get_template_part(
 					<?php sm_theme_error( 'password' ); ?>
 				</div>
 				<?php endif; ?>
+				<?php sm_whatsapp_signup_box(); // 0.66.0. ?>
 				<label class="sm-check sm-legal__consent"><input type="checkbox" name="terms" required><span><?php echo sm_legal_consent_text(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the function. ?></span></label>
 				<?php sm_theme_error( 'terms' ); ?>
 				<button class="sm-btn sm-btn--accent sm-btn--block sm-btn--lg" type="submit"><?php esc_html_e( 'Create my account', 'sm-marketplace' ); ?></button>

@@ -31,6 +31,46 @@ $lang = sm_theme_old( 'language', $account['language'] ?? sm_theme_current_langu
 			</div>
 		</fieldset>
 	</section>
+	<?php
+	$sm_wa = sm_whatsapp(); // 0.66.0: WhatsApp alerts.
+	if ( ! empty( $sm_wa['ready'] ) && ! empty( $sm_wa['alerts'] ) ) :
+		?>
+	<section class="sm-panel sm-wa" id="whatsapp">
+		<div class="sm-wa__head"><?php echo sm_whatsapp_mark(); // phpcs:ignore WordPress.Security.EscapeOutput ?><h2 class="sm-panel__title"><?php esc_html_e( 'WhatsApp alerts', 'sm-marketplace' ); ?></h2></div>
+		<?php if ( empty( $sm_wa['allowed'] ) ) : ?>
+			<div class="sm-wa__lock">
+				<?php sm_icon( 'lock' ); ?>
+				<div>
+					<b><?php esc_html_e( 'Available with the paid plans', 'sm-marketplace' ); ?></b>
+					<p class="sm-muted"><?php esc_html_e( 'Receive on WhatsApp the new offers, the accepted offers and the visit requests, in addition to the e-mail.', 'sm-marketplace' ); ?></p>
+					<a class="sm-btn sm-btn--accent" href="<?php echo esc_url( sm_page_url( 'account', array( 'view' => 'plan' ) ) ); ?>"><?php esc_html_e( 'See the plans', 'sm-marketplace' ); ?></a>
+				</div>
+			</div>
+		<?php else : ?>
+			<input type="hidden" name="wa_shown" value="1">
+			<label class="sm-check sm-wa__main"><input type="checkbox" name="wa_optin" value="1"<?php checked( ! empty( $sm_wa['optin'] ) ); ?>><span><?php esc_html_e( 'Receive the important alerts on WhatsApp', 'sm-marketplace' ); ?></span></label>
+			<?php if ( ! empty( $sm_wa['stopped'] ) ) : ?>
+				<p class="sm-help"><?php esc_html_e( 'You answered STOP on WhatsApp: tick the box again to receive the alerts.', 'sm-marketplace' ); ?></p>
+			<?php endif; ?>
+			<div class="sm-wa__num">
+				<?php if ( ! empty( $sm_wa['mobile'] ) ) : ?>
+					<span><?php esc_html_e( 'Number:', 'sm-marketplace' ); ?></span> <bdi dir="ltr"><?php echo esc_html( $sm_wa['phone'] ); ?></bdi>
+					<?php if ( ! empty( $sm_wa['verified'] ) ) : ?><span class="sm-wa__ok"><?php sm_icon( 'check' ); ?><?php esc_html_e( 'verified', 'sm-marketplace' ); ?></span><?php endif; ?>
+				<?php else : ?>
+					<span><?php esc_html_e( 'The phone of your account is not an Algerian mobile number (05, 06, 07): the alerts cannot be sent.', 'sm-marketplace' ); ?></span>
+				<?php endif; ?>
+				<a href="<?php echo esc_url( sm_page_url( 'account', array( 'view' => 'company' ) ) ); ?>"><?php esc_html_e( 'Change it in the company profile', 'sm-marketplace' ); ?></a>
+			</div>
+			<p class="sm-wa__for"><?php esc_html_e( 'Tell me about:', 'sm-marketplace' ); ?></p>
+			<div class="sm-wa__list">
+				<?php foreach ( $sm_wa['alerts'] as $sm_a ) : ?>
+					<label class="sm-check"><input type="checkbox" name="wa_alerts[]" value="<?php echo esc_attr( $sm_a['key'] ); ?>"<?php checked( $sm_a['on'] ); ?>><span><?php echo esc_html( $sm_a['label'] ); ?></span></label>
+				<?php endforeach; ?>
+			</div>
+			<p class="sm-help"><?php esc_html_e( 'The e-mail is always sent too. To stop from WhatsApp, answer « STOP ». The message only holds a summary and a link: the details stay on ReuSteel.', 'sm-marketplace' ); ?></p>
+		<?php endif; ?>
+	</section>
+	<?php endif; ?>
 	<?php $sm_nopass = ! empty( sm_social( 'login' )['nopass'] ); // 0.65.0: account made with Google or Facebook. ?>
 	<section class="sm-panel">
 		<h2 class="sm-panel__title"><?php echo esc_html( $sm_nopass ? __( 'Create a password', 'sm-marketplace' ) : __( 'Change password', 'sm-marketplace' ) ); ?></h2>

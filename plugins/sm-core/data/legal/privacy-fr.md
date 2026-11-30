@@ -38,6 +38,7 @@ Ces traitements reposent sur le **consentement** donné à l'inscription, sur l'
 - **L'équipe ReuSteel** : ce qui est nécessaire à la vérification, à la modération et au support.
 - **Nos prestataires techniques**, qui n'agissent que sur nos instructions : l'hébergeur du site ({host}), le service d'envoi d'e-mails, le fournisseur de l'assistant IA (seulement pour les envois faits à l'assistant) et, quand il sera actif, le service d'envoi de SMS. Les cartes du site sont affichées depuis OpenStreetMap, qui reçoit l'adresse IP du visiteur.
 - **Google ou Facebook**, seulement si vous vous connectez avec eux : ils savent alors que vous utilisez ReuSteel ; leurs propres politiques de confidentialité s'appliquent.
+- **WhatsApp (Meta)**, pour les codes de vérification et, si vous les avez choisies, les alertes importantes : votre numéro de mobile et un court message avec un lien. Vous pouvez arrêter les alertes depuis votre compte ou en répondant STOP.
 - **Les autorités**, sur demande légale.
 
 ## Article 5 — Données envoyées hors d'Algérie
