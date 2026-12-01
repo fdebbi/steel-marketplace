@@ -146,7 +146,7 @@ foreach ( (array) $def['units'] as $u ) {
 		<?php $kept = array_filter( array_map( 'absint', (array) ( $state['keep_photos'] ?? array() ) ) ); ?>
 		<?php sm_saved_files( array( 'ids' => $kept, 'field' => 'photos[]', 'keep' => 'keep_photos[]' ) ); ?>
 		<label class="sm-upload" data-sm-upload>
-			<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp">
+			<input type="file" name="photos[]" accept="image/*">
 			<?php sm_icon( 'camera', 'sm-upload__icon' ); ?>
 			<strong><?php echo esc_html( $kept ? __( 'Replace the image', 'sm-marketplace' ) : __( 'Add an image', 'sm-marketplace' ) ); ?></strong>
 			<small><?php echo esc_html( sprintf( /* translators: %d: MB. */ __( 'One image (JPG, PNG, WebP, %d MB maximum) that shows this service. Put your other photos in "Completed projects".', 'sm-marketplace' ), (int) ( $set['photo_mb'] ?? 8 ) ) ); ?></small>

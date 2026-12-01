@@ -613,3 +613,7 @@ Validé sur la maquette 0.37.
 - *SM → Types et catégories* a un nom et une description en anglais pour chaque élément (sm-core 0.12.1, sm-services 0.4.1). Vide : traduction intégrée pour les éléments de base, nom français pour les éléments ajoutés.
 - Services d'ingénierie : même règle (sm-engineering 0.8.3), avec une traduction anglaise intégrée des 6 services de base et de leurs prestations.
 - Types de projet, titres professionnels et spécialités des ingénieurs : même règle (sm-engineering 0.8.4).
+
+## Photos depuis le téléphone (2026-12-01)
+
+- Le champ photos des annonces et des services laisse le téléphone proposer appareil photo **ou** galerie (thème 0.66.1) ; seul le bouton « Prendre une photo » de l'optimiseur de découpe IA ouvre directement la caméra.

@@ -158,7 +158,7 @@ $steps = array(
 	<section class="sm-panel sm-step" data-step="2" hidden>
 		<h2 class="sm-panel__title"><?php esc_html_e( 'Photos and documents', 'sm-marketplace' ); ?></h2>
 		<label class="sm-upload" data-sm-upload>
-			<input type="file" name="photos[]" accept="image/*" capture="environment" multiple>
+			<input type="file" name="photos[]" accept="image/*" multiple>
 			<?php sm_icon( 'camera', 'sm-upload__icon' ); ?>
 			<strong><?php esc_html_e( 'Take or add photos', 'sm-marketplace' ); ?></strong>
 			<small><?php esc_html_e( 'Up to 10 photos. Show the section, the length marks and the condition.', 'sm-marketplace' ); ?></small>

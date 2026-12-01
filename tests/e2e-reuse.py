@@ -81,6 +81,8 @@ with sync_playwright() as p:
     check(pg.locator('.smp-autotitle').count() == 1 and pg.locator('#smp-title-fr').count() == 0, 'title generated, nothing to type')
     check(pg.locator('.smp-photo-min').count() == 1, 'the form says 2 photos at least')
     pg.screenshot(path=os.path.join(OUT, 'publish-reuse-390.png'), full_page=True)
+    inp = pg.locator('input[name="photos[]"]').first
+    check(inp.get_attribute('capture') is None and inp.get_attribute('accept') == 'image/*', 'photos: the phone offers camera or gallery (no forced camera)')
     pg.set_input_files('input[name="photos[]"]', os.path.join(FIX, 'photo.jpg'))
     pg.select_option('#smp-wilaya', '28')
     pg.click('button[name="intent"][value="submit"]'); pg.wait_for_load_state()

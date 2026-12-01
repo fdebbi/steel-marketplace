@@ -1,5 +1,9 @@
 # Changelog — sm-marketplace
 
+## 0.66.1 — 2026-12-01
+
+- Photos d'une annonce (neuf, réemploi, bâtiment, « Remplacer ») et photo d'un service : sur Android, le téléphone propose de nouveau **appareil photo ou galerie** (le champ n'impose plus la caméra, `capture` retiré, `accept="image/*"`). Le serveur n'accepte toujours que JPG, PNG et WebP. Le bouton « Prendre une photo » de l'optimiseur de découpe IA garde la caméra.
+
 ## 0.66.0 — 2026-11-30 (avec sm-core 0.12.0, sm-subscriptions 0.6.0)
 
 - *Compte → Paramètres* : bloc **« Alertes WhatsApp »** — case « Recevoir les alertes importantes sur WhatsApp », numéro du compte (avec « vérifié » quand il l'a été par le code WhatsApp), choix des alertes ; verrouillé avec « Disponible avec les formules payantes » et « Voir les formules » sinon ; pas de message d'essai pour les utilisateurs.

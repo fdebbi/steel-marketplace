@@ -157,7 +157,7 @@ wp_enqueue_script( 'sm-product-form', SM_THEME_URI . '/assets/js/product-form.js
 		<?php $kept = array_filter( array_map( 'absint', (array) ( $state['keep_photos'] ?? array() ) ) ); ?>
 		<?php sm_saved_files( array( 'ids' => $kept, 'field' => 'photos[]', 'keep' => 'keep_photos[]' ) ); ?>
 		<label class="sm-upload" data-sm-upload>
-			<input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" capture="environment" multiple>
+			<input type="file" name="photos[]" accept="image/*" multiple>
 			<?php sm_icon( 'camera', 'sm-upload__icon' ); ?>
 			<strong><?php esc_html_e( 'Take or add photos', 'sm-marketplace' ); ?></strong>
 			<small>
