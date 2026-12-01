@@ -167,6 +167,7 @@ sme_section( '4. Study request' );
 $v = Form::validate_request( array( 'services' => array( 'nope' ), 'title' => 'x', 'description' => 'court', 'wilaya' => '99', 'needed_by' => '2001-01-01', 'project_type' => 'nope' ) );
 sme_assert( isset( $v['errors']['services'], $v['errors']['title'], $v['errors']['description'], $v['errors']['wilaya'], $v['errors']['needed_by'], $v['errors']['project_type'] ), 'request checked: services, type of project, title, description, wilaya, date' );
 sme_assert( 'Hangar de stockage' === \SM\Engineering\ProjectTypes::all()['storage']['fr'] && 'other' === array_key_last( \SM\Engineering\ProjectTypes::all() ), 'types of project, "Other" last' );
+sme_assert( 'Storage hangar' === \SM\Core\I18n\Language::with_language( 'en', static fn() => \SM\Engineering\ProjectTypes::label( 'storage' ) ) && 'Hangar de stockage' === \SM\Engineering\ProjectTypes::label( 'storage' ), 'types of project in English, French unchanged' );
 $req = array( 'part' => 'study', 'b' => array( 'width' => '20', 'length' => '40', 'col_h' => '8', 'commune' => 'Setif' ), 'services' => array( 'calc_notes', 'modelling' ), 'project_type' => 'storage', 'title' => 'Hangar 20 × 40 m à Sétif', 'description' => 'Hangar de stockage, portée 20 m, longueur 40 m, pont roulant 5 t, zone sismique IIa.', 'wilaya' => '19', 'budget' => '150 000', 'engineer' => (string) $c_en2 );
 $v   = Form::validate_request( $req + array( 'prestations' => array( 'calc_notes' => array( 0 ) ) ) );
 sme_assert( isset( $v['errors']['prestations'] ), 'each chosen service needs at least one prestation' );
@@ -436,6 +437,7 @@ sme_assert( array( 'doctor', 'state_engineer', 'master', 'other' ) === array_key
 \SM\Engineering\Lists::save( 'titles', array( 'master' => array( 'fr' => '', 'ar' => '', 'on' => 0, 'order' => 5 ), 'other' => array( 'fr' => 'Autre', 'on' => 0 ) ), array( 'fr' => 'Architecte', 'ar' => 'مهندس معماري' ) );
 $tl = \SM\Engineering\Lists::all( 'titles' );
 sme_assert( ! isset( $tl['master'] ) && isset( $tl['architecte'], $tl['other'] ) && 'other' === array_key_last( $tl ), 'administrator hides, adds; "Other" cannot be hidden and stays last' );
+sme_assert( 'Steel structures' === \SM\Engineering\Lists::label( 'specialities', 'steel', '', 'en' ) && 'Architecte' === \SM\Engineering\Lists::label( 'titles', 'architecte', '', 'en' ), 'English names: built-in English, French for an added entry without English' );
 sme_assert( 'Ouvrages d’art' === \SM\Engineering\Lists::label( 'specialities', 'other', 'Ouvrages d’art' ) && 'المنشآت المعدنية' === \SM\Engineering\Lists::label( 'specialities', 'steel', '', 'ar' ), 'labels: written text for "Other", Arabic names' );
 delete_option( \SM\Engineering\Lists::OPTION );
 $post_was = $_POST;

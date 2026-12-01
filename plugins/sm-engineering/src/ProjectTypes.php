@@ -4,7 +4,8 @@
  * hangar, farm building… Required in the request form; renamed (FR / AR),
  * hidden, reordered or added by the administrator (Engineering settings).
  *
- * Stored in the option sm_engineering_project_types: code => { fr, ar, off, order }.
+ * Stored in the option sm_engineering_project_types: code => { fr, ar, en, off, order }
+ * (English: 0.8.3; empty = built-in English, else French).
  *
  * @package SM\Engineering
  */
@@ -17,18 +18,18 @@ final class ProjectTypes {
 
 	const OPTION = 'sm_engineering_project_types';
 
-	/** Built-in types: code => [ fr, ar ]. "other" stays last. */
+	/** Built-in types: code => [ fr, ar, en ]. "other" stays last. */
 	public static function defaults() {
 		return array(
-			'industrial'  => array( 'Bâtiment industriel / usine', 'مبنى صناعي / مصنع' ),
-			'storage'     => array( 'Hangar de stockage', 'هنغار تخزين' ),
-			'agricultural' => array( 'Bâtiment agricole', 'مبنى فلاحي' ),
-			'livestock'   => array( 'Bâtiment d’élevage', 'مبنى تربية الحيوانات' ),
-			'commercial'  => array( 'Bâtiment commercial / showroom', 'مبنى تجاري / صالة عرض' ),
-			'offices'     => array( 'Bureaux / bâtiment administratif', 'مكاتب / مبنى إداري' ),
-			'public'      => array( 'Équipement public (salle de sport, école…)', 'تجهيز عمومي (قاعة رياضة، مدرسة…)' ),
-			'housing'     => array( 'Habitation / construction métallique légère', 'سكن / بناء معدني خفيف' ),
-			'other'       => array( 'Autre (précisez dans la description)', 'أخرى (حدد في الوصف)' ),
+			'industrial'  => array( 'Bâtiment industriel / usine', 'مبنى صناعي / مصنع', 'Industrial building / factory' ),
+			'storage'     => array( 'Hangar de stockage', 'هنغار تخزين', 'Storage hangar' ),
+			'agricultural' => array( 'Bâtiment agricole', 'مبنى فلاحي', 'Agricultural building' ),
+			'livestock'   => array( 'Bâtiment d’élevage', 'مبنى تربية الحيوانات', 'Livestock building' ),
+			'commercial'  => array( 'Bâtiment commercial / showroom', 'مبنى تجاري / صالة عرض', 'Commercial building / showroom' ),
+			'offices'     => array( 'Bureaux / bâtiment administratif', 'مكاتب / مبنى إداري', 'Offices / administrative building' ),
+			'public'      => array( 'Équipement public (salle de sport, école…)', 'تجهيز عمومي (قاعة رياضة، مدرسة…)', 'Public facility (sports hall, school…)' ),
+			'housing'     => array( 'Habitation / construction métallique légère', 'سكن / بناء معدني خفيف', 'Housing / light steel construction' ),
+			'other'       => array( 'Autre (précisez dans la description)', 'أخرى (حدد في الوصف)', 'Other (specify in the description)' ),
 		);
 	}
 
@@ -39,7 +40,7 @@ final class ProjectTypes {
 
 	/**
 	 * @param bool $all Include hidden types (to read existing requests).
-	 * @return array code => { code, fr, ar, off, order }
+	 * @return array code => { code, fr, ar, en, off, order }
 	 */
 	public static function all( $all = false ) {
 		$saved = self::saved();
@@ -53,10 +54,12 @@ final class ProjectTypes {
 			}
 			$fr = trim( (string) ( $row['fr'] ?? '' ) ) ?: (string) ( $def[0] ?? $code );
 			$ar = trim( (string) ( $row['ar'] ?? '' ) ) ?: (string) ( $def[1] ?? $fr );
+			$en = trim( (string) ( $row['en'] ?? '' ) ) ?: (string) ( $def[2] ?? $fr );
 			$t  = array(
 				'code'  => (string) $code,
 				'fr'    => $fr,
 				'ar'    => $ar,
+				'en'    => $en,
 				'off'   => empty( $row['off'] ) ? 0 : 1,
 				'order' => isset( $row['order'] ) ? (int) $row['order'] : ( 'other' === $code ? 990 : $pos * 10 ),
 			);
@@ -71,8 +74,7 @@ final class ProjectTypes {
 
 	/** code => label in the visitor's language. */
 	public static function options() {
-		$ar = 'ar' === sm_current_language();
-		return array_map( static fn( $t ) => $ar ? $t['ar'] : $t['fr'], self::all() );
+		return array_map( static fn( $t ) => Services::text( $t ), self::all() );
 	}
 
 	public static function label( $code ) {
@@ -80,7 +82,7 @@ final class ProjectTypes {
 		if ( ! $t ) {
 			return '';
 		}
-		return 'ar' === sm_current_language() ? $t['ar'] : $t['fr'];
+		return Services::text( $t );
 	}
 
 	public static function save( array $rows, array $new = array() ) {
@@ -93,6 +95,7 @@ final class ProjectTypes {
 			$out[ $code ] = array(
 				'fr'    => mb_substr( sanitize_text_field( (string) ( $row['fr'] ?? '' ) ), 0, 120 ),
 				'ar'    => mb_substr( sanitize_text_field( (string) ( $row['ar'] ?? '' ) ), 0, 120 ),
+				'en'    => mb_substr( sanitize_text_field( (string) ( $row['en'] ?? '' ) ), 0, 120 ),
 				'off'   => empty( $row['on'] ) ? 1 : 0,
 				'order' => max( 0, min( 999, (int) ( $row['order'] ?? 0 ) ) ),
 			);
@@ -107,6 +110,7 @@ final class ProjectTypes {
 			$out[ $code ] = array(
 				'fr'    => mb_substr( $title, 0, 120 ),
 				'ar'    => mb_substr( sanitize_text_field( (string) ( $new['ar'] ?? '' ) ), 0, 120 ),
+				'en'    => mb_substr( sanitize_text_field( (string) ( $new['en'] ?? '' ) ), 0, 120 ),
 				'off'   => 0,
 				'order' => 980,
 			);

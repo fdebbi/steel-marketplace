@@ -1,5 +1,10 @@
 # Changelog — sm-engineering
 
+## 0.8.4 — 2026-12-01
+
+- **Types de projet, titres professionnels et spécialités en anglais** : colonne « Anglais » dans les trois tableaux de *SM → Réglages ingénierie* (et case anglaise pour une nouvelle entrée). Traduction anglaise intégrée des entrées de base (première traduction, à relire) ; vide : traduction intégrée pour une entrée de base, sinon le texte français.
+- Le site anglais (formulaire de demande d'étude, candidature d'ingénieur, profils, missions) montre ces noms. Le titre enregistré du profil d'ingénieur reste en français, comme avant.
+
 ## 0.8.3 — 2026-12-01
 
 - **Services d'ingénierie en anglais** : colonne « Anglais » (titre et prestations, une par ligne dans le même ordre) dans *SM → Réglages ingénierie*, et case anglaise pour un nouveau service. Les 6 services de base ont leur traduction anglaise intégrée (première traduction, à relire). Vide : traduction intégrée pour les textes de base, sinon le texte français.

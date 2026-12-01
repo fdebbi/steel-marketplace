@@ -5,7 +5,8 @@
  * (FR / AR), hides, reorders or adds entries (Engineering settings). "other"
  * stays last and asks the engineer to write his own.
  *
- * Stored in the option sm_engineering_lists: list => code => { fr, ar, off, order }.
+ * Stored in the option sm_engineering_lists: list => code => { fr, ar, en, off, order }
+ * (English: 0.8.3; empty = built-in English, else French).
  *
  * @package SM\Engineering
  */
@@ -18,20 +19,20 @@ final class Lists {
 
 	const OPTION = 'sm_engineering_lists';
 
-	/** Built-in entries: list => code => [ fr, ar ]. */
+	/** Built-in entries: list => code => [ fr, ar, en ]. */
 	public static function defaults() {
 		return array(
 			'titles'       => array(
-				'doctor'         => array( 'Docteur en génie civil', 'دكتور في الهندسة المدنية' ),
-				'state_engineer' => array( 'Ingénieur d’État en génie civil', 'مهندس دولة في الهندسة المدنية' ),
-				'master'         => array( 'Master en génie civil', 'ماستر في الهندسة المدنية' ),
-				'other'          => array( 'Autre (à préciser)', 'أخرى (حدد)' ),
+				'doctor'         => array( 'Docteur en génie civil', 'دكتور في الهندسة المدنية', 'PhD in civil engineering' ),
+				'state_engineer' => array( 'Ingénieur d’État en génie civil', 'مهندس دولة في الهندسة المدنية', 'State engineer in civil engineering' ),
+				'master'         => array( 'Master en génie civil', 'ماستر في الهندسة المدنية', 'Master’s degree in civil engineering' ),
+				'other'          => array( 'Autre (à préciser)', 'أخرى (حدد)', 'Other (please specify)' ),
 			),
 			'specialities' => array(
-				'steel'            => array( 'Structure métallique', 'المنشآت المعدنية' ),
-				'civil_industrial' => array( 'Construction civile et industrielle', 'البناء المدني والصناعي' ),
-				'structure'        => array( 'Structure', 'الهياكل' ),
-				'other'            => array( 'Autre (à préciser)', 'أخرى (حدد)' ),
+				'steel'            => array( 'Structure métallique', 'المنشآت المعدنية', 'Steel structures' ),
+				'civil_industrial' => array( 'Construction civile et industrielle', 'البناء المدني والصناعي', 'Civil and industrial construction' ),
+				'structure'        => array( 'Structure', 'الهياكل', 'Structures' ),
+				'other'            => array( 'Autre (à préciser)', 'أخرى (حدد)', 'Other (please specify)' ),
 			),
 		);
 	}
@@ -48,7 +49,7 @@ final class Lists {
 	/**
 	 * @param string $list titles|specialities
 	 * @param bool   $all  Include hidden entries (to read saved profiles).
-	 * @return array code => { code, fr, ar, off, order }
+	 * @return array code => { code, fr, ar, en, off, order }
 	 */
 	public static function all( $list, $all = false ) {
 		$defs  = self::defaults()[ $list ] ?? array();
@@ -63,10 +64,12 @@ final class Lists {
 			}
 			$fr = trim( (string) ( $row['fr'] ?? '' ) ) ?: (string) ( $def[0] ?? $code );
 			$ar = trim( (string) ( $row['ar'] ?? '' ) ) ?: (string) ( $def[1] ?? $fr );
+			$en = trim( (string) ( $row['en'] ?? '' ) ) ?: (string) ( $def[2] ?? $fr );
 			$e  = array(
 				'code'  => (string) $code,
 				'fr'    => $fr,
 				'ar'    => $ar,
+				'en'    => $en,
 				'off'   => empty( $row['off'] ) || 'other' === $code ? 0 : 1, // "Other" cannot be hidden.
 				'order' => 'other' === $code ? 999 : ( isset( $row['order'] ) ? (int) $row['order'] : $pos * 10 ),
 			);
@@ -81,8 +84,7 @@ final class Lists {
 
 	/** code => label in the visitor's language. */
 	public static function options( $list ) {
-		$ar = 'ar' === sm_current_language();
-		return array_map( static fn( $e ) => $ar ? $e['ar'] : $e['fr'], self::all( $list ) );
+		return array_map( static fn( $e ) => Services::text( $e ), self::all( $list ) );
 	}
 
 	/** Label of a code; "other" gives the text written by the engineer. */
@@ -94,8 +96,7 @@ final class Lists {
 		if ( ! $e ) {
 			return '';
 		}
-		$lang = $lang ? $lang : sm_current_language();
-		return 'ar' === $lang ? $e['ar'] : $e['fr'];
+		return Services::text( $e, (string) $lang );
 	}
 
 	public static function save( $list, array $rows, array $new = array() ) {
@@ -114,6 +115,7 @@ final class Lists {
 			$out[ $code ] = array(
 				'fr'    => mb_substr( sanitize_text_field( (string) ( $row['fr'] ?? '' ) ), 0, 120 ),
 				'ar'    => mb_substr( sanitize_text_field( (string) ( $row['ar'] ?? '' ) ), 0, 120 ),
+				'en'    => mb_substr( sanitize_text_field( (string) ( $row['en'] ?? '' ) ), 0, 120 ),
 				'off'   => empty( $row['on'] ) ? 1 : 0,
 				'order' => max( 0, min( 998, (int) ( $row['order'] ?? 0 ) ) ),
 			);
@@ -128,6 +130,7 @@ final class Lists {
 			$out[ $code ] = array(
 				'fr'    => mb_substr( $title, 0, 120 ),
 				'ar'    => mb_substr( sanitize_text_field( (string) ( $new['ar'] ?? '' ) ), 0, 120 ),
+				'en'    => mb_substr( sanitize_text_field( (string) ( $new['en'] ?? '' ) ), 0, 120 ),
 				'off'   => 0,
 				'order' => 900,
 			);
