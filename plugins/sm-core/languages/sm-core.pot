@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T12:43:31+00:00\n"
+"POT-Creation-Date: 2026-12-01T09:01:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: sm-core\n"
@@ -120,7 +120,7 @@ msgid "Sandblasting and painting"
 msgstr ""
 
 #: src/Accounts/Companies.php:204
-#: src/Admin/Terms.php:92
+#: src/Admin/Terms.php:94
 msgid "Unknown type."
 msgstr ""
 
@@ -353,7 +353,7 @@ msgid "Verifications"
 msgstr ""
 
 #: src/Admin/Admin.php:47
-#: src/Admin/Terms.php:136
+#: src/Admin/Terms.php:138
 msgid "Types and categories"
 msgstr ""
 
@@ -379,7 +379,7 @@ msgstr ""
 #: src/Admin/Admin.php:65
 #: src/Admin/LegalAdmin.php:67
 #: src/Admin/MailAdmin.php:74
-#: src/Admin/Terms.php:233
+#: src/Admin/Terms.php:237
 #: src/Admin/WhatsAppAdmin.php:133
 msgid "Saved."
 msgstr ""
@@ -543,7 +543,7 @@ msgid "Shown first on the home page and in the directory until the end date (1 =
 msgstr ""
 
 #: src/Admin/Admin.php:229
-#: src/Admin/Terms.php:180
+#: src/Admin/Terms.php:184
 msgid "Save"
 msgstr ""
 
@@ -942,7 +942,7 @@ msgid "Template"
 msgstr ""
 
 #: src/Admin/MailAdmin.php:223
-#: src/Admin/Terms.php:195
+#: src/Admin/Terms.php:199
 msgid "Edit"
 msgstr ""
 
@@ -1083,7 +1083,7 @@ msgid "Square logo shown in the signature (and in the band when there is no head
 msgstr ""
 
 #: src/Admin/MailAdmin.php:291
-#: src/Admin/Terms.php:187
+#: src/Admin/Terms.php:191
 msgid "Name"
 msgstr ""
 
@@ -1401,120 +1401,128 @@ msgstr ""
 msgid "Professionals choose one or more trades at registration."
 msgstr ""
 
-#: src/Admin/Terms.php:83
+#: src/Admin/Terms.php:85
 msgid "Enter the French name."
 msgstr ""
 
 #. translators: %s: name.
-#: src/Admin/Terms.php:160
+#: src/Admin/Terms.php:162
 msgid "Edit “%s”"
 msgstr ""
 
 #. translators: %s: name.
-#: src/Admin/Terms.php:160
-#: src/Admin/Terms.php:180
+#: src/Admin/Terms.php:162
+#: src/Admin/Terms.php:184
 msgid "Add"
 msgstr ""
 
-#: src/Admin/Terms.php:170
+#: src/Admin/Terms.php:172
 msgid "Name (French)"
 msgstr ""
 
-#: src/Admin/Terms.php:171
+#: src/Admin/Terms.php:173
 msgid "Name (Arabic)"
 msgstr ""
 
-#: src/Admin/Terms.php:172
+#: src/Admin/Terms.php:174
+msgid "Name (English)"
+msgstr ""
+
+#: src/Admin/Terms.php:175
 msgid "Description (French)"
 msgstr ""
 
-#: src/Admin/Terms.php:173
+#: src/Admin/Terms.php:176
 msgid "Description (Arabic)"
 msgstr ""
 
-#: src/Admin/Terms.php:174
-#: src/Admin/Terms.php:187
-msgid "Image"
-msgstr ""
-
-#: src/Admin/Terms.php:176
-msgid "Remove the image"
+#: src/Admin/Terms.php:177
+msgid "Description (English)"
 msgstr ""
 
 #: src/Admin/Terms.php:178
-msgid "Order"
+#: src/Admin/Terms.php:191
+msgid "Image"
 msgstr ""
 
-#: src/Admin/Terms.php:179
-msgid "Leave a name empty to use the default wording (translated)."
+#: src/Admin/Terms.php:180
+msgid "Remove the image"
 msgstr ""
 
 #: src/Admin/Terms.php:182
-#: src/Admin/Terms.php:227
+msgid "Order"
+msgstr ""
+
+#: src/Admin/Terms.php:183
+msgid "Leave a name empty to use the default wording (translated)."
+msgstr ""
+
+#: src/Admin/Terms.php:186
+#: src/Admin/Terms.php:231
 #: src/Support/Dialog.php:24
 msgid "Cancel"
 msgstr ""
 
-#: src/Admin/Terms.php:187
+#: src/Admin/Terms.php:191
 msgid "Description"
 msgstr ""
 
-#: src/Admin/Terms.php:187
+#: src/Admin/Terms.php:191
 msgid "In use"
 msgstr ""
 
-#: src/Admin/Terms.php:192
+#: src/Admin/Terms.php:196
 msgid "Hidden"
 msgstr ""
 
-#: src/Admin/Terms.php:196
+#: src/Admin/Terms.php:200
 msgid "Show"
 msgstr ""
 
-#: src/Admin/Terms.php:196
+#: src/Admin/Terms.php:200
 msgid "Hide"
 msgstr ""
 
-#: src/Admin/Terms.php:197
-#: src/Admin/Terms.php:226
+#: src/Admin/Terms.php:201
+#: src/Admin/Terms.php:230
 msgid "Delete"
 msgstr ""
 
 #. translators: %s: name.
-#: src/Admin/Terms.php:213
+#: src/Admin/Terms.php:217
 msgid "Delete “%s”"
 msgstr ""
 
 #. translators: %d: number of accounts or pages.
-#: src/Admin/Terms.php:215
+#: src/Admin/Terms.php:219
 msgid "%d entry uses it. Choose what replaces it before the deletion:"
 msgid_plural "%d entries use it. Choose what replaces it before the deletion:"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of accounts or pages.
-#: src/Admin/Terms.php:216
+#: src/Admin/Terms.php:220
 msgid "Replace with"
 msgstr ""
 
 #. translators: %d: number of accounts or pages.
-#: src/Admin/Terms.php:216
+#: src/Admin/Terms.php:220
 msgid "— choose —"
 msgstr ""
 
-#: src/Admin/Terms.php:224
+#: src/Admin/Terms.php:228
 msgid "Nothing uses it. The deletion cannot be undone."
 msgstr ""
 
-#: src/Admin/Terms.php:226
+#: src/Admin/Terms.php:230
 msgid "Replace and delete"
 msgstr ""
 
-#: src/Admin/Terms.php:271
+#: src/Admin/Terms.php:275
 msgid "Unknown entry."
 msgstr ""
 
-#: src/Admin/Terms.php:288
+#: src/Admin/Terms.php:294
 msgid "The image must be a JPG, PNG or WEBP file."
 msgstr ""
 

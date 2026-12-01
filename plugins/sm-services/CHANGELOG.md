@@ -1,5 +1,9 @@
 # Changelog — sm-services
 
+## 0.4.1 — 2026-12-01 (avec sm-core 0.12.1)
+
+- Services : nom et description anglais saisis dans *SM → Types et catégories* ; vide, la traduction anglaise du nom français reste utilisée.
+
 ## 0.4.0 — 2026-11-21 (avec sm-core 0.9.0)
 
 - **Adresse lisible** des pages de service : `/service/decoupe-plasma-oran-12/` (nom du service + wilaya de l'entreprise), fait une fois à la publication (colonne `slug`, base v5) ; `/service/12/` et `?id=12` redirigent en 301.

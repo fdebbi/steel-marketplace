@@ -516,6 +516,16 @@ sm_assert( array( 'dismantler', 'supplier' ) === array_values( array_intersect( 
 // 0.7.0: description, image, order; deletion with a replacement.
 Companies::update_type_settings( array( 'desc' => array( 'type_test' => array( 'fr' => 'Protection à chaud', 'ar' => 'حماية' ) ), 'order' => array( 'type_test' => -1 ) ) );
 sm_assert( 'type_test' === Companies::activities( 'company' )[0] && 'Protection à chaud' === Companies::activity_meta( 'company' )['type_test']['desc'], 'type description and order saved' );
+// 0.12.1: English name and description of an added type; French when the English is empty.
+$en = \SM\Core\I18n\Language::with_language( 'en', static fn() => array( Companies::activity_labels()['type_test'], Companies::activity_meta( 'company' )['type_test']['desc'] ) );
+sm_assert( 'Galvanisation' === $en[0], 'added type without English shows its French name in English' );
+$t_en = Companies::type_settings();
+$t_en['labels']['type_test']['en'] = 'Galvanizing';
+$t_en['desc']['type_test']['en']   = 'Hot-dip protection';
+Companies::update_type_settings( array( 'labels' => $t_en['labels'], 'desc' => $t_en['desc'] ) );
+$en = \SM\Core\I18n\Language::with_language( 'en', static fn() => array( Companies::activity_labels()['type_test'], Companies::activity_meta( 'company' )['type_test']['desc'], Companies::activity_labels()['trade_welder'] ) );
+sm_assert( array( 'Galvanizing', 'Hot-dip protection' ) === array_slice( $en, 0, 2 ) && 'Galvanisation' === Companies::activity_labels()['type_test'], 'English name and description used in English, French kept in French' );
+sm_assert( 'Welder' === $en[2], 'built-in trade renamed in French keeps its English translation' );
 list( , $c_galva2 ) = sm_test_company( 'galva2', 'company', array( 'type_test', 'supplier' ), 1 );
 sm_assert( is_wp_error( Companies::delete_activity( 'type_test', '' ) ) && is_wp_error( Companies::delete_activity( 'type_test', 'trade_welder' ) ), 'a used type cannot be deleted without a replacement of the same kind' );
 sm_assert( true === Companies::delete_activity( 'type_test', 'supplier' ), 'used type deleted with a replacement' );

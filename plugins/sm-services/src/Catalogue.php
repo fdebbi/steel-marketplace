@@ -56,9 +56,13 @@ final class Catalogue {
 					$it = (array) ( $items[ $code ] ?? array() );
 					$fr = trim( (string) ( $it['fr'] ?? '' ) );
 					$ar = trim( (string) ( $it['ar'] ?? '' ) );
+					$en = trim( (string) ( $it['en'] ?? '' ) );
 					$labels[ $code ] = array( 'fr' => '' !== $fr ? $fr : $l['fr'], 'ar' => '' !== $ar ? $ar : ( $l['ar'] ? $l['ar'] : ( '' !== $fr ? $fr : $l['fr'] ) ) );
+					if ( '' !== $en ) { // English name set by the administrator; otherwise the English of the French name.
+						$labels[ $code ]['en'] = $en;
+					}
 					$meta[ $code ]   = array(
-						'desc'     => array( 'fr' => (string) ( $it['desc_fr'] ?? '' ), 'ar' => (string) ( $it['desc_ar'] ?? '' ) ),
+						'desc'     => array( 'fr' => (string) ( $it['desc_fr'] ?? '' ), 'ar' => (string) ( $it['desc_ar'] ?? '' ), 'en' => (string) ( $it['desc_en'] ?? '' ) ),
 						'image_id' => (int) ( $it['image_id'] ?? 0 ),
 						'order'    => (int) ( $it['order'] ?? 0 ),
 						'hidden'   => ! empty( $it['hidden'] ),
@@ -212,7 +216,7 @@ final class Catalogue {
 		}
 		if ( 'add' === $do ) {
 			$lists = self::term_lists( array() );
-			$code  = call_user_func( $lists[ 'services_' . $kind ]['save'], '', array( 'fr' => $name, 'ar' => $ar, 'desc_fr' => '', 'desc_ar' => '', 'order' => 0, 'image_id' => 0 ) );
+			$code  = call_user_func( $lists[ 'services_' . $kind ]['save'], '', array( 'fr' => $name, 'ar' => $ar, 'en' => '', 'desc_fr' => '', 'desc_ar' => '', 'desc_en' => '', 'order' => 0, 'image_id' => 0 ) );
 		} elseif ( ! isset( $def['labels'][ $code ] ) ) {
 			wp_safe_redirect( add_query_arg( 'sm_error', rawurlencode( __( 'Choose the service to attach it to.', 'sm-services' ) ), $back ) );
 			exit;
@@ -241,9 +245,11 @@ final class Catalogue {
 						$out[ $code ] = array(
 							'fr'       => (string) ( $it['fr'] ?? '' ),
 							'ar'       => (string) ( $it['ar'] ?? '' ),
+							'en'       => (string) ( $it['en'] ?? '' ),
 							'default'  => $m['default'],
 							'desc_fr'  => $m['desc']['fr'],
 							'desc_ar'  => $m['desc']['ar'],
+							'desc_en'  => $m['desc']['en'],
 							'image_id' => $m['image_id'],
 							'order'    => $m['order'],
 							'hidden'   => $m['hidden'],

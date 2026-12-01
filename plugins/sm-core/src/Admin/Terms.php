@@ -10,7 +10,7 @@
  * Other modules add a list with the "sm_term_lists" filter:
  *   key => [
  *     label  => tab label,
- *     items  => callable(): code => [ fr, ar, desc_fr, desc_ar, image_id, order, hidden, usage, default ],
+ *     items  => callable(): code => [ fr, ar, en, desc_fr, desc_ar, desc_en, image_id, order, hidden, usage, default ],
  *     save   => callable( string $code ('' = new), array $data ): string code | WP_Error,
  *     delete => callable( string $code, string $replacement ): true | WP_Error,
  *     hide   => callable( string $code, bool $hidden ): void,
@@ -65,9 +65,11 @@ final class Terms {
 					$out[ $code ] = array(
 						'fr'       => (string) ( $l['fr'] ?? '' ),
 						'ar'       => (string) ( $l['ar'] ?? '' ),
+						'en'       => (string) ( $l['en'] ?? '' ),
 						'default'  => $labels[ $code ] ?? $code,
 						'desc_fr'  => (string) ( $d['fr'] ?? '' ),
 						'desc_ar'  => (string) ( $d['ar'] ?? '' ),
+						'desc_en'  => (string) ( $d['en'] ?? '' ),
 						'image_id' => (int) ( $t['image'][ $code ] ?? 0 ),
 						'order'    => (int) ( $t['order'][ $code ] ?? 0 ),
 						'hidden'   => in_array( $code, (array) $t['disabled'], true ),
@@ -91,11 +93,11 @@ final class Terms {
 				} elseif ( Companies::activity_class( $code ) !== $class ) {
 					return new \WP_Error( 'sm_unknown', __( 'Unknown type.', 'sm-core' ) );
 				}
-				$t['labels'][ $code ] = array( 'fr' => $data['fr'], 'ar' => $data['ar'] );
-				if ( '' === $data['fr'] && '' === $data['ar'] ) {
+				$t['labels'][ $code ] = array( 'fr' => $data['fr'], 'ar' => $data['ar'], 'en' => (string) ( $data['en'] ?? '' ) );
+				if ( '' === $data['fr'] && '' === $data['ar'] && '' === $t['labels'][ $code ]['en'] ) {
 					unset( $t['labels'][ $code ] );
 				}
-				$t['desc'][ $code ]  = array( 'fr' => $data['desc_fr'], 'ar' => $data['desc_ar'] );
+				$t['desc'][ $code ]  = array( 'fr' => $data['desc_fr'], 'ar' => $data['desc_ar'], 'en' => (string) ( $data['desc_en'] ?? '' ) );
 				$t['image'][ $code ] = (int) $data['image_id'];
 				$t['order'][ $code ] = (int) $data['order'];
 				Companies::update_type_settings( $t );
@@ -150,7 +152,7 @@ final class Terms {
 			return;
 		}
 
-		$cur = ( $edit && isset( $items[ $edit ] ) ) ? $items[ $edit ] : array( 'fr' => '', 'ar' => '', 'desc_fr' => '', 'desc_ar' => '', 'image_id' => 0, 'order' => 0, 'default' => '' );
+		$cur = ( $edit && isset( $items[ $edit ] ) ) ? $items[ $edit ] : array( 'fr' => '', 'ar' => '', 'en' => '', 'desc_fr' => '', 'desc_ar' => '', 'desc_en' => '', 'image_id' => 0, 'order' => 0, 'default' => '' );
 		echo '<div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;margin-top:16px">';
 
 		// Add / edit form.
@@ -169,8 +171,10 @@ final class Terms {
 		};
 		$field( 'fr', __( 'Name (French)', 'sm-core' ), $cur['fr'], 'text', false, $cur['default'] );
 		$field( 'ar', __( 'Name (Arabic)', 'sm-core' ), $cur['ar'], 'text', true );
+		$field( 'en', __( 'Name (English)', 'sm-core' ), (string) ( $cur['en'] ?? '' ), 'text' );
 		$field( 'desc_fr', __( 'Description (French)', 'sm-core' ), $cur['desc_fr'], 'textarea' );
 		$field( 'desc_ar', __( 'Description (Arabic)', 'sm-core' ), $cur['desc_ar'], 'textarea', true );
+		$field( 'desc_en', __( 'Description (English)', 'sm-core' ), (string) ( $cur['desc_en'] ?? '' ), 'textarea' );
 		echo '<p><strong>' . esc_html__( 'Image', 'sm-core' ) . '</strong></p><div style="display:flex;gap:10px;align-items:center">' . self::image_html( $cur['image_id'], 64 ) . '<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		if ( $cur['image_id'] ) {
 			echo '<p><label><input type="checkbox" name="remove_image" value="1"> ' . esc_html__( 'Remove the image', 'sm-core' ) . '</label></p>';
@@ -191,7 +195,7 @@ final class Terms {
 			if ( $it['hidden'] ) {
 				echo ' <span class="sm-pill warn">' . esc_html__( 'Hidden', 'sm-core' ) . '</span>';
 			}
-			echo '<br><span dir="rtl" style="color:#646970">' . esc_html( $it['ar'] ) . '</span><br><code style="font-size:11px">' . esc_html( $code ) . '</code>';
+			echo '<br><span dir="rtl" style="color:#646970">' . esc_html( $it['ar'] ) . '</span>' . ( '' !== (string) ( $it['en'] ?? '' ) ? '<br><span style="color:#646970">' . esc_html( $it['en'] ) . '</span>' : '' ) . '<br><code style="font-size:11px">' . esc_html( $code ) . '</code>';
 			echo '<div class="row-actions visible"><a href="' . esc_url( self::url( array( 'tab' => $tab, 'edit' => $code ) ) ) . '">' . esc_html__( 'Edit', 'sm-core' ) . '</a> | ';
 			echo '<a href="' . esc_url( wp_nonce_url( add_query_arg( array( 'action' => 'sm_term_hide', 'list' => $tab, 'code' => $code, 'hidden' => $it['hidden'] ? 0 : 1 ), admin_url( 'admin-post.php' ) ), 'sm_term_hide' ) ) . '">' . esc_html( $it['hidden'] ? __( 'Show', 'sm-core' ) : __( 'Hide', 'sm-core' ) ) . '</a> | ';
 			echo '<span class="trash"><a class="sm-term-delete" href="' . esc_url( self::url( array( 'tab' => $tab, 'delete' => $code ) ) ) . '">' . esc_html__( 'Delete', 'sm-core' ) . '</a></span></div></td>';
@@ -274,8 +278,10 @@ final class Terms {
 		$data = array(
 			'fr'       => $text( 'fr', 80 ),
 			'ar'       => $text( 'ar', 80 ),
+			'en'       => $text( 'en', 80 ),
 			'desc_fr'  => $text( 'desc_fr', 500 ),
 			'desc_ar'  => $text( 'desc_ar', 500 ),
+			'desc_en'  => $text( 'desc_en', 500 ),
 			'order'    => (int) ( $_POST['order'] ?? 0 ), // phpcs:ignore WordPress.Security.NonceVerification
 			'image_id' => '' !== $code ? (int) $items[ $code ]['image_id'] : 0,
 		);

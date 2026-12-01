@@ -1,5 +1,9 @@
 # Changelog — sm-core
 
+## 0.12.1 — 2026-12-01 (avec sm-services 0.4.1)
+
+- **SM → Types et catégories** : champs « Nom (anglais) » et « Description (anglais) » pour les types d'entreprises et les métiers (et les services avec sm-services 0.4.1). Vide : un type de base garde sa traduction anglaise intégrée, un type ajouté affiche son nom français (comme avant). Les comptes existants ne changent pas.
+
 ## 0.12.0 — 2026-11-30 (avec sm-subscriptions 0.6.0 et le thème 0.66.0)
 
 - **Alertes et codes WhatsApp** (`WhatsApp\WhatsApp`) par l'API officielle de Meta (WhatsApp Business Platform, Cloud API). Rien n'apparaît sur le site tant que WhatsApp est désactivé ou que les clés manquent.

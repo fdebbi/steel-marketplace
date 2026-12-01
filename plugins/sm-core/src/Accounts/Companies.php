@@ -140,7 +140,7 @@ final class Companies {
 		$lang = function_exists( 'sm_current_language' ) ? sm_current_language() : 'fr';
 		foreach ( (array) self::type_settings()['labels'] as $code => $l ) {
 			$text = trim( (string) ( $l[ $lang ] ?? '' ) );
-			if ( '' === $text && ! isset( $labels[ $code ] ) ) { // An added type without an Arabic name shows its French name.
+			if ( '' === $text && ! isset( $labels[ $code ] ) ) { // An added type without a name in this language shows its French name.
 				$text = trim( (string) ( $l['fr'] ?? '' ) );
 			}
 			if ( '' !== $text ) {

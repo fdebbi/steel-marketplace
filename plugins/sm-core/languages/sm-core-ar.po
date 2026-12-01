@@ -119,7 +119,7 @@ msgstr "الرفع والمناولة"
 msgid "Sandblasting and painting"
 msgstr "السفع بالرمل والطلاء"
 
-#: src/Accounts/Companies.php:204 src/Admin/Terms.php:92
+#: src/Accounts/Companies.php:204 src/Admin/Terms.php:94
 msgid "Unknown type."
 msgstr "نوع غير معروف."
 
@@ -354,7 +354,7 @@ msgstr "المؤسسات"
 msgid "Verifications"
 msgstr "التوثيقات"
 
-#: src/Admin/Admin.php:47 src/Admin/Terms.php:136
+#: src/Admin/Admin.php:47 src/Admin/Terms.php:138
 msgid "Types and categories"
 msgstr "الأنواع والفئات"
 
@@ -375,7 +375,7 @@ msgid "Activity journal"
 msgstr "سجل النشاط"
 
 #: src/Admin/Admin.php:65 src/Admin/LegalAdmin.php:67
-#: src/Admin/MailAdmin.php:74 src/Admin/Terms.php:233
+#: src/Admin/MailAdmin.php:74 src/Admin/Terms.php:237
 #: src/Admin/WhatsAppAdmin.php:133
 msgid "Saved."
 msgstr "تم الحفظ."
@@ -533,7 +533,7 @@ msgstr ""
 "لاحقا سيضبطه الاشتراك الذي يتضمّنه تلقائيا. دون حساب مميّز تعرض الصفحة "
 "الرئيسية آخر الحسابات الموثّقة التي لها شعار."
 
-#: src/Admin/Admin.php:229 src/Admin/Terms.php:180
+#: src/Admin/Admin.php:229 src/Admin/Terms.php:184
 msgid "Save"
 msgstr "حفظ"
 
@@ -980,7 +980,7 @@ msgstr "الإشعار"
 msgid "Template"
 msgstr "النموذج"
 
-#: src/Admin/MailAdmin.php:223 src/Admin/Terms.php:195
+#: src/Admin/MailAdmin.php:223 src/Admin/Terms.php:199
 msgid "Edit"
 msgstr "تعديل"
 
@@ -1141,7 +1141,7 @@ msgstr ""
 "شعار مربع يظهر في التوقيع (وفي الشريط عند غياب صورة الترويسة)، يُنصح بمقاس "
 "200 × 200 بكسل."
 
-#: src/Admin/MailAdmin.php:291 src/Admin/Terms.php:187
+#: src/Admin/MailAdmin.php:291 src/Admin/Terms.php:191
 msgid "Name"
 msgstr "الاسم"
 
@@ -1490,87 +1490,95 @@ msgstr "مهن المهنيين"
 msgid "Professionals choose one or more trades at registration."
 msgstr "يختار المهنيون حرفة أو أكثر عند التسجيل."
 
-#: src/Admin/Terms.php:83
+#: src/Admin/Terms.php:85
 msgid "Enter the French name."
 msgstr "أدخل الاسم بالفرنسية."
 
 #. translators: %s: name.
-#: src/Admin/Terms.php:160
+#: src/Admin/Terms.php:162
 msgid "Edit “%s”"
 msgstr "تعديل «%s»"
 
 #. translators: %s: name.
-#: src/Admin/Terms.php:160 src/Admin/Terms.php:180
+#: src/Admin/Terms.php:162 src/Admin/Terms.php:184
 msgid "Add"
 msgstr "إضافة"
 
-#: src/Admin/Terms.php:170
+#: src/Admin/Terms.php:172
 msgid "Name (French)"
 msgstr "الاسم (بالفرنسية)"
 
-#: src/Admin/Terms.php:171
+#: src/Admin/Terms.php:173
 msgid "Name (Arabic)"
 msgstr "الاسم (بالعربية)"
 
-#: src/Admin/Terms.php:172
+#: src/Admin/Terms.php:174
+msgid "Name (English)"
+msgstr "الاسم (بالإنجليزية)"
+
+#: src/Admin/Terms.php:175
 msgid "Description (French)"
 msgstr "الوصف (بالفرنسية)"
 
-#: src/Admin/Terms.php:173
+#: src/Admin/Terms.php:176
 msgid "Description (Arabic)"
 msgstr "الوصف (بالعربية)"
 
-#: src/Admin/Terms.php:174 src/Admin/Terms.php:187
+#: src/Admin/Terms.php:177
+msgid "Description (English)"
+msgstr "الوصف (بالإنجليزية)"
+
+#: src/Admin/Terms.php:178 src/Admin/Terms.php:191
 msgid "Image"
 msgstr "الصورة"
 
-#: src/Admin/Terms.php:176
+#: src/Admin/Terms.php:180
 msgid "Remove the image"
 msgstr "إزالة الصورة"
 
-#: src/Admin/Terms.php:178
+#: src/Admin/Terms.php:182
 msgid "Order"
 msgstr "الترتيب"
 
-#: src/Admin/Terms.php:179
+#: src/Admin/Terms.php:183
 msgid "Leave a name empty to use the default wording (translated)."
 msgstr "اترك الاسم فارغا لاستعمال التسمية الافتراضية (مترجمة)."
 
-#: src/Admin/Terms.php:182 src/Admin/Terms.php:227 src/Support/Dialog.php:24
+#: src/Admin/Terms.php:186 src/Admin/Terms.php:231 src/Support/Dialog.php:24
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: src/Admin/Terms.php:187
+#: src/Admin/Terms.php:191
 msgid "Description"
 msgstr "الوصف"
 
-#: src/Admin/Terms.php:187
+#: src/Admin/Terms.php:191
 msgid "In use"
 msgstr "مستعمل من"
 
-#: src/Admin/Terms.php:192
+#: src/Admin/Terms.php:196
 msgid "Hidden"
 msgstr "مخفي"
 
-#: src/Admin/Terms.php:196
+#: src/Admin/Terms.php:200
 msgid "Show"
 msgstr "إظهار"
 
-#: src/Admin/Terms.php:196
+#: src/Admin/Terms.php:200
 msgid "Hide"
 msgstr "إخفاء"
 
-#: src/Admin/Terms.php:197 src/Admin/Terms.php:226
+#: src/Admin/Terms.php:201 src/Admin/Terms.php:230
 msgid "Delete"
 msgstr "حذف"
 
 #. translators: %s: name.
-#: src/Admin/Terms.php:213
+#: src/Admin/Terms.php:217
 msgid "Delete “%s”"
 msgstr "حذف «%s»"
 
 #. translators: %d: number of accounts or pages.
-#: src/Admin/Terms.php:215
+#: src/Admin/Terms.php:219
 msgid "%d entry uses it. Choose what replaces it before the deletion:"
 msgid_plural "%d entries use it. Choose what replaces it before the deletion:"
 msgstr[0] "لا شيء يستعمله."
@@ -1581,28 +1589,28 @@ msgstr[4] "%d عنصرا يستعمله. اختر بديله قبل الحذف:"
 msgstr[5] "%d عنصر يستعمله. اختر بديله قبل الحذف:"
 
 #. translators: %d: number of accounts or pages.
-#: src/Admin/Terms.php:216
+#: src/Admin/Terms.php:220
 msgid "Replace with"
 msgstr "الاستبدال بـ"
 
 #. translators: %d: number of accounts or pages.
-#: src/Admin/Terms.php:216
+#: src/Admin/Terms.php:220
 msgid "— choose —"
 msgstr "— اختر —"
 
-#: src/Admin/Terms.php:224
+#: src/Admin/Terms.php:228
 msgid "Nothing uses it. The deletion cannot be undone."
 msgstr "لا شيء يستعمله. الحذف نهائي."
 
-#: src/Admin/Terms.php:226
+#: src/Admin/Terms.php:230
 msgid "Replace and delete"
 msgstr "استبدال ثم حذف"
 
-#: src/Admin/Terms.php:271
+#: src/Admin/Terms.php:275
 msgid "Unknown entry."
 msgstr "عنصر غير معروف."
 
-#: src/Admin/Terms.php:288
+#: src/Admin/Terms.php:294
 msgid "The image must be a JPG, PNG or WEBP file."
 msgstr "يجب أن تكون الصورة ملف JPG أو PNG أو WEBP."
 

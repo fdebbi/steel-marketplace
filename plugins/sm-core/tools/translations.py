@@ -631,4 +631,6 @@ T.update({  # 0.12.0: WhatsApp alerts and codes.
 'WhatsApp: 80 % of the monthly cap': ('WhatsApp : 80 % du plafond mensuel', 'WhatsApp: 80 % من الحد الشهري'),
 'Fill in the WhatsApp Business account ID first.': ("Remplissez d'abord l'identifiant du compte WhatsApp Business.", 'املأ أولًا معرّف حساب WhatsApp Business.'),
 'Enter an Algerian mobile number (05, 06 or 07).': ('Saisissez un numéro de mobile algérien (05, 06 ou 07).', 'أدخل رقم هاتف محمول جزائري (05 أو 06 أو 07).'),
+'Name (English)': ('Nom (anglais)', 'الاسم (بالإنجليزية)'),
+'Description (English)': ('Description (anglais)', 'الوصف (بالإنجليزية)'),
 })
