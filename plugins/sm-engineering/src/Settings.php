@@ -68,7 +68,7 @@ final class Settings {
 	public static function types( $all = false ) {
 		$out = array();
 		foreach ( Services::all( $all ) as $code => $s ) {
-			$out[ $code ] = array( 'fr' => $s['fr'], 'ar' => $s['ar'] );
+			$out[ $code ] = array( 'fr' => $s['fr'], 'ar' => $s['ar'], 'en' => $s['en'] );
 		}
 		if ( $all ) {
 			$saved = (array) self::get( 'types' );
@@ -91,7 +91,7 @@ final class Settings {
 		if ( ! $t ) {
 			return (string) $code;
 		}
-		return 'ar' === sm_current_language() ? $t['ar'] : $t['fr'];
+		return Services::text( $t );
 	}
 
 	/** TVA rate of the platform (SM Subscriptions → payment settings), 0 without it. */

@@ -1442,12 +1442,12 @@ msgid "Arabic"
 msgstr "Arabe"
 
 #: src/Admin/Admin.php:852 src/Admin/Admin.php:864 src/Admin/Admin.php:877
-#: src/Admin/Admin.php:888
+#: src/Admin/Admin.php:890
 msgid "Order"
 msgstr "Ordre"
 
 #: src/Admin/Admin.php:852 src/Admin/Admin.php:864 src/Admin/Admin.php:877
-#: src/Admin/Admin.php:888
+#: src/Admin/Admin.php:890
 msgid "Active"
 msgstr "Actif"
 
@@ -1463,11 +1463,11 @@ msgstr "Nouvelle entrée"
 msgid "Types of project"
 msgstr "Types de projet"
 
-#: src/Admin/Admin.php:867 src/Admin/Admin.php:886 src/Admin/Admin.php:890
+#: src/Admin/Admin.php:867 src/Admin/Admin.php:887 src/Admin/Admin.php:892
 msgid "Title in French"
 msgstr "Titre en français"
 
-#: src/Admin/Admin.php:867 src/Admin/Admin.php:887 src/Admin/Admin.php:890
+#: src/Admin/Admin.php:867 src/Admin/Admin.php:888 src/Admin/Admin.php:892
 msgid "Title in Arabic"
 msgstr "Titre en arabe"
 
@@ -1482,18 +1482,23 @@ msgstr "Services d’ingénierie"
 #: src/Admin/Admin.php:876
 msgid ""
 "Shown on the engineering page and offered in the study request form and to "
-"partner engineers. One prestation per line; the Arabic lines follow the "
-"French lines in the same order (an empty Arabic line shows the French text)."
-" Without an image, the page shows a drawing."
+"partner engineers. One prestation per line; the Arabic and English lines "
+"follow the French lines in the same order (an empty line shows the French "
+"text). Without an image, the page shows a drawing."
 msgstr ""
-"Affichés sur la page Ingénierie, proposés dans le formulaire de demande "
-"d’étude et aux ingénieurs partenaires. Une prestation par ligne ; les lignes"
-" arabes suivent les lignes françaises dans le même ordre (une ligne arabe "
-"vide affiche le texte français). Sans image, la page affiche un dessin."
+"Affichés sur la page ingénierie, proposés dans le formulaire de demande "
+"d'étude et aux ingénieurs partenaires. Une prestation par ligne ; les lignes"
+" en arabe et en anglais suivent les lignes en français dans le même ordre "
+"(une ligne vide affiche le texte français). Sans image, la page montre un "
+"dessin."
 
 #: src/Admin/Admin.php:877
 msgid "Image"
 msgstr "Image"
+
+#: src/Admin/Admin.php:877
+msgid "English"
+msgstr "Anglais"
 
 #: src/Admin/Admin.php:883
 msgid "Choose"
@@ -1503,19 +1508,27 @@ msgstr "Choisir"
 msgid "Remove"
 msgstr "Retirer"
 
-#: src/Admin/Admin.php:886
+#: src/Admin/Admin.php:887
 msgid "Prestations in French"
 msgstr "Prestations en français"
 
-#: src/Admin/Admin.php:887
+#: src/Admin/Admin.php:888
 msgid "Prestations in Arabic"
 msgstr "Prestations en arabe"
 
-#: src/Admin/Admin.php:890
+#: src/Admin/Admin.php:889 src/Admin/Admin.php:892
+msgid "Title in English"
+msgstr "Titre en anglais"
+
+#: src/Admin/Admin.php:889
+msgid "Prestations in English"
+msgstr "Prestations en anglais"
+
+#: src/Admin/Admin.php:892
 msgid "New service"
 msgstr "Nouveau service"
 
-#: src/Admin/Admin.php:898
+#: src/Admin/Admin.php:900
 msgid "Image of the service"
 msgstr "Image du service"
 
@@ -1580,19 +1593,19 @@ msgstr "Les candidatures sont fermées pour le moment."
 msgid "Too many sign-ups from this connection. Try again in an hour."
 msgstr "Trop d’inscriptions depuis cette connexion. Réessayez dans une heure."
 
-#: src/Apply.php:210 src/Apply.php:318
+#: src/Apply.php:210 src/Apply.php:324
 msgid "Enter your last name and first name."
 msgstr "Saisissez votre nom et votre prénom."
 
-#: src/Apply.php:214 src/Apply.php:265
+#: src/Apply.php:214 src/Apply.php:271
 msgid "Add your photo or the logo of your office (JPG or PNG)."
 msgstr "Ajoutez votre photo ou le logo de votre bureau (JPG ou PNG)."
 
-#: src/Apply.php:218
+#: src/Apply.php:219
 msgid "Confirm your e-mail address with the code you received."
 msgstr "Confirmez votre adresse e-mail avec le code reçu."
 
-#: src/Apply.php:250
+#: src/Apply.php:256
 msgid ""
 "Thank you, your application is sent. The platform team checks your documents"
 " and answers by e-mail."
@@ -1600,7 +1613,7 @@ msgstr ""
 "Merci, votre candidature est envoyée. L’équipe de la plateforme vérifie vos "
 "documents et vous répond par e-mail."
 
-#: src/Apply.php:257
+#: src/Apply.php:263
 msgid ""
 "Partner engineers have their own account. Sign out, then apply with another "
 "e-mail address."
@@ -1608,20 +1621,20 @@ msgstr ""
 "Les ingénieurs partenaires ont leur propre compte. Déconnectez-vous, puis "
 "postulez avec une autre adresse e-mail."
 
-#: src/Apply.php:260
+#: src/Apply.php:266
 msgid "Your application is already being reviewed or approved."
 msgstr "Votre candidature est déjà en cours d’examen ou validée."
 
-#: src/Apply.php:279
+#: src/Apply.php:285
 msgid "Your application is sent again. The platform team will review it."
 msgstr ""
 "Votre candidature est renvoyée. L’équipe de la plateforme va l’examiner."
 
-#: src/Apply.php:300 src/Changes.php:275
+#: src/Apply.php:306 src/Changes.php:274
 msgid "This page is for partner engineers."
 msgstr "Cette page est réservée aux ingénieurs partenaires."
 
-#: src/Apply.php:303 src/Changes.php:149
+#: src/Apply.php:309 src/Changes.php:148
 msgid ""
 "Your application is being checked by the platform: your profile cannot be "
 "changed for the moment."
@@ -1629,7 +1642,7 @@ msgstr ""
 "Votre candidature est en cours de vérification par la plateforme : votre "
 "profil ne peut pas être modifié pour le moment."
 
-#: src/Apply.php:306
+#: src/Apply.php:312
 msgid ""
 "Your application was not approved: correct it and send it again from the "
 "application page."
@@ -1637,18 +1650,18 @@ msgstr ""
 "Votre candidature n’a pas été validée : corrigez-la et renvoyez-la depuis la"
 " page de candidature."
 
-#: src/Apply.php:310
+#: src/Apply.php:316
 msgid ""
 "Your change request is cancelled. Your approved profile stays as it is."
 msgstr ""
 "Votre demande de modification est annulée. Votre profil validé reste "
 "inchangé."
 
-#: src/Apply.php:321
+#: src/Apply.php:327
 msgid "Choose your wilaya."
 msgstr "Choisissez votre wilaya."
 
-#: src/Apply.php:356
+#: src/Apply.php:362
 msgid ""
 "Your change request is sent. Your approved profile stays in use until the "
 "platform answers; you are told by e-mail."
@@ -2364,33 +2377,33 @@ msgstr "Présentation"
 msgid "Photo or logo"
 msgstr "Photo ou logo"
 
-#: src/Changes.php:135
+#: src/Changes.php:134
 msgid "New picture"
 msgstr "Nouvelle image"
 
-#: src/Changes.php:159
+#: src/Changes.php:158
 msgid "Nothing changed: your profile is the same."
 msgstr "Rien n’a changé : votre profil est identique."
 
-#: src/Changes.php:203
+#: src/Changes.php:202
 msgid "No change is waiting for this engineer."
 msgstr "Aucune modification en attente pour cet ingénieur."
 
-#: src/Changes.php:207 src/Engineers.php:106
+#: src/Changes.php:206 src/Engineers.php:106
 msgid "Give the reason of the refusal: the engineer reads it."
 msgstr "Indiquez le motif du refus : l’ingénieur le lit."
 
-#: src/Changes.php:261
+#: src/Changes.php:260
 msgid "Availability is for approved partner engineers."
 msgstr "La disponibilité est réservée aux ingénieurs partenaires validés."
 
-#: src/Changes.php:266
+#: src/Changes.php:265
 msgid "You are available: the platform can offer you new missions."
 msgstr ""
 "Vous êtes disponible : la plateforme peut vous proposer de nouvelles "
 "missions."
 
-#: src/Changes.php:266
+#: src/Changes.php:265
 msgid ""
 "You are unavailable: the platform offers you no new mission. Your current "
 "missions go on."
@@ -2398,18 +2411,18 @@ msgstr ""
 "Vous êtes indisponible : la plateforme ne vous propose plus de nouvelle "
 "mission. Vos missions en cours continuent."
 
-#: src/Changes.php:280
+#: src/Changes.php:279
 msgid ""
 "Enter a valid Algerian mobile number (05, 06 or 07 followed by 8 digits)."
 msgstr ""
 "Saisissez un numéro de mobile algérien valide (05, 06 ou 07 suivi de 8 "
 "chiffres)."
 
-#: src/Changes.php:283
+#: src/Changes.php:282
 msgid "This phone number is already used by another account."
 msgstr "Ce numéro de téléphone est déjà utilisé par un autre compte."
 
-#: src/Changes.php:288
+#: src/Changes.php:287
 msgid "Your phone number is saved."
 msgstr "Votre numéro de téléphone est enregistré."
 
@@ -2722,17 +2735,17 @@ msgid "The advance was not paid before the end of the quote."
 msgstr "L’avance n’a pas été payée avant la fin de l’offre."
 
 #. translators: %d: hours.
-#: src/Missions.php:305 src/Theme/Bridge.php:257
+#: src/Missions.php:305 src/Theme/Bridge.php:256
 msgid "%d h"
 msgstr "%d h"
 
 #. translators: %d: minutes.
-#: src/Missions.php:307 src/Theme/Bridge.php:259
+#: src/Missions.php:307 src/Theme/Bridge.php:258
 msgid "%d min"
 msgstr "%d min"
 
 #. translators: %d: days (short).
-#: src/Missions.php:310 src/Theme/Bridge.php:261
+#: src/Missions.php:310 src/Theme/Bridge.php:260
 msgid "%d d"
 msgstr "%d j"
 
@@ -2801,11 +2814,11 @@ msgstr "Acceptée — avance à payer"
 msgid "Ready — balance to pay"
 msgstr "Prête — solde à payer"
 
-#: src/Missions.php:618 src/Missions.php:619 src/Theme/Bridge.php:334
+#: src/Missions.php:618 src/Missions.php:619 src/Theme/Bridge.php:333
 msgid "Study in progress"
 msgstr "Étude en cours"
 
-#: src/Missions.php:620 src/Missions.php:650 src/Theme/Bridge.php:334
+#: src/Missions.php:620 src/Missions.php:650 src/Theme/Bridge.php:333
 msgid "Delivered"
 msgstr "Livrée"
 
@@ -3364,14 +3377,14 @@ msgstr ""
 "Les moyens de paiement ne sont pas encore disponibles : la plateforme vous "
 "contacte."
 
-#: src/Theme/Bridge.php:334
+#: src/Theme/Bridge.php:333
 msgid "Request sent"
 msgstr "Demande envoyée"
 
-#: src/Theme/Bridge.php:334
+#: src/Theme/Bridge.php:333
 msgid "Quote"
 msgstr "Devis"
 
-#: src/Theme/Bridge.php:334
+#: src/Theme/Bridge.php:333
 msgid "Accepted"
 msgstr "Acceptée"

@@ -100,8 +100,7 @@ final class Changes {
 				return Lists::label( 'specialities', $v['speciality'], $v['speciality_other'] ?? '' );
 			case 'specialties':
 				$types = Settings::types( true );
-				$ar    = 'ar' === sm_current_language();
-				return implode( ', ', array_map( static fn( $s ) => isset( $types[ $s ] ) ? ( $ar ? $types[ $s ]['ar'] : $types[ $s ]['fr'] ) : $s, (array) $v['specialties'] ) );
+				return implode( ', ', array_map( static fn( $s ) => isset( $types[ $s ] ) ? Services::text( $types[ $s ] ) : $s, (array) $v['specialties'] ) );
 			default:
 				return (string) ( $v[ $key ] ?? '' );
 		}

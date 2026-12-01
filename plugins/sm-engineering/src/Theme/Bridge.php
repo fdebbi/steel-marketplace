@@ -43,8 +43,7 @@ final class Bridge {
 
 	/** Mission types for selects: code => label (current language). */
 	public static function type_options( $all = false ) {
-		$ar = 'ar' === sm_current_language();
-		return array_map( static fn( $t ) => $ar ? $t['ar'] : $t['fr'], Settings::types( $all ) );
+		return array_map( static fn( $t ) => \SM\Engineering\Services::text( $t ), Settings::types( $all ) );
 	}
 
 	/**

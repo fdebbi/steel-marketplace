@@ -9,9 +9,11 @@
  * (wp-admin → SM → Engineering settings).
  *
  * Stored in the option sm_engineering_services: code => {
- *   fr, ar          title
+ *   fr, ar, en      title (English: 0.8.3; empty = built-in English, else French)
  *   items_fr        prestations, one per line
  *   items_ar        the same prestations in Arabic, same order (empty line = French)
+ *   items_en        the same prestations in English, same order (empty line = built-in English of
+ *                   the French line, else French)
  *   image           attachment id (0 = the theme's drawing named by "demo")
  *   off             1 = hidden
  *   order           position on the page
@@ -32,74 +34,80 @@ final class Services {
 	const OPTION    = 'sm_engineering_services';
 	const MAX_ITEMS = 20;
 
-	/** Built-in services: code => [ fr, ar, items => [ [ fr, ar ] ], demo ]. */
+	/** Built-in services: code => [ fr, ar, en, items => [ [ fr, ar, en ] ], demo ]. */
 	public static function defaults() {
 		return array(
 			'studies'     => array(
 				'fr'    => 'Études et Conception',
 				'ar'    => 'الدراسات والتصميم',
+				'en'    => 'Studies and Design',
 				'demo'  => 'warehouse-frame',
 				'items' => array(
-					array( 'Études de faisabilité', 'دراسات الجدوى' ),
-					array( 'Conception de hangars et structures métalliques', 'تصميم الهنغارات والهياكل المعدنية' ),
-					array( 'APS / APD', 'الدراسة الأولية الموجزة والمفصلة (APS / APD)' ),
-					array( 'Conception des structures porteuses', 'تصميم الهياكل الحاملة' ),
+					array( 'Études de faisabilité', 'دراسات الجدوى', 'Feasibility studies' ),
+					array( 'Conception de hangars et structures métalliques', 'تصميم الهنغارات والهياكل المعدنية', 'Design of hangars and steel structures' ),
+					array( 'APS / APD', 'الدراسة الأولية الموجزة والمفصلة (APS / APD)', 'Preliminary and detailed design (APS / APD)' ),
+					array( 'Conception des structures porteuses', 'تصميم الهياكل الحاملة', 'Design of load-bearing structures' ),
 				),
 			),
 			'calc_notes'  => array(
 				'fr'    => 'Note de Calcul',
 				'ar'    => 'مذكرة الحساب',
+				'en'    => 'Design Calculations',
 				'demo'  => 'detail-section',
 				'items' => array(
-					array( 'Calcul et dimensionnement des profilés métalliques', 'حساب وتحجيم المقاطع المعدنية' ),
-					array( 'Vérification des poteaux, poutres, pannes et contreventements', 'التحقق من الأعمدة والعوارض والمدادات وأنظمة التكتيف' ),
-					array( 'Dimensionnement des assemblages (boulonnés et soudés)', 'تحجيم الوصلات (المثبتة بالبراغي والملحومة)' ),
-					array( 'Vérification de la stabilité et de la résistance de la structure', 'التحقق من استقرار الهيكل ومقاومته' ),
-					array( 'Élaboration des notes de calcul justificatives', 'إعداد مذكرات الحساب التبريرية' ),
+					array( 'Calcul et dimensionnement des profilés métalliques', 'حساب وتحجيم المقاطع المعدنية', 'Calculation and sizing of steel sections' ),
+					array( 'Vérification des poteaux, poutres, pannes et contreventements', 'التحقق من الأعمدة والعوارض والمدادات وأنظمة التكتيف', 'Checking of columns, beams, purlins and bracing' ),
+					array( 'Dimensionnement des assemblages (boulonnés et soudés)', 'تحجيم الوصلات (المثبتة بالبراغي والملحومة)', 'Design of connections (bolted and welded)' ),
+					array( 'Vérification de la stabilité et de la résistance de la structure', 'التحقق من استقرار الهيكل ومقاومته', 'Checking of the stability and strength of the structure' ),
+					array( 'Élaboration des notes de calcul justificatives', 'إعداد مذكرات الحساب التبريرية', 'Preparation of the supporting calculation reports' ),
 				),
 			),
 			'modelling'   => array(
 				'fr'    => 'Dessin et Modélisation 2D/3D',
 				'ar'    => 'الرسم والنمذجة ثنائية وثلاثية الأبعاد',
+				'en'    => '2D/3D Drawing and Modelling',
 				'demo'  => 'detail-stack',
 				'items' => array(
-					array( 'Plans d’exécution et de fabrication', 'مخططات التنفيذ والتصنيع' ),
-					array( 'Plans de montage', 'مخططات التركيب' ),
-					array( 'Modélisation 3D / BIM', 'النمذجة ثلاثية الأبعاد / BIM' ),
-					array( 'Nomenclature des éléments', 'جدول كميات العناصر' ),
+					array( 'Plans d’exécution et de fabrication', 'مخططات التنفيذ والتصنيع', 'Shop and fabrication drawings' ),
+					array( 'Plans de montage', 'مخططات التركيب', 'Erection drawings' ),
+					array( 'Modélisation 3D / BIM', 'النمذجة ثلاثية الأبعاد / BIM', '3D modelling / BIM' ),
+					array( 'Nomenclature des éléments', 'جدول كميات العناصر', 'Bill of materials' ),
 				),
 			),
 			'expertise'   => array(
 				'fr'    => 'Expertise et Inspection Technique',
 				'ar'    => 'الخبرة والمعاينة التقنية',
+				'en'    => 'Technical Expertise and Inspection',
 				'demo'  => 'inspection',
 				'items' => array(
-					array( 'Expertise des structures métalliques', 'خبرة الهياكل المعدنية' ),
-					array( 'Diagnostic et évaluation de l’état des structures', 'تشخيص وتقييم حالة الهياكل' ),
-					array( 'Inspection des soudures et des assemblages', 'معاينة اللحامات والوصلات' ),
-					array( 'Contrôle dimensionnel et détection des anomalies', 'المراقبة البعدية وكشف العيوب' ),
+					array( 'Expertise des structures métalliques', 'خبرة الهياكل المعدنية', 'Assessment of steel structures' ),
+					array( 'Diagnostic et évaluation de l’état des structures', 'تشخيص وتقييم حالة الهياكل', 'Diagnosis and condition assessment of structures' ),
+					array( 'Inspection des soudures et des assemblages', 'معاينة اللحامات والوصلات', 'Inspection of welds and connections' ),
+					array( 'Contrôle dimensionnel et détection des anomalies', 'المراقبة البعدية وكشف العيوب', 'Dimensional checks and defect detection' ),
 				),
 			),
 			'tender_docs' => array(
 				'fr'    => 'CCTP, DQE et BPU',
 				'ar'    => 'دفتر الشروط التقنية، الكشف الكمي والتقديري وجدول الأسعار',
+				'en'    => 'Specifications, Bill of Quantities and Unit Prices',
 				'demo'  => 'engineering',
 				'items' => array(
-					array( 'Élaboration du CCTP', 'إعداد دفتر الشروط التقنية الخاصة (CCTP)' ),
-					array( 'Établissement du DQE', 'إعداد الكشف الكمي والتقديري (DQE)' ),
-					array( 'Élaboration du BPU', 'إعداد جدول الأسعار بالوحدة (BPU)' ),
-					array( 'Estimation des coûts et préparation des dossiers de consultation', 'تقدير التكاليف وإعداد ملفات الاستشارة' ),
+					array( 'Élaboration du CCTP', 'إعداد دفتر الشروط التقنية الخاصة (CCTP)', 'Technical specifications (CCTP)' ),
+					array( 'Établissement du DQE', 'إعداد الكشف الكمي والتقديري (DQE)', 'Bill of quantities and estimate (DQE)' ),
+					array( 'Élaboration du BPU', 'إعداد جدول الأسعار بالوحدة (BPU)', 'Schedule of unit prices (BPU)' ),
+					array( 'Estimation des coûts et préparation des dossiers de consultation', 'تقدير التكاليف وإعداد ملفات الاستشارة', 'Cost estimate and tender documents' ),
 				),
 			),
 			'site_follow' => array(
 				'fr'    => 'Suivi et Assistance Technique',
 				'ar'    => 'المتابعة والمساعدة التقنية',
+				'en'    => 'Site Supervision and Technical Assistance',
 				'demo'  => 'welding',
 				'items' => array(
-					array( 'Suivi de fabrication', 'متابعة التصنيع' ),
-					array( 'Suivi du montage sur chantier', 'متابعة التركيب في الموقع' ),
-					array( 'Assistance technique', 'المساعدة التقنية' ),
-					array( 'Réception des travaux', 'استلام الأشغال' ),
+					array( 'Suivi de fabrication', 'متابعة التصنيع', 'Fabrication follow-up' ),
+					array( 'Suivi du montage sur chantier', 'متابعة التركيب في الموقع', 'On-site erection follow-up' ),
+					array( 'Assistance technique', 'المساعدة التقنية', 'Technical assistance' ),
+					array( 'Réception des travaux', 'استلام الأشغال', 'Acceptance of the works' ),
 				),
 			),
 		);
@@ -118,7 +126,7 @@ final class Services {
 	 * Every service, in page order.
 	 *
 	 * @param bool $all Include hidden services.
-	 * @return array code => { code, fr, ar, items: list of {fr, ar}, image, demo, off, order }
+	 * @return array code => { code, fr, ar, en, items: list of {fr, ar, en}, image, demo, off, order }
 	 */
 	public static function all( $all = false ) {
 		$saved = self::saved();
@@ -133,21 +141,25 @@ final class Services {
 			}
 			$fr = trim( (string) ( $row['fr'] ?? '' ) ) ?: (string) ( $def['fr'] ?? $code );
 			$ar = trim( (string) ( $row['ar'] ?? '' ) ) ?: (string) ( $def['ar'] ?? $fr );
+			$en = trim( (string) ( $row['en'] ?? '' ) ) ?: (string) ( $def['en'] ?? $fr );
 			if ( isset( $row['items_fr'] ) ) {
 				$ifr   = self::lines( $row['items_fr'] );
 				$iar   = preg_split( '/\R/u', (string) ( $row['items_ar'] ?? '' ) );
+				$ien   = preg_split( '/\R/u', (string) ( $row['items_en'] ?? '' ) );
 				$items = array();
 				foreach ( $ifr as $i => $l ) {
 					$a       = trim( (string) ( $iar[ $i ] ?? '' ) );
-					$items[] = array( 'fr' => $l, 'ar' => '' !== $a ? $a : $l );
+					$e       = trim( (string) ( $ien[ $i ] ?? '' ) );
+					$items[] = array( 'fr' => $l, 'ar' => '' !== $a ? $a : $l, 'en' => '' !== $e ? $e : self::builtin_en( $l ) );
 				}
 			} else {
-				$items = array_map( static fn( $p ) => array( 'fr' => $p[0], 'ar' => $p[1] ), (array) ( $def['items'] ?? array() ) );
+				$items = array_map( static fn( $p ) => array( 'fr' => $p[0], 'ar' => $p[1], 'en' => $p[2] ?? $p[0] ), (array) ( $def['items'] ?? array() ) );
 			}
 			$s = array(
 				'code'  => (string) $code,
 				'fr'    => $fr,
 				'ar'    => $ar,
+				'en'    => $en,
 				'items' => array_slice( $items, 0, self::MAX_ITEMS ),
 				'image' => (int) ( $row['image'] ?? 0 ),
 				'demo'  => (string) ( $def['demo'] ?? 'engineering' ),
@@ -167,9 +179,37 @@ final class Services {
 		return self::all( $all )[ sanitize_key( (string) $code ) ] ?? null;
 	}
 
-	/** Text in the visitor's language. */
-	public static function text( array $pair ) {
-		return 'ar' === sm_current_language() ? (string) $pair['ar'] : (string) $pair['fr'];
+	/** Text of a {fr, ar, en?} pair in the visitor's language (English: French when it has none). */
+	public static function text( array $pair, $lang = '' ) {
+		$lang = $lang ? $lang : sm_current_language();
+		if ( 'ar' === $lang && '' !== trim( (string) ( $pair['ar'] ?? '' ) ) ) {
+			return (string) $pair['ar'];
+		}
+		if ( 'en' === $lang ) {
+			$en = trim( (string) ( $pair['en'] ?? '' ) );
+			return '' !== $en ? $en : self::builtin_en( (string) ( $pair['fr'] ?? '' ) );
+		}
+		return (string) ( $pair['fr'] ?? '' );
+	}
+
+	/**
+	 * English of a French title or prestation of the built-in services (0.8.3),
+	 * the French text itself when it is not one of them. Also names the requests
+	 * made before the English texts.
+	 */
+	public static function builtin_en( $fr ) {
+		static $map = null;
+		if ( null === $map ) {
+			$map = array();
+			foreach ( self::defaults() as $d ) {
+				$map[ $d['fr'] ] = $d['en'];
+				foreach ( $d['items'] as $p ) {
+					$map[ $p[0] ] = $p[2] ?? $p[0];
+				}
+			}
+		}
+		$fr = (string) $fr;
+		return $map[ $fr ] ?? $fr;
 	}
 
 	/**
@@ -206,8 +246,10 @@ final class Services {
 			$out[ $code ] = array(
 				'fr'       => mb_substr( sanitize_text_field( (string) ( $row['fr'] ?? '' ) ), 0, 120 ),
 				'ar'       => mb_substr( sanitize_text_field( (string) ( $row['ar'] ?? '' ) ), 0, 120 ),
+				'en'       => mb_substr( sanitize_text_field( (string) ( $row['en'] ?? '' ) ), 0, 120 ),
 				'items_fr' => implode( "\n", array_slice( array_map( static fn( $l ) => mb_substr( sanitize_text_field( $l ), 0, 200 ), self::lines( $row['items_fr'] ?? '' ) ), 0, self::MAX_ITEMS ) ),
 				'items_ar' => implode( "\n", array_slice( array_map( static fn( $l ) => mb_substr( sanitize_text_field( $l ), 0, 200 ), preg_split( '/\R/u', (string) ( $row['items_ar'] ?? '' ) ) ), 0, self::MAX_ITEMS ) ),
+				'items_en' => implode( "\n", array_slice( array_map( static fn( $l ) => mb_substr( sanitize_text_field( $l ), 0, 200 ), preg_split( '/\R/u', (string) ( $row['items_en'] ?? '' ) ) ), 0, self::MAX_ITEMS ) ),
 				'image'    => self::image_id( $row['image'] ?? 0 ),
 				'off'      => empty( $row['on'] ) ? 1 : 0,
 				'order'    => max( 0, min( 999, (int) ( $row['order'] ?? 0 ) ) ),
@@ -229,8 +271,10 @@ final class Services {
 			$out[ $code ] = array(
 				'fr'       => mb_substr( $title, 0, 120 ),
 				'ar'       => mb_substr( sanitize_text_field( (string) ( $new['ar'] ?? '' ) ), 0, 120 ),
+				'en'       => mb_substr( sanitize_text_field( (string) ( $new['en'] ?? '' ) ), 0, 120 ),
 				'items_fr' => '',
 				'items_ar' => '',
+				'items_en' => '',
 				'image'    => 0,
 				'off'      => 0,
 				'order'    => 900,

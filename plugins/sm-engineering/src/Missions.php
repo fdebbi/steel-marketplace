@@ -114,10 +114,9 @@ final class Missions {
 	 * Services of a request with their prestations and their price before tax.
 	 * Requests made before 0.3.0 have one service (type + prestations).
 	 *
-	 * @return array list of { code, fr, ar, title, items: list of {fr, ar}, labels: string[], amount }
+	 * @return array list of { code, fr, ar, en, title, items: list of {fr, ar, en?}, labels: string[], amount }
 	 */
 	public static function lines( $m ) {
-		$ar   = 'ar' === sm_current_language();
 		$list = json_decode( (string) ( $m->services ?? '' ), true );
 		if ( ! is_array( $list ) || ! $list ) {
 			$types = Settings::types( true );
@@ -143,9 +142,10 @@ final class Missions {
 				'code'   => (string) ( $l['code'] ?? '' ),
 				'fr'     => (string) ( $l['fr'] ?? '' ),
 				'ar'     => (string) ( $l['ar'] ?? '' ),
-				'title'  => $ar && '' !== (string) ( $l['ar'] ?? '' ) ? (string) $l['ar'] : (string) ( $l['fr'] ?? '' ),
+				'en'     => (string) ( $l['en'] ?? '' ),
+				'title'  => Services::text( $l ),
 				'items'  => $items,
-				'labels' => array_values( array_filter( array_map( static fn( $p ) => (string) ( $ar && '' !== (string) ( $p['ar'] ?? '' ) ? $p['ar'] : ( $p['fr'] ?? '' ) ), $items ) ) ),
+				'labels' => array_values( array_filter( array_map( static fn( $p ) => Services::text( $p ), $items ) ) ),
 				'amount' => (float) ( $l['amount'] ?? 0 ),
 			);
 		}
@@ -451,7 +451,7 @@ final class Missions {
 				$c     = self::compute( array_column( $lines, 'amount' ), $rate, $pct );
 				$days  = max( 0, (int) ( $a['days'] ?? 0 ) );
 				$valid = gmdate( 'Y-m-d', time() + DAY_IN_SECONDS * (int) Settings::get( 'quote_valid_days' ) );
-				$store = array_map( static fn( $l ) => array( 'code' => $l['code'], 'fr' => $l['fr'], 'ar' => $l['ar'], 'items' => $l['items'], 'amount' => $l['amount'] ), $lines );
+				$store = array_map( static fn( $l ) => array( 'code' => $l['code'], 'fr' => $l['fr'], 'ar' => $l['ar'], 'en' => $l['en'], 'items' => $l['items'], 'amount' => $l['amount'] ), $lines );
 				return self::update(
 					$m->id,
 					array(

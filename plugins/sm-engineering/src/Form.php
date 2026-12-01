@@ -87,7 +87,7 @@ final class Form {
 				/* translators: %s: engineering service. */
 				$errors['prestations'] = sprintf( __( 'Tick at least one prestation of the service “%s”.', 'sm-engineering' ), Services::text( $sv ) );
 			}
-			$services[] = array( 'code' => $code, 'fr' => $sv ? $sv['fr'] : $types[ $code ]['fr'], 'ar' => $sv ? $sv['ar'] : $types[ $code ]['ar'], 'items' => $pick, 'amount' => 0 );
+			$services[] = array( 'code' => $code, 'fr' => $sv ? $sv['fr'] : $types[ $code ]['fr'], 'ar' => $sv ? $sv['ar'] : $types[ $code ]['ar'], 'en' => $sv ? $sv['en'] : (string) ( $types[ $code ]['en'] ?? '' ), 'items' => $pick, 'amount' => 0 );
 			$picked     = array_merge( $picked, $pick );
 		}
 		$ptypes  = ProjectTypes::all();

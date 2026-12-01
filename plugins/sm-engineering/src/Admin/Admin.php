@@ -869,12 +869,12 @@ final class Admin {
 		echo '<tr><td><input class="large-text" name="new_project_type[fr]" placeholder="' . esc_attr__( 'New type of project', 'sm-engineering' ) . '"></td><td><input class="large-text" dir="rtl" name="new_project_type[ar]"></td><td></td><td></td></tr></tbody></table>';
 	}
 
-	/** Engineering services: title, image, prestations (FR / AR), shown, order. */
+	/** Engineering services: title, image, prestations (FR / AR / EN), shown, order. */
 	private static function services_editor() {
 		wp_enqueue_media();
 		echo '<h2>' . esc_html__( 'Engineering services', 'sm-engineering' ) . '</h2>';
-		echo '<p class="description">' . esc_html__( 'Shown on the engineering page and offered in the study request form and to partner engineers. One prestation per line; the Arabic lines follow the French lines in the same order (an empty Arabic line shows the French text). Without an image, the page shows a drawing.', 'sm-engineering' ) . '</p>';
-		echo '<table class="widefat striped sme-services" style="max-width:1200px"><thead><tr><th style="width:150px">' . esc_html__( 'Image', 'sm-engineering' ) . '</th><th>' . esc_html__( 'French', 'sm-engineering' ) . '</th><th>' . esc_html__( 'Arabic', 'sm-engineering' ) . '</th><th style="width:90px">' . esc_html__( 'Order', 'sm-engineering' ) . '<br>' . esc_html__( 'Active', 'sm-engineering' ) . '</th></tr></thead><tbody>';
+		echo '<p class="description">' . esc_html__( 'Shown on the engineering page and offered in the study request form and to partner engineers. One prestation per line; the Arabic and English lines follow the French lines in the same order (an empty line shows the French text). Without an image, the page shows a drawing.', 'sm-engineering' ) . '</p>';
+		echo '<table class="widefat striped sme-services" style="max-width:1500px"><thead><tr><th style="width:150px">' . esc_html__( 'Image', 'sm-engineering' ) . '</th><th>' . esc_html__( 'French', 'sm-engineering' ) . '</th><th>' . esc_html__( 'Arabic', 'sm-engineering' ) . '</th><th>' . esc_html__( 'English', 'sm-engineering' ) . '</th><th style="width:90px">' . esc_html__( 'Order', 'sm-engineering' ) . '<br>' . esc_html__( 'Active', 'sm-engineering' ) . '</th></tr></thead><tbody>';
 		foreach ( Services::all( true ) as $code => $sv ) {
 			$n   = 'services[' . esc_attr( $code ) . ']';
 			$img = $sv['image'] ? wp_get_attachment_image_url( $sv['image'], 'medium' ) : '';
@@ -883,11 +883,13 @@ final class Admin {
 			echo '<p><button type="button" class="button sme-img-pick">' . esc_html__( 'Choose', 'sm-engineering' ) . '</button> <button type="button" class="button-link sme-img-clear">' . esc_html__( 'Remove', 'sm-engineering' ) . '</button></p><code>' . esc_html( $code ) . '</code></td>';
 			$fr = implode( "\n", array_column( $sv['items'], 'fr' ) );
 			$ar = implode( "\n", array_map( static fn( $i ) => $i['ar'] === $i['fr'] ? '' : $i['ar'], $sv['items'] ) );
+			$en = implode( "\n", array_map( static fn( $i ) => $i['en'] === $i['fr'] ? '' : $i['en'], $sv['items'] ) );
 			echo '<td><input class="large-text" name="' . $n . '[fr]" value="' . esc_attr( $sv['fr'] ) . '" aria-label="' . esc_attr__( 'Title in French', 'sm-engineering' ) . '"><textarea class="large-text" rows="5" name="' . $n . '[items_fr]" aria-label="' . esc_attr__( 'Prestations in French', 'sm-engineering' ) . '">' . esc_textarea( $fr ) . '</textarea></td>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			echo '<td><input class="large-text" dir="rtl" name="' . $n . '[ar]" value="' . esc_attr( $sv['ar'] ) . '" aria-label="' . esc_attr__( 'Title in Arabic', 'sm-engineering' ) . '"><textarea class="large-text" dir="rtl" rows="5" name="' . $n . '[items_ar]" aria-label="' . esc_attr__( 'Prestations in Arabic', 'sm-engineering' ) . '">' . esc_textarea( $ar ) . '</textarea></td>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<td><input class="large-text" name="' . $n . '[en]" value="' . esc_attr( $sv['en'] === $sv['fr'] ? '' : $sv['en'] ) . '" aria-label="' . esc_attr__( 'Title in English', 'sm-engineering' ) . '"><textarea class="large-text" rows="5" name="' . $n . '[items_en]" aria-label="' . esc_attr__( 'Prestations in English', 'sm-engineering' ) . '">' . esc_textarea( $en ) . '</textarea></td>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			echo '<td><input type="number" min="0" max="999" class="small-text" name="' . $n . '[order]" value="' . (int) $sv['order'] . '" aria-label="' . esc_attr__( 'Order', 'sm-engineering' ) . '"><p><label><input type="checkbox" name="' . $n . '[on]" value="1"' . checked( $sv['off'], 0, false ) . '> ' . esc_html__( 'Active', 'sm-engineering' ) . '</label></p></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
-		echo '<tr><td><em>' . esc_html__( 'New service', 'sm-engineering' ) . '</em></td><td><input class="large-text" name="new_service[fr]" aria-label="' . esc_attr__( 'Title in French', 'sm-engineering' ) . '"></td><td><input class="large-text" dir="rtl" name="new_service[ar]" aria-label="' . esc_attr__( 'Title in Arabic', 'sm-engineering' ) . '"></td><td></td></tr></tbody></table>';
+		echo '<tr><td><em>' . esc_html__( 'New service', 'sm-engineering' ) . '</em></td><td><input class="large-text" name="new_service[fr]" aria-label="' . esc_attr__( 'Title in French', 'sm-engineering' ) . '"></td><td><input class="large-text" dir="rtl" name="new_service[ar]" aria-label="' . esc_attr__( 'Title in Arabic', 'sm-engineering' ) . '"></td><td><input class="large-text" name="new_service[en]" aria-label="' . esc_attr__( 'Title in English', 'sm-engineering' ) . '"></td><td></td></tr></tbody></table>';
 		?>
 		<script>
 		document.addEventListener( 'click', function ( e ) {

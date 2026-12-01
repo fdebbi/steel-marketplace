@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T08:07:44+00:00\n"
+"POT-Creation-Date: 2026-12-01T09:11:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: sm-engineering\n"
@@ -1363,14 +1363,14 @@ msgstr ""
 #: src/Admin/Admin.php:852
 #: src/Admin/Admin.php:864
 #: src/Admin/Admin.php:877
-#: src/Admin/Admin.php:888
+#: src/Admin/Admin.php:890
 msgid "Order"
 msgstr ""
 
 #: src/Admin/Admin.php:852
 #: src/Admin/Admin.php:864
 #: src/Admin/Admin.php:877
-#: src/Admin/Admin.php:888
+#: src/Admin/Admin.php:890
 msgid "Active"
 msgstr ""
 
@@ -1387,14 +1387,14 @@ msgid "Types of project"
 msgstr ""
 
 #: src/Admin/Admin.php:867
-#: src/Admin/Admin.php:886
-#: src/Admin/Admin.php:890
+#: src/Admin/Admin.php:887
+#: src/Admin/Admin.php:892
 msgid "Title in French"
 msgstr ""
 
 #: src/Admin/Admin.php:867
-#: src/Admin/Admin.php:887
-#: src/Admin/Admin.php:890
+#: src/Admin/Admin.php:888
+#: src/Admin/Admin.php:892
 msgid "Title in Arabic"
 msgstr ""
 
@@ -1407,11 +1407,15 @@ msgid "Engineering services"
 msgstr ""
 
 #: src/Admin/Admin.php:876
-msgid "Shown on the engineering page and offered in the study request form and to partner engineers. One prestation per line; the Arabic lines follow the French lines in the same order (an empty Arabic line shows the French text). Without an image, the page shows a drawing."
+msgid "Shown on the engineering page and offered in the study request form and to partner engineers. One prestation per line; the Arabic and English lines follow the French lines in the same order (an empty line shows the French text). Without an image, the page shows a drawing."
 msgstr ""
 
 #: src/Admin/Admin.php:877
 msgid "Image"
+msgstr ""
+
+#: src/Admin/Admin.php:877
+msgid "English"
 msgstr ""
 
 #: src/Admin/Admin.php:883
@@ -1422,19 +1426,28 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: src/Admin/Admin.php:886
+#: src/Admin/Admin.php:887
 msgid "Prestations in French"
 msgstr ""
 
-#: src/Admin/Admin.php:887
+#: src/Admin/Admin.php:888
 msgid "Prestations in Arabic"
 msgstr ""
 
-#: src/Admin/Admin.php:890
+#: src/Admin/Admin.php:889
+#: src/Admin/Admin.php:892
+msgid "Title in English"
+msgstr ""
+
+#: src/Admin/Admin.php:889
+msgid "Prestations in English"
+msgstr ""
+
+#: src/Admin/Admin.php:892
 msgid "New service"
 msgstr ""
 
-#: src/Admin/Admin.php:898
+#: src/Admin/Admin.php:900
 msgid "Image of the service"
 msgstr ""
 
@@ -1533,12 +1546,12 @@ msgid "Your application is sent again. The platform team will review it."
 msgstr ""
 
 #: src/Apply.php:306
-#: src/Changes.php:275
+#: src/Changes.php:274
 msgid "This page is for partner engineers."
 msgstr ""
 
 #: src/Apply.php:309
-#: src/Changes.php:149
+#: src/Changes.php:148
 msgid "Your application is being checked by the platform: your profile cannot be changed for the moment."
 msgstr ""
 
@@ -2297,44 +2310,44 @@ msgstr ""
 msgid "Photo or logo"
 msgstr ""
 
-#: src/Changes.php:135
+#: src/Changes.php:134
 msgid "New picture"
 msgstr ""
 
-#: src/Changes.php:159
+#: src/Changes.php:158
 msgid "Nothing changed: your profile is the same."
 msgstr ""
 
-#: src/Changes.php:203
+#: src/Changes.php:202
 msgid "No change is waiting for this engineer."
 msgstr ""
 
-#: src/Changes.php:207
+#: src/Changes.php:206
 #: src/Engineers.php:106
 msgid "Give the reason of the refusal: the engineer reads it."
 msgstr ""
 
-#: src/Changes.php:261
+#: src/Changes.php:260
 msgid "Availability is for approved partner engineers."
 msgstr ""
 
-#: src/Changes.php:266
+#: src/Changes.php:265
 msgid "You are available: the platform can offer you new missions."
 msgstr ""
 
-#: src/Changes.php:266
+#: src/Changes.php:265
 msgid "You are unavailable: the platform offers you no new mission. Your current missions go on."
 msgstr ""
 
-#: src/Changes.php:280
+#: src/Changes.php:279
 msgid "Enter a valid Algerian mobile number (05, 06 or 07 followed by 8 digits)."
 msgstr ""
 
-#: src/Changes.php:283
+#: src/Changes.php:282
 msgid "This phone number is already used by another account."
 msgstr ""
 
-#: src/Changes.php:288
+#: src/Changes.php:287
 msgid "Your phone number is saved."
 msgstr ""
 
@@ -2610,19 +2623,19 @@ msgstr ""
 
 #. translators: %d: hours.
 #: src/Missions.php:305
-#: src/Theme/Bridge.php:257
+#: src/Theme/Bridge.php:256
 msgid "%d h"
 msgstr ""
 
 #. translators: %d: minutes.
 #: src/Missions.php:307
-#: src/Theme/Bridge.php:259
+#: src/Theme/Bridge.php:258
 msgid "%d min"
 msgstr ""
 
 #. translators: %d: days (short).
 #: src/Missions.php:310
-#: src/Theme/Bridge.php:261
+#: src/Theme/Bridge.php:260
 msgid "%d d"
 msgstr ""
 
@@ -2685,13 +2698,13 @@ msgstr ""
 
 #: src/Missions.php:618
 #: src/Missions.php:619
-#: src/Theme/Bridge.php:334
+#: src/Theme/Bridge.php:333
 msgid "Study in progress"
 msgstr ""
 
 #: src/Missions.php:620
 #: src/Missions.php:650
-#: src/Theme/Bridge.php:334
+#: src/Theme/Bridge.php:333
 msgid "Delivered"
 msgstr ""
 
@@ -3168,14 +3181,14 @@ msgstr ""
 msgid "Online payment details are not available yet: the platform contacts you."
 msgstr ""
 
-#: src/Theme/Bridge.php:334
+#: src/Theme/Bridge.php:333
 msgid "Request sent"
 msgstr ""
 
-#: src/Theme/Bridge.php:334
+#: src/Theme/Bridge.php:333
 msgid "Quote"
 msgstr ""
 
-#: src/Theme/Bridge.php:334
+#: src/Theme/Bridge.php:333
 msgid "Accepted"
 msgstr ""

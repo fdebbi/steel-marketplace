@@ -200,7 +200,7 @@ final class Engineers {
 			'title'       => $e->title,
 			'diploma'     => $e->diploma,
 			'experience'  => $e->experience,
-			'specialties' => array_values( array_map( static fn( $s ) => isset( $types[ $s ] ) ? ( 'ar' === $lang ? $types[ $s ]['ar'] : $types[ $s ]['fr'] ) : $s, $e->specialties ) ),
+			'specialties' => array_values( array_map( static fn( $s ) => isset( $types[ $s ] ) ? Services::text( $types[ $s ], $lang ) : $s, $e->specialties ) ),
 			'codes'       => $e->specialties,
 			'wilaya'      => $c->wilaya,
 			'bio'         => $e->bio,

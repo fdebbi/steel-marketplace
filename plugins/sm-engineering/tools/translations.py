@@ -760,4 +760,8 @@ T.update({
 'Your study is late': ('Votre étude est en retard', 'دراستك متأخرة'),
 'The deliverables of %1$s were due on %2$s. Send them as soon as possible or write to the platform.': ('Les livrables de %1$s étaient attendus le %2$s. Envoyez-les au plus vite ou écrivez à la plateforme.', 'كانت وثائق %1$s مطلوبة في %2$s. أرسلها في أقرب وقت أو راسل المنصة.'),
 'The engineer has not sent the deliverables of %s in time.': ("L'ingénieur n'a pas remis les livrables de %s dans le délai.", 'لم يسلّم المهندس وثائق %s في المهلة.'),
+'English': ('Anglais', 'الإنجليزية'),
+'Title in English': ('Titre en anglais', 'العنوان بالإنجليزية'),
+'Prestations in English': ('Prestations en anglais', 'الخدمات الفرعية بالإنجليزية'),
+'Shown on the engineering page and offered in the study request form and to partner engineers. One prestation per line; the Arabic and English lines follow the French lines in the same order (an empty line shows the French text). Without an image, the page shows a drawing.': ("Affichés sur la page ingénierie, proposés dans le formulaire de demande d'étude et aux ingénieurs partenaires. Une prestation par ligne ; les lignes en arabe et en anglais suivent les lignes en français dans le même ordre (une ligne vide affiche le texte français). Sans image, la page montre un dessin.", 'تُعرض في صفحة الهندسة وتُقترح في استمارة طلب الدراسة وعلى المهندسين الشركاء. خدمة واحدة في كل سطر؛ تتبع الأسطر العربية والإنجليزية الأسطر الفرنسية بنفس الترتيب (السطر الفارغ يعرض النص الفرنسي). بدون صورة تعرض الصفحة رسمًا.'),
 })

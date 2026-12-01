@@ -84,6 +84,9 @@ $codes = array_keys( Settings::types() );
 sme_assert( array( 'studies', 'calc_notes', 'modelling', 'expertise', 'tender_docs', 'site_follow' ) === $codes, 'six engineering services offered, in page order' );
 $cn = Services::get( 'calc_notes' );
 sme_assert( 'Note de Calcul' === $cn['fr'] && 5 === count( $cn['items'] ) && 'Dimensionnement des assemblages (boulonnés et soudés)' === $cn['items'][2]['fr'] && '' !== $cn['items'][2]['ar'], 'each service has its prestations in French and Arabic' );
+$en = \SM\Core\I18n\Language::with_language( 'en', static fn() => array( Settings::type_label( 'calc_notes' ), Services::text( $cn['items'][2] ), Settings::type_label( 'calculation' ) ) );
+sme_assert( array( 'Design Calculations', 'Design of connections (bolted and welded)', 'Notes de calcul' ) === $en, 'built-in services and prestations in English; a former type keeps its French name' );
+sme_assert( 'Note de Calcul' === Settings::type_label( 'calc_notes' ), 'French unchanged' );
 sme_assert( 'Notes de calcul' === Settings::types( true )['calculation']['fr'] && 'Notes de calcul' === Settings::type_label( 'calculation' ) && ! isset( Settings::types()['calculation'] ), 'former study types are hidden but keep their name for old missions' );
 Settings::save( array( 'public_list' => 1, 'show_missions' => 1, 'applications_open' => 1, 'extensions' => 'pdf, dwg, php, svg' ) );
 sme_assert( array( 'pdf', 'dwg' ) === Settings::extensions(), 'program and web files are never accepted, whatever the setting' );
@@ -92,15 +95,17 @@ Settings::save(
 		'public_list'       => 1,
 		'applications_open' => 1,
 		'services'          => array(
-			'calc_notes' => array( 'fr' => 'Notes de calcul acier', 'ar' => '', 'items_fr' => "Calcul des profilés\n\nVérification des assemblages\n", 'items_ar' => "حساب المقاطع\n\n", 'image' => 999999, 'on' => 1, 'order' => 5 ),
+			'calc_notes' => array( 'fr' => 'Notes de calcul acier', 'ar' => '', 'items_fr' => "Calcul des profilés\n\nVérification des assemblages\nÉlaboration des notes de calcul justificatives\n", 'items_ar' => "حساب المقاطع\n\n", 'en' => '', 'items_en' => "Section design\n", 'image' => 999999, 'on' => 1, 'order' => 5 ),
 			'tender_docs' => array( 'fr' => '', 'ar' => '', 'items_fr' => '', 'items_ar' => '', 'on' => 0, 'order' => 50 ),
 		),
-		'new_service'       => array( 'fr' => 'Audit énergétique', 'ar' => 'تدقيق طاقوي' ),
+		'new_service'       => array( 'fr' => 'Audit énergétique', 'ar' => 'تدقيق طاقوي', 'en' => 'Energy audit' ),
 	)
 );
 $cn = Services::get( 'calc_notes' );
 sme_assert( 'Notes de calcul acier' === $cn['fr'] && 'مذكرة الحساب' === $cn['ar'] && 'calc_notes' === array_keys( Settings::types() )[0], 'administrator renames and reorders a service (empty Arabic title keeps the default)' );
-sme_assert( 2 === count( $cn['items'] ) && 'حساب المقاطع' === $cn['items'][0]['ar'] && 'Vérification des assemblages' === $cn['items'][1]['ar'], 'prestations one per line; an empty Arabic line shows the French text' );
+sme_assert( 3 === count( $cn['items'] ) && 'حساب المقاطع' === $cn['items'][0]['ar'] && 'Vérification des assemblages' === $cn['items'][1]['ar'], 'prestations one per line; an empty Arabic line shows the French text' );
+$en = \SM\Core\I18n\Language::with_language( 'en', static fn() => array( Settings::type_label( 'calc_notes' ), Services::text( $cn['items'][0] ), Services::text( $cn['items'][1] ), Services::text( $cn['items'][2] ), Settings::type_label( 'audit_energetique' ) ) );
+sme_assert( array( 'Design Calculations', 'Section design', 'Vérification des assemblages', 'Preparation of the supporting calculation reports', 'Energy audit' ) === $en, 'English: typed title or line, else built-in English, else French (' . implode( ' | ', $en ) . ')' );
 sme_assert( 0 === $cn['image'], 'an image id that is not an image of the media library is refused' );
 sme_assert( ! isset( Settings::types()['tender_docs'] ) && isset( Settings::types( true )['tender_docs'] ), 'a hidden service is no longer offered but keeps its name' );
 sme_assert( 'Audit énergétique' === ( Settings::types()['audit_energetique']['fr'] ?? '' ) && array() === Services::get( 'audit_energetique' )['items'], 'administrator adds a service' );

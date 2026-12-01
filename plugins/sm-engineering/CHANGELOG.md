@@ -1,5 +1,10 @@
 # Changelog — sm-engineering
 
+## 0.8.3 — 2026-12-01
+
+- **Services d'ingénierie en anglais** : colonne « Anglais » (titre et prestations, une par ligne dans le même ordre) dans *SM → Réglages ingénierie*, et case anglaise pour un nouveau service. Les 6 services de base ont leur traduction anglaise intégrée (première traduction, à relire). Vide : traduction intégrée pour les textes de base, sinon le texte français.
+- Le site anglais (page ingénierie, demande d'étude, missions, profils et e-mails en anglais) montre ces textes ; les demandes déjà faites gardent leur copie et prennent la traduction intégrée de leurs textes de base.
+
 ## 0.8.2 — 2026-11-30 (avec SM Core 0.11.0 et le thème 0.65.0)
 
 - Candidature d'ingénieur partenaire avec Google ou Facebook : nom, prénom et e-mail repris du service, pas de mot de passe ni de code e-mail (adresse déjà confirmée) ; photo, documents et vérification par l'administration inchangés.
