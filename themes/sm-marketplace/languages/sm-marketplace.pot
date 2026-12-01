@@ -2,14 +2,14 @@
 # This file is distributed under the Proprietary.
 msgid ""
 msgstr ""
-"Project-Id-Version: SM Marketplace 0.66.0\n"
+"Project-Id-Version: SM Marketplace 0.66.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sm-marketplace\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T12:43:31+00:00\n"
+"POT-Creation-Date: 2026-12-01T22:18:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: sm-marketplace\n"
@@ -276,9 +276,9 @@ msgid "Invoicing"
 msgstr ""
 
 #: footer.php:80
-#: template-parts/components/product-form.php:238
+#: template-parts/components/product-form.php:239
 #: template-parts/components/stock-warehouse.php:67
-#: template-parts/dashboard/publish.php:211
+#: template-parts/dashboard/publish.php:212
 #: template-parts/header-actions.php:34
 #: templates/styleguide.php:34
 msgid "Publish"
@@ -1185,6 +1185,16 @@ msgstr ""
 msgid "The verification code also arrives on WhatsApp."
 msgstr ""
 
+#: inc/template-tags.php:1094
+#: inc/template-tags.php:1096
+#: template-parts/components/cutting-optimizer.php:137
+msgid "Take a photo"
+msgstr ""
+
+#: inc/template-tags.php:1099
+msgid "Choose from the gallery"
+msgstr ""
+
 #: index.php:21
 #: template-parts/components/stock-warehouse.php:145
 msgid "Nothing here yet"
@@ -1433,7 +1443,7 @@ msgstr ""
 #: template-parts/components/weight-calculator.php:209
 #: template-parts/components/weight-calculator.php:231
 #: template-parts/components/weight-calculator.php:276
-#: template-parts/dashboard/publish.php:199
+#: template-parts/dashboard/publish.php:200
 msgid "Total weight"
 msgstr ""
 
@@ -1836,7 +1846,7 @@ msgstr ""
 #: template-parts/components/cutting-sources.php:141
 #: template-parts/components/listing-place.php:27
 #: template-parts/components/mission-request-form.php:407
-#: template-parts/components/product-form.php:190
+#: template-parts/components/product-form.php:191
 #: template-parts/components/stock-warehouse.php:82
 #: templates/company-profile.php:222
 #: templates/single-listing.php:81
@@ -2576,8 +2586,8 @@ msgstr ""
 #: template-parts/components/plate-fields.php:219
 #: template-parts/components/product-form.php:133
 #: template-parts/components/product-form.php:139
-#: template-parts/components/product-form.php:179
-#: template-parts/components/product-form.php:206
+#: template-parts/components/product-form.php:180
+#: template-parts/components/product-form.php:207
 #: template-parts/components/product-tech.php:70
 #: template-parts/components/product-tech.php:79
 #: template-parts/components/product-tech.php:167
@@ -2694,10 +2704,6 @@ msgstr ""
 msgid "Choose the file"
 msgstr ""
 
-#: template-parts/components/cutting-optimizer.php:137
-msgid "Take a photo"
-msgstr ""
-
 #: template-parts/components/cutting-optimizer.php:138
 #: template-parts/dashboard/ai.php:76
 msgid "Read the document"
@@ -2805,13 +2811,13 @@ msgstr ""
 #: template-parts/components/cutting-optimizer.php:209
 #: template-parts/components/filter-panel.php:175
 #: template-parts/components/mission-request-form.php:410
-#: template-parts/components/product-form.php:194
+#: template-parts/components/product-form.php:195
 #: template-parts/dashboard/company.php:101
 #: template-parts/dashboard/engineer-missions.php:135
 #: template-parts/dashboard/engineer-missions.php:140
 #: template-parts/dashboard/engineer-partner.php:83
 #: template-parts/dashboard/portfolio.php:66
-#: template-parts/dashboard/publish.php:184
+#: template-parts/dashboard/publish.php:185
 #: template-parts/directory.php:47
 #: templates/auth-register.php:83
 #: templates/engineer-apply.php:178
@@ -3953,7 +3959,7 @@ msgstr ""
 
 #: template-parts/components/listing-place.php:102
 #: template-parts/components/rfq-form.php:139
-#: template-parts/components/service-form.php:158
+#: template-parts/components/service-form.php:159
 #: template-parts/dashboard/portfolio.php:87
 msgid "Cancel"
 msgstr ""
@@ -4874,7 +4880,7 @@ msgstr ""
 #: template-parts/components/order-history.php:41
 #: template-parts/components/weight-calculator.php:127
 #: template-parts/components/weight-calculator.php:170
-#: template-parts/dashboard/publish.php:210
+#: template-parts/dashboard/publish.php:211
 #: templates/engineer-apply.php:341
 #: templates/styleguide.php:35
 msgid "Continue"
@@ -5173,7 +5179,7 @@ msgstr ""
 #: template-parts/components/rfq-offer-form.php:47
 #: template-parts/dashboard/listings.php:35
 #: template-parts/dashboard/listings.php:49
-#: template-parts/dashboard/publish.php:200
+#: template-parts/dashboard/publish.php:201
 msgid "Total price"
 msgstr ""
 
@@ -5337,20 +5343,20 @@ msgstr ""
 msgid "Up to %1$d photos (JPG, PNG, WebP, %2$d MB each). Show the section, the markings and the stock."
 msgstr ""
 
-#: template-parts/components/product-form.php:179
+#: template-parts/components/product-form.php:180
 msgid "Add the technical sheet (PDF)"
 msgstr ""
 
 #. translators: %d: size in MB.
-#: template-parts/components/product-form.php:183
+#: template-parts/components/product-form.php:184
 msgid "Manufacturer data sheet, certificate of inspection (up to 3 PDF, %d MB each). Buyers can download it."
 msgstr ""
 
-#: template-parts/components/product-form.php:194
+#: template-parts/components/product-form.php:195
 msgid "Wilaya where the product is"
 msgstr ""
 
-#: template-parts/components/product-form.php:196
+#: template-parts/components/product-form.php:197
 #: template-parts/components/product-lines.php:67
 #: template-parts/components/product-lines.php:81
 #: template-parts/components/product-tech.php:83
@@ -5366,53 +5372,53 @@ msgstr ""
 msgid "Choose…"
 msgstr ""
 
-#: template-parts/components/product-form.php:206
+#: template-parts/components/product-form.php:207
 msgid "Address or place name"
 msgstr ""
 
-#: template-parts/components/product-form.php:207
+#: template-parts/components/product-form.php:208
 msgid "e.g. industrial zone"
 msgstr ""
 
-#: template-parts/components/product-form.php:217
+#: template-parts/components/product-form.php:218
 msgid "Exact position of the building"
 msgstr ""
 
-#: template-parts/components/product-form.php:217
+#: template-parts/components/product-form.php:218
 msgid "Exact position"
 msgstr ""
 
-#: template-parts/components/product-form.php:218
+#: template-parts/components/product-form.php:219
 msgid "Choose the wilaya: the map opens on it. Then drag the marker (or click the map) to the exact place, or use your current location if you are on site."
 msgstr ""
 
-#: template-parts/components/product-form.php:219
+#: template-parts/components/product-form.php:220
 msgid "Show the map to the public"
 msgstr ""
 
-#: template-parts/components/product-form.php:220
+#: template-parts/components/product-form.php:221
 msgid "Unticked: the public only sees the address (commune, wilaya). The map is shown to a buyer after you accept his visit request."
 msgstr ""
 
-#: template-parts/components/product-form.php:227
+#: template-parts/components/product-form.php:228
 msgid "Place it on the map (optional)"
 msgstr ""
 
-#: template-parts/components/product-form.php:234
-#: template-parts/dashboard/publish.php:209
+#: template-parts/components/product-form.php:235
+#: template-parts/dashboard/publish.php:210
 msgid "Save draft"
 msgstr ""
 
-#: template-parts/components/product-form.php:236
+#: template-parts/components/product-form.php:237
 #: template-parts/components/stock-warehouse.php:67
 msgid "Keep in stock only"
 msgstr ""
 
-#: template-parts/components/product-form.php:238
+#: template-parts/components/product-form.php:239
 msgid "Send for publication"
 msgstr ""
 
-#: template-parts/components/product-form.php:241
+#: template-parts/components/product-form.php:242
 msgid "The platform team checks each product (usually within a working day) before it is shown to buyers."
 msgstr ""
 
@@ -5849,7 +5855,7 @@ msgid "(automatic)"
 msgstr ""
 
 #: template-parts/components/product-tech.php:652
-#: template-parts/dashboard/publish.php:189
+#: template-parts/dashboard/publish.php:190
 msgid "Summary shown to buyers"
 msgstr ""
 
@@ -6507,11 +6513,11 @@ msgstr ""
 msgid "One image (JPG, PNG, WebP, %d MB maximum) that shows this service. Put your other photos in \"Completed projects\"."
 msgstr ""
 
-#: template-parts/components/service-form.php:159
+#: template-parts/components/service-form.php:160
 msgid "Save the service"
 msgstr ""
 
-#: template-parts/components/service-form.php:159
+#: template-parts/components/service-form.php:160
 msgid "Publish the service"
 msgstr ""
 
@@ -7477,7 +7483,7 @@ msgstr ""
 #: template-parts/dashboard/deal.php:30
 #: template-parts/dashboard/invoice.php:34
 #: template-parts/dashboard/order.php:28
-#: template-parts/dashboard/publish.php:208
+#: template-parts/dashboard/publish.php:209
 #: templates/engineer-apply.php:340
 msgid "Back"
 msgstr ""
@@ -8602,7 +8608,7 @@ msgid "Photos"
 msgstr ""
 
 #: template-parts/dashboard/publish.php:38
-#: template-parts/dashboard/publish.php:177
+#: template-parts/dashboard/publish.php:178
 msgid "Price & location"
 msgstr ""
 
@@ -8673,31 +8679,31 @@ msgstr ""
 msgid "Up to 10 photos. Show the section, the length marks and the condition."
 msgstr ""
 
-#: template-parts/dashboard/publish.php:170
+#: template-parts/dashboard/publish.php:171
 msgid "Add technical documents (optional)"
 msgstr ""
 
-#: template-parts/dashboard/publish.php:171
+#: template-parts/dashboard/publish.php:172
 msgid "Material certificates, drawings, inventory lists (PDF, DWG)."
 msgstr ""
 
-#: template-parts/dashboard/publish.php:173
+#: template-parts/dashboard/publish.php:174
 msgid "Fill from my photos: the AI assistant suggests the category, the titles in French and Arabic and the description. You always confirm the technical data."
 msgstr ""
 
-#: template-parts/dashboard/publish.php:173
+#: template-parts/dashboard/publish.php:174
 msgid "Fill from my photos"
 msgstr ""
 
-#: template-parts/dashboard/publish.php:180
+#: template-parts/dashboard/publish.php:181
 msgid "Price per kg (DA)"
 msgstr ""
 
-#: template-parts/dashboard/publish.php:180
+#: template-parts/dashboard/publish.php:181
 msgid "Asking price (DA)"
 msgstr ""
 
-#: template-parts/dashboard/publish.php:202
+#: template-parts/dashboard/publish.php:203
 msgid "Weight and total price are calculated by the weight engine (Phase 3)."
 msgstr ""
 

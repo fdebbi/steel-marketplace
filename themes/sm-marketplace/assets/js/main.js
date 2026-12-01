@@ -808,8 +808,7 @@
 				if ( store.length ) { more.textContent = cfg.i18n.addMore || 'Add other files'; } else { more.innerHTML = more.getAttribute( 'data-sm-initial' ); }
 			}
 		}
-		input.addEventListener( 'change', function () {
-			var picked = Array.prototype.slice.call( input.files || [] );
+		function add( picked ) {
 			if ( ! input.multiple || ! canSet ) {
 				store = picked;
 			} else {
@@ -820,7 +819,25 @@
 				if ( max && store.length > max ) { store = store.slice( 0, max ); toast( cfg.i18n.tooMany ); }
 			}
 			sync();
-		} );
+		}
+		input.addEventListener( 'change', function () { add( Array.prototype.slice.call( input.files || [] ) ); } );
+		// 0.66.2: « Take a photo » on a phone adds its photo to this field.
+		var choice = box.querySelector && $( '[data-sm-photo-choice]', box );
+		var cam = choice && $( '[data-sm-camera]', choice );
+		var touch = window.matchMedia && window.matchMedia( '(pointer: coarse)' ).matches;
+		if ( cam && canSet && touch ) {
+			choice.hidden = false;
+			box.classList.add( 'has-choice' );
+			cam.addEventListener( 'click', function ( e ) { e.stopPropagation(); } );
+			cam.addEventListener( 'change', function () {
+				var shot = Array.prototype.slice.call( cam.files || [] ).map( function ( f ) {
+					// Phones name every photo "image.jpg": give it a unique name so it is not taken for a duplicate.
+					try { return new File( [ f ], 'photo-' + Date.now() + '-' + Math.floor( Math.random() * 1000 ) + '.' + ( ( f.name.split( '.' ).pop() || 'jpg' ).toLowerCase() ), { type: f.type, lastModified: f.lastModified } ); } catch ( err ) { return f; }
+				} );
+				add( input.multiple ? shot : shot.slice( 0, 1 ) );
+				cam.value = '';
+			} );
+		}
 	} );
 
 	/* Files already saved: Replace / Delete (undo until the form is saved). */

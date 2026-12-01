@@ -167,6 +167,7 @@ wp_enqueue_script( 'sm-product-form', SM_THEME_URI . '/assets/js/product-form.js
 				echo esc_html( sprintf( $photo_help, (int) ( $ps['max_photos'] ?? 10 ), (int) ( $ps['photo_mb'] ?? 8 ) ) );
 				?>
 			</small>
+			<?php sm_photo_choice(); ?>
 		</label>
 		<ul class="sm-upload__previews" data-sm-previews></ul>
 		<?php sm_theme_error( 'photos' ); ?>

@@ -45,7 +45,7 @@ w1 = 6 * 2.5 * kgm('IPE', 'IPE 200'); w2 = 3 * 4 * kgm('IPE', 'IPE 200')
 
 with sync_playwright() as p:
     b = p.chromium.launch()
-    ctx = b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce'); pg = ctx.new_page()
+    ctx = b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce', has_touch=True, is_mobile=True); pg = ctx.new_page()
     errors = []; pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.on('dialog', lambda d: d.accept())
     login(pg, seller, 'Acier-2026-test!')
@@ -82,8 +82,11 @@ with sync_playwright() as p:
     check(pg.locator('.smp-photo-min').count() == 1, 'the form says 2 photos at least')
     pg.screenshot(path=os.path.join(OUT, 'publish-reuse-390.png'), full_page=True)
     inp = pg.locator('input[name="photos[]"]').first
-    check(inp.get_attribute('capture') is None and inp.get_attribute('accept') == 'image/*', 'photos: the phone offers camera or gallery (no forced camera)')
-    pg.set_input_files('input[name="photos[]"]', os.path.join(FIX, 'photo.jpg'))
+    check(inp.get_attribute('capture') is None and inp.get_attribute('accept') == 'image/*', 'photos: the gallery field does not force the camera')
+    check(pg.locator('[data-sm-photo-choice]').is_visible() and pg.locator('.sm-upload__btn:has-text("Prendre une photo")').is_visible() and pg.locator('.sm-upload__btn:has-text("Choisir dans la galerie")').is_visible(), 'phone: two buttons, « Prendre une photo » and « Choisir dans la galerie »')
+    check(pg.locator('[data-sm-camera]').get_attribute('capture') == 'environment', '« Prendre une photo » opens the camera')
+    pg.set_input_files('[data-sm-camera]', os.path.join(FIX, 'photo.jpg'))
+    check(pg.locator('.sm-files__item').count() == 1 and pg.evaluate('document.querySelector(\'input[name="photos[]"]\').files.length') == 1, 'the camera photo joins the photos of the listing')
     pg.select_option('#smp-wilaya', '28')
     pg.click('button[name="intent"][value="submit"]'); pg.wait_for_load_state()
     check(pg.locator('#err-photos').count() == 1 and '2 photos' in txt(pg, '#err-photos'), 'one photo is not enough')

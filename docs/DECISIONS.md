@@ -617,3 +617,4 @@ Validé sur la maquette 0.37.
 ## Photos depuis le téléphone (2026-12-01)
 
 - Le champ photos des annonces et des services laisse le téléphone proposer appareil photo **ou** galerie (thème 0.66.1) ; seul le bouton « Prendre une photo » de l'optimiseur de découpe IA ouvre directement la caméra.
+- Sur un téléphone, la zone photos a deux boutons, « Prendre une photo » et « Choisir dans la galerie » (thème 0.66.2), car le sélecteur d'Android 13+ n'offre pas la caméra.

@@ -1,5 +1,9 @@
 # Changelog — sm-marketplace
 
+## 0.66.2 — 2026-12-01
+
+- Zone photos sur un téléphone (annonces neuf, réemploi, bâtiment ; photo d'un service) : deux boutons **« Prendre une photo »** (ouvre la caméra, chaque photo s'ajoute aux autres) et **« Choisir dans la galerie »**. Sur Android 13 et plus, le sélecteur de photos de Chrome n'offrait que la galerie. Sur ordinateur, la zone reste la même. `sm_photo_choice()`, `[data-sm-photo-choice]`, `[data-sm-camera]`.
+
 ## 0.66.1 — 2026-12-01
 
 - Photos d'une annonce (neuf, réemploi, bâtiment, « Remplacer ») et photo d'un service : sur Android, le téléphone propose de nouveau **appareil photo ou galerie** (le champ n'impose plus la caméra, `capture` retiré, `accept="image/*"`). Le serveur n'accepte toujours que JPG, PNG et WebP. Le bouton « Prendre une photo » de l'optimiseur de découpe IA garde la caméra.

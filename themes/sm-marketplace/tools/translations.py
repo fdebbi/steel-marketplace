@@ -3082,4 +3082,5 @@ T.update({  # 0.66.0: WhatsApp alerts.
 'The e-mail is always sent too. To stop from WhatsApp, answer « STOP ». The message only holds a summary and a link: the details stay on ReuSteel.': ("L'e-mail reste toujours envoyé. Pour arrêter depuis WhatsApp, répondez « STOP ». Le message ne contient qu'un résumé et un lien : les détails restent sur ReuSteel.", 'يُرسل البريد الإلكتروني دائمًا أيضًا. للإيقاف من WhatsApp أرسل « STOP ». لا تحتوي الرسالة إلا على ملخص ورابط: التفاصيل تبقى على ReuSteel.'),
 'Send again on WhatsApp': ('Renvoyer sur WhatsApp', 'إعادة الإرسال عبر WhatsApp'),
 'Receive it by e-mail': ('Recevoir par e-mail', 'استلامه بالبريد الإلكتروني'),
+'Choose from the gallery': ('Choisir dans la galerie', 'الاختيار من المعرض'),
 })

@@ -162,6 +162,7 @@ $steps = array(
 			<?php sm_icon( 'camera', 'sm-upload__icon' ); ?>
 			<strong><?php esc_html_e( 'Take or add photos', 'sm-marketplace' ); ?></strong>
 			<small><?php esc_html_e( 'Up to 10 photos. Show the section, the length marks and the condition.', 'sm-marketplace' ); ?></small>
+			<?php sm_photo_choice(); ?>
 		</label>
 		<ul class="sm-upload__previews" data-sm-previews></ul>
 		<label class="sm-upload sm-upload--small">

@@ -1081,3 +1081,21 @@ function sm_whatsapp_signup_box( $engineer = false ) {
 		: __( 'Also send me the important alerts on WhatsApp (with a paid plan).', 'sm-marketplace' );
 	echo '<label class="' . ( $engineer ? 'wz__check' : 'sm-check' ) . ' sm-wa__signup"><input type="checkbox" name="whatsapp" value="1"' . checked( (bool) sm_theme_old( 'whatsapp' ), true, false ) . '><span>' . esc_html( $text ) . ' ' . esc_html__( 'The verification code also arrives on WhatsApp.', 'sm-marketplace' ) . '</span></label>';
 }
+
+/**
+ * 0.66.2: on a phone, two buttons inside a photo zone (.sm-upload): « Take a photo »
+ * (opens the camera) and « Choose from the gallery » (the zone's own field).
+ * Hidden on a computer and without JavaScript; main.js adds the camera photos
+ * to the zone's field.
+ */
+function sm_photo_choice() {
+	echo '<span class="sm-upload__choice" data-sm-photo-choice hidden>';
+	echo '<span class="sm-upload__btn sm-upload__btn--cam">';
+	echo '<input type="file" accept="image/*" capture="environment" data-sm-camera data-sm-files-off tabindex="-1" aria-label="' . esc_attr__( 'Take a photo', 'sm-marketplace' ) . '">';
+	sm_icon( 'camera' );
+	echo '<span>' . esc_html__( 'Take a photo', 'sm-marketplace' ) . '</span></span>';
+	echo '<span class="sm-upload__btn">';
+	sm_icon( 'image' );
+	echo '<span>' . esc_html__( 'Choose from the gallery', 'sm-marketplace' ) . '</span></span>';
+	echo '</span>';
+}

@@ -76,6 +76,7 @@ with sync_playwright() as p:
     check(not pg.is_checked('input[name="keep_sheets[]"]') and 'enregistrement' in txt(pg, '.sm-saved__item'), 'Delete marks the sheet "deleted when you save"')
     pg.click('.sm-saved__item [data-sm-saved-delete]')
     check(pg.is_checked('input[name="keep_sheets[]"]'), 'Undo keeps it')
+    check(pg.locator('[data-sm-photo-choice]').count() == 1 and not pg.locator('[data-sm-photo-choice]').is_visible(), 'computer (no touch screen): one photo zone, no camera button')
     pg.set_input_files('input[name="photos[]"]', [os.path.join(FIX, 'photo.jpg'), os.path.join(FIX, 'document.pdf')])
     check(pg.locator('.sm-files__item').count() == 2 and 'Téléchargé ✓' in txt(pg, '.sm-files:has(.sm-files__item)'), 'chosen files listed with name and "Téléchargé ✓"')
     pg.click('.sm-files__item:has-text("document") .sm-files__remove')

@@ -145,6 +145,13 @@ select { appearance: none; padding-inline-end: 36px; background-image: url("data
 .sm-upload--small .sm-upload__icon { grid-row: span 2; inline-size: 28px; block-size: 28px; }
 .sm-upload__previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: var(--sm-s2); list-style: none; }
 .sm-upload__previews img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--sm-radius-sm); }
+/* 0.66.2: on a phone, « Take a photo » (camera) and « Choose from the gallery » (the zone's field). */
+.sm-upload__choice { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sm-s2); margin-block-start: var(--sm-s3); inline-size: 100%; }
+.sm-upload__choice[hidden] { display: none; }
+.sm-upload__btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sm-s2); flex: 1 1 140px; min-block-size: 48px; padding: var(--sm-s2) var(--sm-s3); border: 1px solid var(--sm-line-strong); border-radius: var(--sm-radius-sm); background: var(--sm-surface); color: var(--sm-text); font-weight: 600; }
+.sm-upload__btn .sm-icon { inline-size: 20px; block-size: 20px; color: var(--sm-accent); }
+.sm-upload__btn--cam { position: relative; z-index: 2; border-color: var(--sm-accent); }
+.sm-upload__btn--cam input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 
 /* Callouts and notes */
 .sm-callout { display: flex; gap: var(--sm-s3); align-items: flex-start; padding: var(--sm-s3) var(--sm-s4); margin-block: var(--sm-s4) 0; border-radius: var(--sm-radius); background: var(--sm-info-soft); color: color-mix(in srgb, var(--sm-info) 70%, #000); font-size: var(--sm-fs-sm); }
