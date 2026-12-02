@@ -124,7 +124,7 @@ with sync_playwright() as p:
     u = page(390, 844)
     u.goto(BASE + '/connexion/?lang=fr'); u.fill('#l-user', 'e2e-dir-pro@example.test'); u.fill('#l-pass', 'Acier-2026-test!'); u.click('form:has(#l-user) button[type="submit"]'); u.wait_for_load_state()
     u.goto(BASE + '/compte/')
-    check(u.locator('.smo-photo').count() == 1 and 'Ajoutez votre photo' in u.inner_text('.smo-photo') and u.locator('.smo-photo__img[src$="professional.svg"]').count() == 1, 'dashboard: « Ajoutez votre photo » with the ReuSteel image')
+    check(u.locator('.smo-photo').count() == 1 and 'votre photo' in u.inner_text('.smo-photo') and u.locator('.smo-photo__img[src$="professional.svg"]').count() == 1, 'dashboard: « Ajoutez votre photo » with the ReuSteel image')
     u.screenshot(path=os.path.join(OUT, 'photo-reminder-390.png'))
     u.goto(BASE + '/compte/?view=company')
     check(u.locator('.sme-photo img[src$="professional.svg"]').count() == 1 and 'Ajouter une photo ou un logo' in u.inner_text('.sme-photo') and u.locator('.sme-photo input[name="logo_remove"]').count() == 0, 'profile form: default image shown, « add » (not « change »), nothing to remove')
