@@ -55,6 +55,26 @@ final class Companies {
 		return $src ? (string) $src[0] : '';
 	}
 
+	/** 0.13.0: classes with a default profile image (built-in file in assets/avatars/). */
+	const DEFAULT_AVATARS = array( 'professional' => 'professional.svg', 'company' => 'company.svg' );
+
+	/**
+	 * Default profile image of a class (0.13.0): the image chosen in SM → Settings,
+	 * else the built-in ReuSteel image; '' for the other classes. Shown for an
+	 * account without a logo or photo, never saved in the account.
+	 */
+	public static function default_logo_url( $class ) {
+		if ( ! isset( self::DEFAULT_AVATARS[ $class ] ) ) {
+			return '';
+		}
+		$id  = (int) sm_setting( 'default_avatar_' . $class, 0 );
+		$url = $id ? (string) wp_get_attachment_image_url( $id, 'medium' ) : '';
+		if ( '' === $url ) {
+			$url = SM_CORE_URL . 'assets/avatars/' . self::DEFAULT_AVATARS[ $class ];
+		}
+		return (string) apply_filters( 'sm_default_avatar', $url, $class );
+	}
+
 	/** Classes with a public page, shown in directories. */
 	public static function is_public_class( $class ) {
 		return in_array( $class, array( 'company', 'professional' ), true );
@@ -666,7 +686,8 @@ final class Companies {
 		$orders = array(
 			'name'     => "$t.name ASC",
 			'newest'   => "$t.created_at DESC, $t.id DESC",
-			'featured' => "$feat ASC, $t.featured_priority ASC, $t.verification_level DESC, $t.created_at DESC",
+			// 0.13.0: sponsored accounts first, then the latest registered.
+			'featured' => "$feat ASC, $t.featured_priority ASC, $t.created_at DESC, $t.id DESC",
 		);
 		$order    = $orders[ $args['orderby'] ] ?? "$t.verification_level DESC, $t.created_at DESC";
 		$per_page = max( 1, min( 100, (int) $args['per_page'] ) );

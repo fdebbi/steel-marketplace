@@ -50,7 +50,7 @@ msgid ""
 msgstr ""
 "إذا وُجد حساب مطابق، فقد أُرسل رابط إعادة التعيين إلى بريده الإلكتروني."
 
-#: src/Accounts/Companies.php:37 src/Admin/Admin.php:139
+#: src/Accounts/Companies.php:37 src/Admin/Admin.php:144
 #: src/Admin/MailAdmin.php:657 src/Admin/MailAdmin.php:690
 msgid "Company"
 msgstr "المؤسسة"
@@ -59,144 +59,144 @@ msgstr "المؤسسة"
 msgid "Professional"
 msgstr "مهني"
 
-#: src/Accounts/Companies.php:39 src/Accounts/Companies.php:137
+#: src/Accounts/Companies.php:39 src/Accounts/Companies.php:157
 msgid "Client"
 msgstr "زبون"
 
-#: src/Accounts/Companies.php:40 src/Accounts/Companies.php:138
+#: src/Accounts/Companies.php:40 src/Accounts/Companies.php:158
 msgid "Partner engineer"
 msgstr "مهندس شريك"
 
-#: src/Accounts/Companies.php:124
+#: src/Accounts/Companies.php:144
 msgid "Steel construction contractor"
 msgstr "إنجاز المنشآت المعدنية"
 
-#: src/Accounts/Companies.php:125
+#: src/Accounts/Companies.php:145
 msgid "Manufacturing"
 msgstr "التصنيع"
 
-#: src/Accounts/Companies.php:126
+#: src/Accounts/Companies.php:146
 msgid "Supply and distribution"
 msgstr "التوريد والتوزيع"
 
-#: src/Accounts/Companies.php:127
+#: src/Accounts/Companies.php:147
 msgid "Recycling and scrap"
 msgstr "رسكلة الحديد والخردة"
 
-#: src/Accounts/Companies.php:128
+#: src/Accounts/Companies.php:148
 msgid "Dismantling and second-hand resale"
 msgstr "التفكيك وإعادة بيع المستعمل"
 
-#: src/Accounts/Companies.php:129
+#: src/Accounts/Companies.php:149
 msgid "Structural steel fabricator"
 msgstr "صانع الهياكل المعدنية"
 
-#: src/Accounts/Companies.php:130
+#: src/Accounts/Companies.php:150
 msgid "Steel structure erector"
 msgstr "مركّب الهياكل المعدنية"
 
-#: src/Accounts/Companies.php:131
+#: src/Accounts/Companies.php:151
 msgid "Roofing and cladding installer"
 msgstr "مركّب الأسقف والبارداج"
 
-#: src/Accounts/Companies.php:132
+#: src/Accounts/Companies.php:152
 msgid "Welder"
 msgstr "لحّام"
 
-#: src/Accounts/Companies.php:133
+#: src/Accounts/Companies.php:153
 msgid "Boilermaker"
 msgstr "حرفي تشكيل الصفائح المعدنية"
 
-#: src/Accounts/Companies.php:134
+#: src/Accounts/Companies.php:154
 msgid "Metalworker (locksmith)"
 msgstr "حدّاد فني"
 
-#: src/Accounts/Companies.php:135
+#: src/Accounts/Companies.php:155
 msgid "Lifting and handling"
 msgstr "الرفع والمناولة"
 
-#: src/Accounts/Companies.php:136
+#: src/Accounts/Companies.php:156
 msgid "Sandblasting and painting"
 msgstr "السفع بالرمل والطلاء"
 
-#: src/Accounts/Companies.php:204 src/Admin/Terms.php:94
+#: src/Accounts/Companies.php:224 src/Admin/Terms.php:94
 msgid "Unknown type."
 msgstr "نوع غير معروف."
 
-#: src/Accounts/Companies.php:208
+#: src/Accounts/Companies.php:228
 msgid "Choose a replacement of the same kind for the accounts that use it."
 msgstr "اختر بديلا من النوع نفسه للحسابات التي تستعمله."
 
-#: src/Accounts/Companies.php:281 src/Admin/Admin.php:219
+#: src/Accounts/Companies.php:301 src/Admin/Admin.php:224
 msgid "Featured"
 msgstr "مميّز"
 
-#: src/Accounts/Companies.php:282
+#: src/Accounts/Companies.php:302
 msgid "Sponsored"
 msgstr "مموَّل"
 
-#: src/Accounts/Companies.php:322
+#: src/Accounts/Companies.php:342
 msgid "Choose at least one business activity."
 msgstr "اختر نشاطا واحدا على الأقل."
 
-#: src/Accounts/Companies.php:344
+#: src/Accounts/Companies.php:364
 msgid "The account could not be saved. Please try again."
 msgstr "تعذر حفظ الحساب. يرجى إعادة المحاولة."
 
-#: src/Accounts/Companies.php:478
+#: src/Accounts/Companies.php:498
 msgid "The map position is not valid. Place the marker again."
 msgstr "الموقع على الخريطة غير صالح. ضع العلامة من جديد."
 
-#: src/Accounts/Companies.php:484
+#: src/Accounts/Companies.php:504
 msgid "The map position must be in Algeria."
 msgstr "يجب أن يكون الموقع على الخريطة داخل الجزائر."
 
-#: src/Accounts/CompanyForms.php:28
+#: src/Accounts/CompanyForms.php:36
 msgid "Only the account owner or a manager can edit the company."
 msgstr "يمكن لصاحب الحساب أو المسيّر فقط تعديل المؤسسة."
 
-#: src/Accounts/CompanyForms.php:34
+#: src/Accounts/CompanyForms.php:42
 msgid "Enter the company or office name (2 to 120 characters)."
 msgstr "أدخل اسم المؤسسة أو المكتب (من 2 إلى 120 حرفا)."
 
-#: src/Accounts/CompanyForms.php:38 src/Enquiries/Enquiries.php:57
+#: src/Accounts/CompanyForms.php:46 src/Enquiries/Enquiries.php:57
 msgid "Enter a valid phone number."
 msgstr "أدخل رقم هاتف صحيحا."
 
-#: src/Accounts/CompanyForms.php:41 src/Accounts/Registration.php:168
+#: src/Accounts/CompanyForms.php:49 src/Accounts/Registration.php:168
 #: src/Rest/Api.php:196
 msgid "Choose your wilaya."
 msgstr "اختر ولايتك."
 
-#: src/Accounts/CompanyForms.php:45 src/Accounts/Registration.php:184
+#: src/Accounts/CompanyForms.php:53 src/Accounts/Registration.php:184
 msgid "Enter a valid e-mail address."
 msgstr "أدخل بريدا إلكترونيا صحيحا."
 
-#: src/Accounts/CompanyForms.php:57 src/Accounts/Registration.php:149
+#: src/Accounts/CompanyForms.php:65 src/Accounts/Registration.php:149
 msgid "Choose at least one type of company."
 msgstr "اختر نوع شركة واحدا على الأقل."
 
-#: src/Accounts/CompanyForms.php:57 src/Accounts/Registration.php:149
+#: src/Accounts/CompanyForms.php:65 src/Accounts/Registration.php:149
 msgid "Choose at least one trade."
 msgstr "اختر مهنة واحدة على الأقل."
 
-#: src/Accounts/CompanyForms.php:107
+#: src/Accounts/CompanyForms.php:115
 msgid "Company profile saved."
 msgstr "تم حفظ ملف المؤسسة."
 
-#: src/Accounts/CompanyForms.php:118 src/Accounts/Registration.php:163
+#: src/Accounts/CompanyForms.php:126 src/Accounts/Registration.php:163
 msgid "Enter your full name."
 msgstr "أدخل اسمك الكامل."
 
-#: src/Accounts/CompanyForms.php:132
+#: src/Accounts/CompanyForms.php:140
 msgid "Your current password is not correct."
 msgstr "كلمة المرور الحالية غير صحيحة."
 
-#: src/Accounts/CompanyForms.php:134 src/Accounts/Registration.php:192
+#: src/Accounts/CompanyForms.php:142 src/Accounts/Registration.php:192
 msgid "The password must have at least 10 characters."
 msgstr "يجب أن تتكون كلمة المرور من 10 أحرف على الأقل."
 
-#: src/Accounts/CompanyForms.php:154
+#: src/Accounts/CompanyForms.php:162
 msgid "Settings saved."
 msgstr "تم حفظ الإعدادات."
 
@@ -342,73 +342,73 @@ msgstr ""
 "حسابك في %s لا يقدّم بريدًا إلكترونيًا مؤكدًا. أنشئ حسابك باستخدام بريدك "
 "الإلكتروني."
 
-#: src/Admin/Admin.php:44
+#: src/Admin/Admin.php:49
 msgid "Overview"
 msgstr "نظرة عامة"
 
-#: src/Admin/Admin.php:45 src/Admin/Admin.php:129
+#: src/Admin/Admin.php:50 src/Admin/Admin.php:134 src/Admin/Admin.php:379
 msgid "Companies"
 msgstr "المؤسسات"
 
-#: src/Admin/Admin.php:46
+#: src/Admin/Admin.php:51
 msgid "Verifications"
 msgstr "التوثيقات"
 
-#: src/Admin/Admin.php:47 src/Admin/Terms.php:138
+#: src/Admin/Admin.php:52 src/Admin/Terms.php:138
 msgid "Types and categories"
 msgstr "الأنواع والفئات"
 
-#: src/Admin/Admin.php:48
+#: src/Admin/Admin.php:53
 msgid "Rights"
 msgstr "الصلاحيات"
 
-#: src/Admin/Admin.php:49 src/Admin/Admin.php:325
+#: src/Admin/Admin.php:54 src/Admin/Admin.php:330
 msgid "Wilayas"
 msgstr "الولايات"
 
-#: src/Admin/Admin.php:50 src/Admin/Admin.php:344
+#: src/Admin/Admin.php:55 src/Admin/Admin.php:349
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: src/Admin/Admin.php:51 src/Admin/MailAdmin.php:639
+#: src/Admin/Admin.php:56 src/Admin/MailAdmin.php:639
 msgid "Activity journal"
 msgstr "سجل النشاط"
 
-#: src/Admin/Admin.php:65 src/Admin/LegalAdmin.php:67
+#: src/Admin/Admin.php:70 src/Admin/LegalAdmin.php:67
 #: src/Admin/MailAdmin.php:74 src/Admin/Terms.php:237
 #: src/Admin/WhatsAppAdmin.php:133
 msgid "Saved."
 msgstr "تم الحفظ."
 
-#: src/Admin/Admin.php:81
+#: src/Admin/Admin.php:86
 msgid "0 — E-mail only"
 msgstr "0 — البريد الإلكتروني فقط"
 
-#: src/Admin/Admin.php:82
+#: src/Admin/Admin.php:87
 msgid "1 — Contact verified"
 msgstr "1 — معلومات الاتصال موثقة"
 
-#: src/Admin/Admin.php:83
+#: src/Admin/Admin.php:88
 msgid "2 — Verified business"
 msgstr "2 — مؤسسة موثقة"
 
-#: src/Admin/Admin.php:84
+#: src/Admin/Admin.php:89
 msgid "3 — Verified engineer"
 msgstr "3 — مهندس موثق"
 
-#: src/Admin/Admin.php:101
+#: src/Admin/Admin.php:106
 msgid "Verified (level 2+)"
 msgstr "موثقة (المستوى 2+)"
 
-#: src/Admin/Admin.php:102 src/Admin/Admin.php:267
+#: src/Admin/Admin.php:107 src/Admin/Admin.php:272
 msgid "Verifications to review"
 msgstr "توثيقات للمراجعة"
 
-#: src/Admin/Admin.php:103
+#: src/Admin/Admin.php:108
 msgid "Enquiries (30 days)"
 msgstr "الاستفسارات (30 يوما)"
 
-#: src/Admin/Admin.php:106
+#: src/Admin/Admin.php:111
 msgid ""
 "No SMS gateway is configured: verification codes are sent by e-mail. Make "
 "sure the site can send e-mails (Hostinger: create the mailbox and set up "
@@ -417,112 +417,112 @@ msgstr ""
 "لا توجد بوابة رسائل قصيرة: تُرسل رموز التحقق بالبريد الإلكتروني. تأكد أن "
 "الموقع يرسل البريد (Hostinger: أنشئ صندوق البريد واضبط SMTP)."
 
-#: src/Admin/Admin.php:108
+#: src/Admin/Admin.php:113
 msgid "Modules"
 msgstr "الوحدات"
 
-#: src/Admin/Admin.php:132
+#: src/Admin/Admin.php:137
 msgid "All types"
 msgstr "كل الأنواع"
 
-#: src/Admin/Admin.php:137
+#: src/Admin/Admin.php:142
 msgid "All statuses"
 msgstr "كل الحالات"
 
-#: src/Admin/Admin.php:137 src/Admin/Admin.php:154 src/Admin/Admin.php:210
-#: src/Admin/Admin.php:330
+#: src/Admin/Admin.php:142 src/Admin/Admin.php:159 src/Admin/Admin.php:215
+#: src/Admin/Admin.php:335
 msgid "Active"
 msgstr "نشط"
 
-#: src/Admin/Admin.php:137 src/Admin/Admin.php:154 src/Admin/Admin.php:210
+#: src/Admin/Admin.php:142 src/Admin/Admin.php:159 src/Admin/Admin.php:215
 msgid "Suspended"
 msgstr "موقوف"
 
-#: src/Admin/Admin.php:138 src/Admin/MailAdmin.php:349
+#: src/Admin/Admin.php:143 src/Admin/MailAdmin.php:349
 #: src/Admin/MailAdmin.php:651
 msgid "Filter"
 msgstr "تصفية"
 
-#: src/Admin/Admin.php:139 src/Admin/Admin.php:179 src/Admin/MailAdmin.php:657
+#: src/Admin/Admin.php:144 src/Admin/Admin.php:184 src/Admin/MailAdmin.php:657
 #: src/Admin/MailAdmin.php:690
 msgid "Type"
 msgstr "النوع"
 
-#: src/Admin/Admin.php:139 src/Admin/Admin.php:211
+#: src/Admin/Admin.php:144 src/Admin/Admin.php:216
 msgid "Activities"
 msgstr "الأنشطة"
 
-#: src/Admin/Admin.php:139 src/Admin/Admin.php:180
+#: src/Admin/Admin.php:144 src/Admin/Admin.php:185
 msgid "Wilaya"
 msgstr "الولاية"
 
-#: src/Admin/Admin.php:139 src/Mail/Events.php:46
+#: src/Admin/Admin.php:144 src/Mail/Events.php:46
 msgid "Verification"
 msgstr "التوثيق"
 
 #. translators: %d: count.
-#: src/Admin/Admin.php:139 src/Admin/Admin.php:210 src/Admin/MailAdmin.php:350
+#: src/Admin/Admin.php:144 src/Admin/Admin.php:215 src/Admin/MailAdmin.php:350
 msgid "Status"
 msgstr "الحالة"
 
-#: src/Admin/Admin.php:139
+#: src/Admin/Admin.php:144
 msgid "Created"
 msgstr "تاريخ الإنشاء"
 
-#: src/Admin/Admin.php:141
+#: src/Admin/Admin.php:146
 msgid "No company yet."
 msgstr "لا توجد مؤسسة بعد."
 
-#: src/Admin/Admin.php:169 src/Rest/Api.php:160
+#: src/Admin/Admin.php:174 src/Rest/Api.php:160
 msgid "Company not found."
 msgstr "المؤسسة غير موجودة."
 
-#: src/Admin/Admin.php:175
+#: src/Admin/Admin.php:180
 msgid "View public page"
 msgstr "عرض الصفحة العمومية"
 
-#: src/Admin/Admin.php:179
+#: src/Admin/Admin.php:184
 msgid "fixed at registration"
 msgstr "يحدد عند التسجيل"
 
-#: src/Admin/Admin.php:181 src/Admin/MailAdmin.php:292
+#: src/Admin/Admin.php:186 src/Admin/MailAdmin.php:292
 msgid "Phone"
 msgstr "الهاتف"
 
-#: src/Admin/Admin.php:182 src/Admin/MailAdmin.php:214
+#: src/Admin/Admin.php:187 src/Admin/MailAdmin.php:214
 #: src/Admin/MailAdmin.php:293 src/Admin/MailAdmin.php:690
 msgid "E-mail"
 msgstr "البريد الإلكتروني"
 
-#: src/Admin/Admin.php:190
+#: src/Admin/Admin.php:195
 msgid "Members"
 msgstr "الأعضاء"
 
-#: src/Admin/Admin.php:199
+#: src/Admin/Admin.php:204
 msgid "Moderation"
 msgstr "الإشراف"
 
-#: src/Admin/Admin.php:202
+#: src/Admin/Admin.php:207
 msgid "Verification level"
 msgstr "مستوى التوثيق"
 
-#: src/Admin/Admin.php:218
+#: src/Admin/Admin.php:223
 msgid "Featured on the home page"
 msgstr "مميّز في الصفحة الرئيسية"
 
-#: src/Admin/Admin.php:220
+#: src/Admin/Admin.php:225
 msgid "Label"
 msgstr "التسمية"
 
-#: src/Admin/Admin.php:224
+#: src/Admin/Admin.php:229
 msgid "Until"
 msgstr "إلى غاية"
 
-#: src/Admin/Admin.php:225
+#: src/Admin/Admin.php:230
 msgid "Priority"
 msgstr "الأولوية"
 
-#: src/Admin/Admin.php:226
+#: src/Admin/Admin.php:231
 msgid ""
 "Shown first on the home page and in the directory until the end date (1 = "
 "first). Later, a subscription that includes it will set this automatically. "
@@ -533,48 +533,48 @@ msgstr ""
 "لاحقا سيضبطه الاشتراك الذي يتضمّنه تلقائيا. دون حساب مميّز تعرض الصفحة "
 "الرئيسية آخر الحسابات الموثّقة التي لها شعار."
 
-#: src/Admin/Admin.php:229 src/Admin/Terms.php:184
+#: src/Admin/Admin.php:234 src/Admin/Terms.php:184
 msgid "Save"
 msgstr "حفظ"
 
-#: src/Admin/Admin.php:233
+#: src/Admin/Admin.php:238
 msgid "Latest verification request"
 msgstr "آخر طلب توثيق"
 
-#: src/Admin/Admin.php:236
+#: src/Admin/Admin.php:241
 msgid "Recent activity"
 msgstr "النشاط الأخير"
 
-#: src/Admin/Admin.php:238
+#: src/Admin/Admin.php:243
 msgid "Full activity of this company"
 msgstr "كل نشاط هذه المؤسسة"
 
 #. translators: 1: date, 2: status.
-#: src/Admin/Admin.php:246
+#: src/Admin/Admin.php:251
 msgid "Submitted %1$s — status: %2$s"
 msgstr "أُرسل في %1$s — الحالة: %2$s"
 
-#: src/Admin/Admin.php:258
+#: src/Admin/Admin.php:263
 msgid "Reason (sent to the company if rejected)"
 msgstr "السبب (يُرسل إلى المؤسسة في حال الرفض)"
 
-#: src/Admin/Admin.php:259
+#: src/Admin/Admin.php:264
 msgid "Approve"
 msgstr "قبول"
 
-#: src/Admin/Admin.php:259
+#: src/Admin/Admin.php:264
 msgid "Reject"
 msgstr "رفض"
 
-#: src/Admin/Admin.php:271
+#: src/Admin/Admin.php:276
 msgid "Nothing to review."
 msgstr "لا شيء للمراجعة."
 
-#: src/Admin/Admin.php:290
+#: src/Admin/Admin.php:295
 msgid "Rights by activity"
 msgstr "الصلاحيات حسب النشاط"
 
-#: src/Admin/Admin.php:292
+#: src/Admin/Admin.php:297
 msgid ""
 "A company gets a right when at least one of its activities has it, its "
 "verification level is high enough, and its plan allows it."
@@ -582,7 +582,7 @@ msgstr ""
 "تحصل المؤسسة على صلاحية إذا كان أحد أنشطتها يمنحها، وكان مستوى توثيقها "
 "كافيا، وسمح بها اشتراكها."
 
-#: src/Admin/Admin.php:293
+#: src/Admin/Admin.php:298
 msgid ""
 "Partner engineer accounts can never receive trading rights (buy, listings, "
 "quotations, services, mission requests). This rule is enforced in code and "
@@ -592,27 +592,27 @@ msgstr ""
 "عروض الأسعار، الخدمات، طلب المهام). هذه القاعدة مطبقة في البرمجة ولا يمكن "
 "تغييرها هنا."
 
-#: src/Admin/Admin.php:296
+#: src/Admin/Admin.php:301
 msgid "Right"
 msgstr "الصلاحية"
 
-#: src/Admin/Admin.php:301
+#: src/Admin/Admin.php:306
 msgid "Minimum level"
 msgstr "المستوى الأدنى"
 
-#: src/Admin/Admin.php:306
+#: src/Admin/Admin.php:311
 msgid "Locked"
 msgstr "مقفل"
 
-#: src/Admin/Admin.php:315
+#: src/Admin/Admin.php:320
 msgid "Save rights"
 msgstr "حفظ الصلاحيات"
 
-#: src/Admin/Admin.php:316
+#: src/Admin/Admin.php:321
 msgid "Restore the default rights"
 msgstr "استعادة الصلاحيات الافتراضية"
 
-#: src/Admin/Admin.php:327
+#: src/Admin/Admin.php:332
 msgid ""
 "Official list (69 wilayas: loi n° 26-06 of 4 April 2026 and décret "
 "présidentiel n° 26-206 of 25 May 2026, effective 1 January 2027). Correct a "
@@ -622,86 +622,119 @@ msgstr ""
 " الرئاسي رقم 26-206 المؤرخ في 25 ماي 2026، سارية من 1 جانفي 2027). صحّح "
 "كتابة اسم أو أخفِ ولاية من هنا."
 
-#: src/Admin/Admin.php:330
+#: src/Admin/Admin.php:335
 msgid "Code"
 msgstr "الرمز"
 
-#: src/Admin/Admin.php:330
+#: src/Admin/Admin.php:335
 msgid "French"
 msgstr "الفرنسية"
 
-#: src/Admin/Admin.php:330
+#: src/Admin/Admin.php:335
 msgid "Arabic"
 msgstr "العربية"
 
-#: src/Admin/Admin.php:356
+#: src/Admin/Admin.php:361
 msgid "Default language"
 msgstr "اللغة الافتراضية"
 
-#: src/Admin/Admin.php:360
+#: src/Admin/Admin.php:365
 msgid ""
 "Pages in the default language have no prefix; the other language uses /ar/ "
 "(or its code)."
 msgstr ""
 "صفحات اللغة الافتراضية بلا بادئة؛ وتستعمل اللغة الأخرى /ar/ (أو رمزها)."
 
-#: src/Admin/Admin.php:361
+#: src/Admin/Admin.php:366
 msgid "Verification code channel"
 msgstr "قناة رمز التحقق"
 
-#: src/Admin/Admin.php:361
+#: src/Admin/Admin.php:366
 msgid "SMS"
 msgstr "رسالة قصيرة"
 
-#: src/Admin/Admin.php:361
+#: src/Admin/Admin.php:366
 msgid "WhatsApp (Algerian mobiles), otherwise e-mail"
 msgstr "WhatsApp (الهواتف المحمولة الجزائرية)، وإلا فالبريد الإلكتروني"
 
-#: src/Admin/Admin.php:361
+#: src/Admin/Admin.php:366
 msgid "E-mail (no SMS gateway configured)"
 msgstr "البريد الإلكتروني (لا توجد بوابة رسائل قصيرة)"
 
-#: src/Admin/Admin.php:361
+#: src/Admin/Admin.php:366
 msgid ""
 "An SMS gateway is added by a connector plugin through the sm_sms_provider "
 "filter."
 msgstr "تُضاف بوابة الرسائل القصيرة بإضافة ربط عبر المرشح sm_sms_provider."
 
-#: src/Admin/Admin.php:363
+#: src/Admin/Admin.php:368
 msgid "Failed sign-ins before a 15-minute lock"
 msgstr "محاولات الدخول الفاشلة قبل حظر لمدة 15 دقيقة"
 
-#: src/Admin/Admin.php:364
+#: src/Admin/Admin.php:369
 msgid "Sign-ups per hour from one connection"
 msgstr "التسجيلات في الساعة من اتصال واحد"
 
-#: src/Admin/Admin.php:365
+#: src/Admin/Admin.php:370
 msgid "Enquiries per hour per account"
 msgstr "الاستفسارات في الساعة لكل حساب"
 
-#: src/Admin/Admin.php:370
+#: src/Admin/Admin.php:376
+msgid "Default profile image"
+msgstr "صورة الملف الافتراضية"
+
+#: src/Admin/Admin.php:376
+msgid ""
+"Shown for an account without a photo or a logo. It is not saved in the "
+"accounts: a change applies to all of them at once. Square image, 400 × 400 "
+"pixels at least."
+msgstr ""
+"تُعرض للحساب الذي ليس له صورة ولا شعار. لا تُحفظ في الحسابات: أي تغيير يُطبق"
+" على الجميع فورًا. صورة مربعة، 400 × 400 بكسل على الأقل."
+
+#: src/Admin/Admin.php:378
+msgid "Professionals"
+msgstr "المهنيون"
+
+#: src/Admin/Admin.php:378
+msgid "Professional accounts without a photo."
+msgstr "حسابات المهنيين بدون صورة."
+
+#: src/Admin/Admin.php:379
+msgid "Company accounts without a logo."
+msgstr "حسابات المؤسسات بدون شعار."
+
+#: src/Admin/Admin.php:387 src/Admin/MailAdmin.php:274
+msgid "Choose an image"
+msgstr "اختيار صورة"
+
+#: src/Admin/Admin.php:387
+msgid "Original ReuSteel image"
+msgstr "صورة ReuSteel الأصلية"
+
+#: src/Admin/Admin.php:390
 msgid "Uninstall"
 msgstr "إلغاء التثبيت"
 
-#: src/Admin/Admin.php:370
+#: src/Admin/Admin.php:390
 msgid ""
 "Delete all platform data (companies, enquiries, logs) when the plugin is "
 "deleted"
 msgstr "حذف كل بيانات المنصة (المؤسسات، الاستفسارات، السجلات) عند حذف الإضافة"
 
 #. translators: %d: count.
-#: src/Admin/Admin.php:377 src/Admin/MailAdmin.php:350
+#: src/Admin/Admin.php:415 src/Admin/MailAdmin.php:350
 #: src/Admin/MailAdmin.php:384 src/Admin/MailAdmin.php:657
 #: src/Admin/MailAdmin.php:690
 msgid "Date"
 msgstr "التاريخ"
 
-#: src/Admin/Admin.php:377 src/Admin/MailAdmin.php:657
+#: src/Admin/Admin.php:415 src/Admin/MailAdmin.php:657
 #: src/Admin/MailAdmin.php:690
 msgid "Activity"
 msgstr "النشاط"
 
-#: src/Admin/Admin.php:377 src/Admin/MailAdmin.php:191
+#: src/Admin/Admin.php:415 src/Admin/MailAdmin.php:191
 msgid "User"
 msgstr "المستخدم"
 
@@ -1071,10 +1104,6 @@ msgstr "إرسال الملخص الآن"
 #: src/Admin/MailAdmin.php:273
 msgid "No image"
 msgstr "لا توجد صورة"
-
-#: src/Admin/MailAdmin.php:274
-msgid "Choose an image"
-msgstr "اختيار صورة"
 
 #: src/Admin/MailAdmin.php:274
 msgid "Remove"

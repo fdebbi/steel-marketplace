@@ -543,6 +543,37 @@ sm_assert( '' === Companies::featured_label( Companies::get( $f1 ) ) && ! in_arr
 $fq = Companies::query( array( 'class' => 'company', 'has_logo' => true, 'per_page' => 100 ) );
 sm_assert( ! array_filter( $fq['items'], static fn( $c ) => ! $c->logo_id ), 'fill-in accounts all have a logo' );
 
+// 0.13.0: default profile image of professionals and companies; directory order = sponsored, then latest.
+list( $pu, $pc ) = sm_test_company( 'avpro', 'professional', array( Companies::activities( 'professional' )[0] ), 2 );
+list( , $cc )    = sm_test_company( 'avco', 'company', array( 'supplier' ) );
+list( , $kc )    = sm_test_company( 'avcli', 'client', Companies::activities( 'client', true ) );
+$shape = static fn( $id ) => \SM\Core\Theme\Bridge::shape_company( Companies::get( $id ) );
+sm_assert( str_ends_with( $shape( $pc )['logo'], 'assets/avatars/professional.svg' ) && $shape( $pc )['logo_default'] && 0 === $shape( $pc )['logo_id'], 'professional without photo: built-in ReuSteel image, flagged as default, nothing saved' );
+sm_assert( str_ends_with( $shape( $cc )['logo'], 'assets/avatars/company.svg' ) && '' === $shape( $kc )['logo'] && ! $shape( $kc )['logo_default'], 'company: its own default image; a client keeps the initials' );
+$att = wp_insert_attachment( array( 'post_mime_type' => 'image/png', 'post_title' => 'avatar', 'post_status' => 'inherit' ), '' );
+update_post_meta( $att, '_wp_attached_file', 'sm-test-avatar.png' );
+$set = get_option( 'sm_core_settings', array() );
+update_option( 'sm_core_settings', array_merge( $set, array( 'default_avatar_professional' => $att ) ) );
+sm_assert( str_contains( $shape( $pc )['logo'], 'sm-test-avatar.png' ) && str_ends_with( $shape( $cc )['logo'], 'company.svg' ), 'image chosen by the administrator replaces the built-in one at once' );
+update_option( 'sm_core_settings', $set );
+wp_delete_attachment( $att, true );
+wp_set_current_user( $pu );
+$acc = \SM\Core\Theme\Bridge::account( null );
+sm_assert( true === $acc['photo_reminder'], 'reminder « Add your photo » while the default image is shown' );
+update_user_meta( $pu, 'sm_photo_later', time() );
+sm_assert( false === \SM\Core\Theme\Bridge::account( null )['photo_reminder'], '« Later » hides it' );
+update_user_meta( $pu, 'sm_photo_later', time() - 31 * DAY_IN_SECONDS );
+sm_assert( true === \SM\Core\Theme\Bridge::account( null )['photo_reminder'], 'it comes back after 30 days' );
+wp_set_current_user( 0 );
+list( , $older ) = sm_test_company( 'avold', 'professional', array( Companies::activities( 'professional' )[0] ), 2 );
+list( , $newer ) = sm_test_company( 'avnew', 'professional', array( Companies::activities( 'professional' )[0] ), 0 );
+$wpdb->update( "{$wpdb->prefix}sm_companies", array( 'created_at' => gmdate( 'Y-m-d H:i:s', time() - 3 * DAY_IN_SECONDS ) ), array( 'id' => $older ) );
+$wpdb->update( "{$wpdb->prefix}sm_companies", array( 'created_at' => gmdate( 'Y-m-d H:i:s', time() + 60 ) ), array( 'id' => $newer ) );
+Companies::set_admin_fields( $older, array( 'featured_until' => gmdate( 'Y-m-d', time() + DAY_IN_SECONDS ) ) );
+$ids = array_map( static fn( $c ) => (int) $c->id, Companies::query( array( 'class' => 'professional', 'orderby' => 'featured', 'per_page' => 3 ) )['items'] );
+sm_assert( $older === $ids[0] && $newer === $ids[1], 'directory: sponsored first, then the latest registered (verification level no longer counts)' );
+Companies::set_admin_fields( $older, array( 'featured_until' => '' ) );
+
 // Old accounts (0.5.0 model) are converted.
 list( , $m1 ) = sm_test_company( 'old1', 'company', array( 'supplier' ) );
 list( , $m2 ) = sm_test_company( 'old2', 'company', array( 'supplier' ) );

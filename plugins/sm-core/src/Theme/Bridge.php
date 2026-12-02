@@ -81,6 +81,8 @@ final class Bridge {
 			}
 		}
 		$name_ar = $c->name_ar ? $c->name_ar : $c->name;
+		$logo    = Companies::logo_url( $c, 'medium' );
+		$default = '' === $logo ? Companies::default_logo_url( $c->account_class ) : '';
 		return array_merge( array(
 			'id'             => (int) $c->id,
 			'slug'           => $c->slug,
@@ -89,7 +91,9 @@ final class Bridge {
 			'class'          => $c->account_class,
 			'class_label'    => Companies::class_label( $c->account_class ),
 			'activities'     => $c->activities,
-			'logo'           => Companies::logo_url( $c, 'medium' ),
+			// 0.13.0: without a logo or photo, the default image of the class (logo_default = true).
+			'logo'           => '' !== $logo ? $logo : $default,
+			'logo_default'   => '' === $logo && '' !== $default,
 			'logo_id'        => (int) $c->logo_id,
 			'wilaya'         => $c->wilaya,
 			'verification'   => (int) $c->verification_level,
@@ -270,6 +274,8 @@ final class Bridge {
 			'usage'         => array(),
 			'caps'          => Permissions::map( $company->id ),
 			'contact_verified' => (bool) get_user_meta( $user->ID, 'sm_contact_verified', true ) || (int) $company->verification_level >= 1,
+			// 0.13.0: « Add your photo » on the overview while the default image is shown (« Later » hides it 30 days).
+			'photo_reminder'   => $can_manage && ! (int) $company->logo_id && '' !== Companies::default_logo_url( $company->account_class ) && (int) get_user_meta( $user->ID, 'sm_photo_later', true ) < time() - 30 * DAY_IN_SECONDS,
 			'unread'        => Notifications::unread_count( $user->ID ),
 			/**
 			 * Items waiting in each dashboard view (view => count), shown as badges

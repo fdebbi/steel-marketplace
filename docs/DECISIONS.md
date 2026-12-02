@@ -618,3 +618,9 @@ Validé sur la maquette 0.37.
 
 - Le champ photos des annonces et des services laisse le téléphone proposer appareil photo **ou** galerie (thème 0.66.1) ; seul le bouton « Prendre une photo » de l'optimiseur de découpe IA ouvre directement la caméra.
 - Sur un téléphone, la zone photos a deux boutons, « Prendre une photo » et « Choisir dans la galerie » (thème 0.66.2), car le sélecteur d'Android 13+ n'offre pas la caméra.
+
+## Image de profil par défaut (2026-12-02)
+
+- Professionnels et entreprises sans photo / logo : image ReuSteel par défaut (une par classe), modifiable dans *SM → Réglages*, jamais enregistrée dans les comptes (sm-core 0.13.0, thème 0.67.0). Clients (non publics) : initiales ; ingénieurs : photo obligatoire.
+- Annuaires : comptes sponsorisés d'abord, puis les derniers inscrits ; avoir une photo ne change pas le classement.
+- Rappel « Ajoutez votre photo » dans la vue d'ensemble tant que l'image par défaut est affichée ; « Plus tard » le cache 30 jours.

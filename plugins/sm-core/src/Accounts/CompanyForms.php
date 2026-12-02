@@ -18,6 +18,14 @@ final class CompanyForms {
 	public static function init() {
 		add_action( 'admin_post_sm_company_save', array( __CLASS__, 'save_company' ) );
 		add_action( 'admin_post_sm_settings_save', array( __CLASS__, 'save_settings' ) );
+		add_action( 'admin_post_sm_photo_later', array( __CLASS__, 'photo_later' ) );
+	}
+
+	/** 0.13.0: « Later » on the « Add your photo » reminder — hidden for 30 days. */
+	public static function photo_later() {
+		Forms::begin( 'photo_later' );
+		update_user_meta( get_current_user_id(), 'sm_photo_later', time() );
+		Forms::back( array(), '', \SM\Core\Routing\Routes::url( 'account' ) );
 	}
 
 	public static function save_company() {

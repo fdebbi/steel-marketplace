@@ -633,4 +633,10 @@ T.update({  # 0.12.0: WhatsApp alerts and codes.
 'Enter an Algerian mobile number (05, 06 or 07).': ('Saisissez un numéro de mobile algérien (05, 06 ou 07).', 'أدخل رقم هاتف محمول جزائري (05 أو 06 أو 07).'),
 'Name (English)': ('Nom (anglais)', 'الاسم (بالإنجليزية)'),
 'Description (English)': ('Description (anglais)', 'الوصف (بالإنجليزية)'),
+'Default profile image': ('Image de profil par défaut', 'صورة الملف الافتراضية'),
+'Shown for an account without a photo or a logo. It is not saved in the accounts: a change applies to all of them at once. Square image, 400 × 400 pixels at least.': ('Affichée pour un compte sans photo ni logo. Elle n’est pas enregistrée dans les comptes : un changement s’applique à tous tout de suite. Image carrée, 400 × 400 pixels au moins.', 'تُعرض للحساب الذي ليس له صورة ولا شعار. لا تُحفظ في الحسابات: أي تغيير يُطبق على الجميع فورًا. صورة مربعة، 400 × 400 بكسل على الأقل.'),
+'Professionals': ('Professionnels', 'المهنيون'),
+'Professional accounts without a photo.': ('Comptes professionnels sans photo.', 'حسابات المهنيين بدون صورة.'),
+'Company accounts without a logo.': ('Comptes entreprises sans logo.', 'حسابات المؤسسات بدون شعار.'),
+'Original ReuSteel image': ('Image ReuSteel d’origine', 'صورة ReuSteel الأصلية'),
 })

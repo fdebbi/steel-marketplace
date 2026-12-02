@@ -3083,4 +3083,8 @@ T.update({  # 0.66.0: WhatsApp alerts.
 'Send again on WhatsApp': ('Renvoyer sur WhatsApp', 'إعادة الإرسال عبر WhatsApp'),
 'Receive it by e-mail': ('Recevoir par e-mail', 'استلامه بالبريد الإلكتروني'),
 'Choose from the gallery': ('Choisir dans la galerie', 'الاختيار من المعرض'),
+'Your profile shows the ReuSteel image. Your logo inspires confidence in customers.': ('Votre profil affiche l’image ReuSteel. Votre logo inspire confiance aux clients.', 'يعرض ملفك صورة ReuSteel. شعارك يمنح الزبائن الثقة.'),
+'Your profile shows the ReuSteel image. A real photo or your logo inspires confidence in customers.': ('Votre profil affiche l’image ReuSteel. Une vraie photo ou votre logo inspire confiance aux clients.', 'يعرض ملفك صورة ReuSteel. صورة حقيقية أو شعارك يمنح الزبائن الثقة.'),
+'Add my logo': ('Ajouter mon logo', 'إضافة شعاري'),
+'Add my photo': ('Ajouter ma photo', 'إضافة صورتي'),
 })

@@ -25,7 +25,9 @@ foreach ( (array) $account['company']['activities'] as $code ) {
 		$labels[ $code ] = $types['labels'][ $code ];
 	}
 }
-$logo    = (string) ( $account['company']['logo'] ?? '' );
+// 0.67.0: the default ReuSteel image is shown but is not the account's own logo.
+$shown   = (string) ( $account['company']['logo'] ?? '' );
+$logo    = empty( $account['company']['logo_default'] ) ? $shown : '';
 
 if ( empty( $account['real'] ) ) {
 	sm_component( 'empty-state', array( 'icon' => 'company', 'title' => __( 'Sign in with a real account to edit the company profile.', 'sm-marketplace' ) ) );
@@ -40,7 +42,7 @@ if ( empty( $account['can_manage'] ) ) {
 	<section class="sm-panel">
 		<h2 class="sm-panel__title"><?php echo esc_html( 'company' === $class ? __( 'Company', 'sm-marketplace' ) : __( 'Identity', 'sm-marketplace' ) ); ?></h2>
 		<div class="sme-photo">
-			<?php sm_avatar( array( 'class' => $class, 'logo' => $logo, 'initials' => $account['company']['initials'] ), 'xl' ); ?>
+			<?php sm_avatar( array( 'class' => $class, 'logo' => $shown, 'initials' => $account['company']['initials'] ), 'xl' ); ?>
 			<div>
 				<label class="sm-upload sm-upload--small">
 					<input type="file" name="logo[]" accept="image/jpeg,image/png,image/webp" data-sm-filename>

@@ -1,5 +1,12 @@
 # Changelog — sm-core
 
+## 0.13.0 — 2026-12-02 (avec le thème 0.67.0)
+
+- **Image de profil par défaut** : un compte professionnel sans photo ou une entreprise sans logo affiche une image ReuSteel (ouvrier au casque / hangar métallique, fichiers `assets/avatars/`) au lieu des initiales. *SM → Réglages* : une image par classe, choisie dans la médiathèque, bouton « Image ReuSteel d'origine ». L'image n'est jamais enregistrée dans les comptes (`logo_id` reste 0) : un changement s'applique à tous tout de suite ; les données structurées (sm-seo) ne l'utilisent pas. Clients et ingénieurs : inchangés.
+- `Companies::default_logo_url( $class )`, filtre `sm_default_avatar` ; donnée de compte `logo_default` (true quand l'image affichée est celle par défaut).
+- Rappel « Ajoutez votre photo / votre logo » : donnée `photo_reminder` du compte ; « Plus tard » (`admin-post sm_photo_later`, méta `sm_photo_later`) le cache 30 jours.
+- **Annuaires** : classement « À la une d'abord » = comptes sponsorisés, puis les derniers inscrits (le niveau de vérification ne compte plus).
+
 ## 0.12.1 — 2026-12-01 (avec sm-services 0.4.1)
 
 - **SM → Types et catégories** : champs « Nom (anglais) » et « Description (anglais) » pour les types d'entreprises et les métiers (et les services avec sm-services 0.4.1). Vide : un type de base garde sa traduction anglaise intégrée, un type ajouté affiche son nom français (comme avant). Les comptes existants ne changent pas.

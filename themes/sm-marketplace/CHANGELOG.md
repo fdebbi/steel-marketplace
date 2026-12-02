@@ -1,5 +1,11 @@
 # Changelog — sm-marketplace
 
+## 0.67.0 — 2026-12-02 (avec sm-core 0.13.0)
+
+- Image ReuSteel par défaut dans les annuaires, les cartes à la une, la page profil, le vendeur d'une annonce et le menu du compte (par la donnée `logo`).
+- Formulaire du profil : l'image par défaut est affichée, mais le texte reste « Ajouter une photo » et rien n'est à supprimer (`logo_default`).
+- Vue d'ensemble : encadré « Ajoutez votre photo » (ou « votre logo » pour une entreprise) avec « Ajouter ma photo » et « Plus tard » (`.smo-photo`).
+
 ## 0.66.2 — 2026-12-01
 
 - Zone photos sur un téléphone (annonces neuf, réemploi, bâtiment ; photo d'un service) : deux boutons **« Prendre une photo »** (ouvre la caméra, chaque photo s'ajoute aux autres) et **« Choisir dans la galerie »**. Sur Android 13 et plus, le sélecteur de photos de Chrome n'offrait que la galerie. Sur ordinateur, la zone reste la même. `sm_photo_choice()`, `[data-sm-photo-choice]`, `[data-sm-camera]`.

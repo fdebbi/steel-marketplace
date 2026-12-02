@@ -33,6 +33,11 @@ final class Admin {
 		add_action( 'admin_post_sm_admin_decide', array( __CLASS__, 'save_decision' ) );
 		add_action( 'admin_post_sm_admin_rights', array( __CLASS__, 'save_rights' ) );
 		add_action( 'admin_post_sm_admin_settings', array( __CLASS__, 'save_settings' ) );
+		add_action( 'admin_enqueue_scripts', static function ( $hook ) {
+			if ( false !== strpos( (string) $hook, 'sm-settings' ) ) {
+				wp_enqueue_media(); // 0.13.0: default profile images.
+			}
+		} );
 		add_action( 'admin_post_sm_admin_wilayas', array( __CLASS__, 'save_wilayas' ) );
 		add_action( 'admin_head', array( __CLASS__, 'styles' ) );
 	}
@@ -367,10 +372,43 @@ final class Admin {
 		foreach ( $numbers as $key => $label ) {
 			echo '<tr><th>' . esc_html( $label ) . '</th><td><input type="number" min="1" max="1000" name="' . esc_attr( $key ) . '" value="' . (int) ( $s[ $key ] ?? 5 ) . '" class="small-text"></td></tr>';
 		}
+		// 0.13.0: default profile images (shown for an account without a logo or photo, never saved in it).
+		echo '<tr><th colspan="2"><h2 style="margin:0">' . esc_html__( 'Default profile image', 'sm-core' ) . '</h2><p class="description" style="font-weight:400">' . esc_html__( 'Shown for an account without a photo or a logo. It is not saved in the accounts: a change applies to all of them at once. Square image, 400 × 400 pixels at least.', 'sm-core' ) . '</p></th></tr>';
+		foreach ( array(
+			'professional' => array( __( 'Professionals', 'sm-core' ), __( 'Professional accounts without a photo.', 'sm-core' ) ),
+			'company'      => array( __( 'Companies', 'sm-core' ), __( 'Company accounts without a logo.', 'sm-core' ) ),
+		) as $class => $txt ) {
+			$id  = (int) ( $s[ 'default_avatar_' . $class ] ?? 0 );
+			$own = $id ? (string) wp_get_attachment_image_url( $id, 'medium' ) : '';
+			$src = Companies::default_logo_url( $class );
+			echo '<tr><th>' . esc_html( $txt[0] ) . '</th><td><div class="sm-avatar-field" data-sm-avatar style="display:flex;gap:16px;align-items:center">';
+			echo '<input type="hidden" name="default_avatar_' . esc_attr( $class ) . '" value="' . (int) $id . '">';
+			echo '<img src="' . esc_url( $src ) . '" data-builtin="' . esc_url( SM_CORE_URL . 'assets/avatars/' . Companies::DEFAULT_AVATARS[ $class ] ) . '" alt="" width="96" height="96" style="border-radius:12px;border:1px solid #dcdcde;object-fit:cover">';
+			echo '<div><button type="button" class="button" data-sm-avatar-pick data-title="' . esc_attr( $txt[0] ) . '">' . esc_html__( 'Choose an image', 'sm-core' ) . '</button> <button type="button" class="button-link" data-sm-avatar-reset' . ( $own ? '' : ' hidden' ) . '>' . esc_html__( 'Original ReuSteel image', 'sm-core' ) . '</button><p class="description">' . esc_html( $txt[1] ) . '</p></div>';
+			echo '</div></td></tr>';
+		}
 		echo '<tr><th>' . esc_html__( 'Uninstall', 'sm-core' ) . '</th><td><label><input type="checkbox" name="delete_on_uninstall" value="1"' . checked( ! empty( $s['delete_on_uninstall'] ), true, false ) . '> ' . esc_html__( 'Delete all platform data (companies, enquiries, logs) when the plugin is deleted', 'sm-core' ) . '</label></td></tr>';
 		echo '</tbody></table>';
 		submit_button();
 		echo '</form></div>';
+		?>
+		<script>
+		document.querySelectorAll('[data-sm-avatar]').forEach(function (box) {
+			var input = box.querySelector('input[type=hidden]'), img = box.querySelector('img'), reset = box.querySelector('[data-sm-avatar-reset]'), frame;
+			box.querySelector('[data-sm-avatar-pick]').addEventListener('click', function (e) {
+				e.preventDefault();
+				if (!window.wp || !wp.media) { return; }
+				frame = frame || wp.media({ title: this.dataset.title, library: { type: 'image' }, multiple: false });
+				frame.off('select').on('select', function () {
+					var a = frame.state().get('selection').first().toJSON();
+					input.value = a.id; img.src = (a.sizes && a.sizes.medium ? a.sizes.medium.url : a.url); reset.hidden = false;
+				});
+				frame.open();
+			});
+			reset.addEventListener('click', function (e) { e.preventDefault(); input.value = 0; img.src = img.dataset.builtin; reset.hidden = true; });
+		});
+		</script>
+		<?php
 	}
 
 	private static function audit_table( $rows ) {
@@ -470,6 +508,10 @@ final class Admin {
 			$settings[ $key ] = isset( $_POST[ $key ] ) ? max( 1, min( 1000, absint( $_POST[ $key ] ) ) ) : 5;
 		}
 		$settings['delete_on_uninstall'] = ! empty( $_POST['delete_on_uninstall'] );
+		foreach ( array_keys( Companies::DEFAULT_AVATARS ) as $class ) {
+			$id = isset( $_POST[ 'default_avatar_' . $class ] ) ? absint( $_POST[ 'default_avatar_' . $class ] ) : 0;
+			$settings[ 'default_avatar_' . $class ] = $id && wp_attachment_is_image( $id ) ? $id : 0;
+		}
 		update_option( 'sm_core_settings', $settings );
 		AuditLog::add( 'admin.settings_updated', 'settings', 0, array( 'default_language' => $settings['default_language'] ) );
 		self::back( 'sm-settings' );

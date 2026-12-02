@@ -755,7 +755,7 @@ msgstr "الرفع والمناولة"
 msgid "Sandblasting and painting"
 msgstr "السفع بالرمل والطلاء"
 
-#: inc/template-tags.php:353 template-parts/dashboard/company.php:41
+#: inc/template-tags.php:353 template-parts/dashboard/company.php:43
 #: templates/auth-register.php:33
 msgid "Company"
 msgstr "المؤسسة"
@@ -1421,7 +1421,7 @@ msgstr "اطلب عرض سعر من البائعين، أو انشر مخزون�
 #: template-parts/components/my-products.php:75
 #: template-parts/components/my-products.php:79
 #: template-parts/dashboard/listings.php:25
-#: template-parts/dashboard/overview.php:196 template-parts/drawer-foot.php:11
+#: template-parts/dashboard/overview.php:211 template-parts/drawer-foot.php:11
 #: templates/ai-assistant.php:24 templates/dashboard.php:174
 #: templates/dashboard.php:272 templates/front-page-template.php:28
 msgid "Publish a listing"
@@ -2840,7 +2840,7 @@ msgstr "الحالات المقبولة"
 #: template-parts/components/filter-panel.php:175
 #: template-parts/components/mission-request-form.php:410
 #: template-parts/components/product-form.php:195
-#: template-parts/dashboard/company.php:101
+#: template-parts/dashboard/company.php:103
 #: template-parts/dashboard/engineer-missions.php:135
 #: template-parts/dashboard/engineer-missions.php:140
 #: template-parts/dashboard/engineer-partner.php:83
@@ -3887,7 +3887,7 @@ msgstr "عرض سعر"
 #: template-parts/components/listing-building.php:193
 #: template-parts/components/listing-product.php:240
 #: template-parts/components/stock-warehouse.php:83
-#: template-parts/dashboard/company.php:149
+#: template-parts/dashboard/company.php:151
 #: template-parts/dashboard/settings.php:92 templates/single-listing.php:154
 msgid "Save"
 msgstr "حفظ"
@@ -6309,7 +6309,7 @@ msgstr "طلب عرض أسعار رقم %d"
 
 #. translators: %d: request number.
 #: template-parts/components/rfq-compare.php:86
-#: template-parts/dashboard/company.php:126 templates/contact.php:49
+#: template-parts/dashboard/company.php:128 templates/contact.php:49
 msgid "E-mail"
 msgstr "البريد الإلكتروني"
 
@@ -7768,131 +7768,132 @@ msgstr "مثال: الهيكل فقط، دون التغطية"
 msgid "Ask the assistant"
 msgstr "اسأل المساعد"
 
-#: template-parts/dashboard/company.php:31
+#: template-parts/dashboard/company.php:33
 msgid "Sign in with a real account to edit the company profile."
 msgstr "سجّل الدخول بحساب حقيقي لتعديل ملف المؤسسة."
 
-#: template-parts/dashboard/company.php:35
+#: template-parts/dashboard/company.php:37
 msgid "Only the account owner or a manager can edit the company."
 msgstr "يمكن لصاحب الحساب أو المسيّر فقط تعديل المؤسسة."
 
-#: template-parts/dashboard/company.php:41
+#: template-parts/dashboard/company.php:43
 msgid "Identity"
 msgstr "الهوية"
 
-#: template-parts/dashboard/company.php:48
+#: template-parts/dashboard/company.php:50
 msgid "Change the logo"
 msgstr "تغيير الشعار"
 
-#: template-parts/dashboard/company.php:48
+#: template-parts/dashboard/company.php:50
+#: template-parts/dashboard/overview.php:85
 msgid "Add your logo"
 msgstr "أضف شعارك"
 
-#: template-parts/dashboard/company.php:48
+#: template-parts/dashboard/company.php:50
 msgid "Change the photo"
 msgstr "تغيير الصورة"
 
-#: template-parts/dashboard/company.php:48
+#: template-parts/dashboard/company.php:50
 msgid "Add a photo or a logo"
 msgstr "أضف صورة أو شعارا"
 
-#: template-parts/dashboard/company.php:49
+#: template-parts/dashboard/company.php:51
 msgid "Square image, JPG, PNG or WebP, 2 MB maximum."
 msgstr "صورة مربعة، JPG أو PNG أو WebP، بحد أقصى 2 ميغابايت."
 
-#: template-parts/dashboard/company.php:52
+#: template-parts/dashboard/company.php:54
 msgid "Remove the image"
 msgstr "حذف الصورة"
 
-#: template-parts/dashboard/company.php:56 templates/auth-register.php:76
+#: template-parts/dashboard/company.php:58 templates/auth-register.php:76
 msgid "Company or trade name"
 msgstr "اسم المؤسسة أو الاسم التجاري"
 
-#: template-parts/dashboard/company.php:56
+#: template-parts/dashboard/company.php:58
 msgid "Name or business name"
 msgstr "الاسم أو الاسم التجاري"
 
-#: template-parts/dashboard/company.php:56 templates/contact.php:44
+#: template-parts/dashboard/company.php:58 templates/contact.php:44
 msgid "Your name"
 msgstr "اسمك"
 
-#: template-parts/dashboard/company.php:57
+#: template-parts/dashboard/company.php:59
 msgid "Name in Arabic (optional)"
 msgstr "الاسم بالعربية (اختياري)"
 
-#: template-parts/dashboard/company.php:61
+#: template-parts/dashboard/company.php:63
 msgid "Professional title in French"
 msgstr "الصفة المهنية بالفرنسية"
 
-#: template-parts/dashboard/company.php:62
+#: template-parts/dashboard/company.php:64
 msgid "Professional title in Arabic"
 msgstr "الصفة المهنية بالعربية"
 
-#: template-parts/dashboard/company.php:67 templates/auth-register.php:62
+#: template-parts/dashboard/company.php:69 templates/auth-register.php:62
 msgid "Your trades"
 msgstr "مهنك"
 
-#: template-parts/dashboard/company.php:67 template-parts/directory.php:60
+#: template-parts/dashboard/company.php:69 template-parts/directory.php:60
 #: templates/auth-register.php:62
 msgid "Type of company"
 msgstr "نوع الشركة"
 
-#: template-parts/dashboard/company.php:74
+#: template-parts/dashboard/company.php:76
 msgid ""
 "Shown on your public page and used by the directory filters. The kind of "
 "account cannot be changed."
 msgstr ""
 "تظهر في صفحتك العمومية وتُستعمل في تصفية الدليل. لا يمكن تغيير نوع الحساب."
 
-#: template-parts/dashboard/company.php:78
+#: template-parts/dashboard/company.php:80
 msgid "Presentation in French"
 msgstr "التقديم بالفرنسية"
 
-#: template-parts/dashboard/company.php:82
+#: template-parts/dashboard/company.php:84
 msgid "Presentation in Arabic"
 msgstr "التقديم بالعربية"
 
-#: template-parts/dashboard/company.php:87
+#: template-parts/dashboard/company.php:89
 msgid "Qualifications (one per line)"
 msgstr "المؤهلات (واحد في كل سطر)"
 
-#: template-parts/dashboard/company.php:88
+#: template-parts/dashboard/company.php:90
 msgid "Specialisations (one per line)"
 msgstr "التخصصات (واحد في كل سطر)"
 
-#: template-parts/dashboard/company.php:91
+#: template-parts/dashboard/company.php:93
 msgid "Years of professional experience"
 msgstr "سنوات الخبرة المهنية"
 
-#: template-parts/dashboard/company.php:98
+#: template-parts/dashboard/company.php:100
 msgid "Contact and location"
 msgstr "الاتصال والموقع"
 
-#: template-parts/dashboard/company.php:109
+#: template-parts/dashboard/company.php:111
 msgid "Address"
 msgstr "العنوان"
 
-#: template-parts/dashboard/company.php:125 templates/contact.php:56
+#: template-parts/dashboard/company.php:127 templates/contact.php:56
 msgid "Phone"
 msgstr "الهاتف"
 
-#: template-parts/dashboard/company.php:125
+#: template-parts/dashboard/company.php:127
 msgid "Public phone"
 msgstr "الهاتف العمومي"
 
-#: template-parts/dashboard/company.php:126
+#: template-parts/dashboard/company.php:128
 msgid "Public e-mail"
 msgstr "البريد الإلكتروني العمومي"
 
-#: template-parts/dashboard/company.php:127 templates/company-profile.php:235
+#: template-parts/dashboard/company.php:129 templates/company-profile.php:235
 msgid "Website"
 msgstr "الموقع الإلكتروني"
 
-#: template-parts/dashboard/company.php:133
+#: template-parts/dashboard/company.php:135
 msgid "Registration numbers"
 msgstr "أرقام التسجيل"
 
-#: template-parts/dashboard/company.php:134
+#: template-parts/dashboard/company.php:136
 msgid ""
 "Stored encrypted and never shown publicly. Only the platform team sees them "
 "during verification."
@@ -7900,16 +7901,16 @@ msgstr ""
 "تُخزَّن مشفرة ولا تُعرض للعموم أبدا. لا يطلع عليها إلا فريق المنصة عند "
 "التوثيق."
 
-#: template-parts/dashboard/company.php:136
+#: template-parts/dashboard/company.php:138
 #: template-parts/dashboard/verification.php:42
 msgid "RC number"
 msgstr "رقم السجل التجاري"
 
-#: template-parts/dashboard/company.php:145
+#: template-parts/dashboard/company.php:147
 msgid "View public page"
 msgstr "عرض الصفحة العمومية"
 
-#: template-parts/dashboard/company.php:147
+#: template-parts/dashboard/company.php:149
 msgid ""
 "Client accounts have no public page. Your listings show “Private seller”."
 msgstr "حسابات الزبائن ليس لها صفحة عمومية. تظهر إعلاناتك باسم «بائع خاص»."
@@ -8701,46 +8702,75 @@ msgstr "استفسارات جديدة"
 msgid "Service requests received"
 msgstr "طلبات الخدمات المستلمة"
 
-#. translators: %s: first name.
+#: template-parts/dashboard/overview.php:85
+msgid "Add your photo"
+msgstr "أضف صورتك"
+
 #: template-parts/dashboard/overview.php:86
+msgid ""
+"Your profile shows the ReuSteel image. Your logo inspires confidence in "
+"customers."
+msgstr "يعرض ملفك صورة ReuSteel. شعارك يمنح الزبائن الثقة."
+
+#: template-parts/dashboard/overview.php:86
+msgid ""
+"Your profile shows the ReuSteel image. A real photo or your logo inspires "
+"confidence in customers."
+msgstr "يعرض ملفك صورة ReuSteel. صورة حقيقية أو شعارك يمنح الزبائن الثقة."
+
+#: template-parts/dashboard/overview.php:88
+msgid "Add my logo"
+msgstr "إضافة شعاري"
+
+#: template-parts/dashboard/overview.php:88
+msgid "Add my photo"
+msgstr "إضافة صورتي"
+
+#: template-parts/dashboard/overview.php:90
+#: template-parts/dashboard/studies.php:144
+msgid "Later"
+msgstr "لاحقا"
+
+#. translators: %s: first name.
+#: template-parts/dashboard/overview.php:101
 msgid "Hello, %s"
 msgstr "مرحبا، %s"
 
 #. translators: %s: first name.
-#: template-parts/dashboard/overview.php:86
+#: template-parts/dashboard/overview.php:101
 msgid "Hello"
 msgstr "مرحبا"
 
-#: template-parts/dashboard/overview.php:91
+#: template-parts/dashboard/overview.php:106
 msgid "Verified"
 msgstr "موثّق"
 
-#: template-parts/dashboard/overview.php:95
+#: template-parts/dashboard/overview.php:110
 #: template-parts/dashboard/report.php:66
 msgid "Period"
 msgstr "الفترة"
 
-#: template-parts/dashboard/overview.php:98
+#: template-parts/dashboard/overview.php:113
 msgid "30 days"
 msgstr "30 يوما"
 
-#: template-parts/dashboard/overview.php:99
+#: template-parts/dashboard/overview.php:114
 msgid "3 months"
 msgstr "3 أشهر"
 
-#: template-parts/dashboard/overview.php:100
+#: template-parts/dashboard/overview.php:115
 msgid "12 months"
 msgstr "12 شهرا"
 
-#: template-parts/dashboard/overview.php:101
+#: template-parts/dashboard/overview.php:116
 msgid "All time"
 msgstr "الكل"
 
-#: template-parts/dashboard/overview.php:112
+#: template-parts/dashboard/overview.php:127
 msgid "Amount sold"
 msgstr "المبلغ المبيع"
 
-#: template-parts/dashboard/overview.php:114
+#: template-parts/dashboard/overview.php:129
 msgid "%s accepted sale"
 msgid_plural "%s accepted sales"
 msgstr[0] "%s بيع مقبول"
@@ -8750,15 +8780,15 @@ msgstr[3] "%s مبيعات مقبولة"
 msgstr[4] "%s بيعا مقبولا"
 msgstr[5] "%s بيع مقبول"
 
-#: template-parts/dashboard/overview.php:114
+#: template-parts/dashboard/overview.php:129
 msgid "%s accepted sales"
 msgstr "%s مبيعات مقبولة"
 
-#: template-parts/dashboard/overview.php:118
+#: template-parts/dashboard/overview.php:133
 msgid "Amount bought"
 msgstr "المبلغ المشترى"
 
-#: template-parts/dashboard/overview.php:120
+#: template-parts/dashboard/overview.php:135
 msgid "%s accepted purchase"
 msgid_plural "%s accepted purchases"
 msgstr[0] "%s شراء مقبول"
@@ -8768,16 +8798,16 @@ msgstr[3] "%s مشتريات مقبولة"
 msgstr[4] "%s شراء مقبولا"
 msgstr[5] "%s شراء مقبول"
 
-#: template-parts/dashboard/overview.php:120
+#: template-parts/dashboard/overview.php:135
 msgid "%s accepted purchases"
 msgstr "%s مشتريات مقبولة"
 
-#: template-parts/dashboard/overview.php:125
+#: template-parts/dashboard/overview.php:140
 msgid "Steel on sale"
 msgstr "الفولاذ المعروض للبيع"
 
 #. translators: 1: number of listings, 2: their value.
-#: template-parts/dashboard/overview.php:130
+#: template-parts/dashboard/overview.php:145
 msgid "%1$s listing online · %2$s"
 msgid_plural "%1$s listings online · %2$s"
 msgstr[0] "%1$s إعلان منشور · %2$s"
@@ -8787,57 +8817,57 @@ msgstr[3] "%1$s إعلانات منشورة · %2$s"
 msgstr[4] "%1$s إعلانا منشورا · %2$s"
 msgstr[5] "%1$s إعلان منشور · %2$s"
 
-#: template-parts/dashboard/overview.php:136
+#: template-parts/dashboard/overview.php:151
 msgid "Steel traded"
 msgstr "الفولاذ المتداول"
 
 #. translators: 1: weight sold, 2: weight bought.
-#: template-parts/dashboard/overview.php:138
-#: template-parts/dashboard/overview.php:143
+#: template-parts/dashboard/overview.php:153
+#: template-parts/dashboard/overview.php:158
 msgid "%1$s sold · %2$s bought"
 msgstr "%1$s مبيعة · %2$s مشتراة"
 
-#: template-parts/dashboard/overview.php:152
+#: template-parts/dashboard/overview.php:167
 msgid "Sales and purchases"
 msgstr "المبيعات والمشتريات"
 
-#: template-parts/dashboard/overview.php:153
+#: template-parts/dashboard/overview.php:168
 msgid "Measure"
 msgstr "المقياس"
 
 #. translators: %s: currency.
-#: template-parts/dashboard/overview.php:154
+#: template-parts/dashboard/overview.php:169
 msgid "Amount (%s)"
 msgstr "المبلغ (%s)"
 
 #. translators: %s: currency.
-#: template-parts/dashboard/overview.php:155
+#: template-parts/dashboard/overview.php:170
 msgid "Weight (t)"
 msgstr "الوزن (طن)"
 
-#: template-parts/dashboard/overview.php:156
+#: template-parts/dashboard/overview.php:171
 msgid "Number of orders"
 msgstr "العدد"
 
-#: template-parts/dashboard/overview.php:159
-#: template-parts/dashboard/overview.php:169
+#: template-parts/dashboard/overview.php:174
+#: template-parts/dashboard/overview.php:184
 msgid "Total sold"
 msgstr "مبيع"
 
-#: template-parts/dashboard/overview.php:159
-#: template-parts/dashboard/overview.php:169
+#: template-parts/dashboard/overview.php:174
+#: template-parts/dashboard/overview.php:184
 msgid "Total bought"
 msgstr "مشترى"
 
-#: template-parts/dashboard/overview.php:161
+#: template-parts/dashboard/overview.php:176
 msgid "Sales and purchases per period"
 msgstr "المبيعات والمشتريات حسب الفترة"
 
-#: template-parts/dashboard/overview.php:163
+#: template-parts/dashboard/overview.php:178
 msgid "No accepted sale or purchase in this period yet."
 msgstr "لا توجد مبيعات أو مشتريات مقبولة في هذه الفترة بعد."
 
-#: template-parts/dashboard/overview.php:166
+#: template-parts/dashboard/overview.php:181
 msgid ""
 "Orders and offers accepted on ReuSteel. Payment is made outside the "
 "platform: these are the amounts agreed, not money received."
@@ -8845,7 +8875,7 @@ msgstr ""
 "الطلبات والعروض المقبولة على ReuSteel. يتم الدفع خارج المنصة: هذه هي المبالغ"
 " المتفق عليها، وليست أموالا محصّلة."
 
-#: template-parts/dashboard/overview.php:167
+#: template-parts/dashboard/overview.php:182
 msgid ""
 "%s orders without a steel weight (sold per m² or per piece) count in amounts"
 " only."
@@ -8853,51 +8883,51 @@ msgstr ""
 "%s طلبات بدون وزن فولاذ (تباع بالمتر المربع أو بالقطعة) تُحسب في المبالغ "
 "فقط."
 
-#: template-parts/dashboard/overview.php:169
+#: template-parts/dashboard/overview.php:184
 msgid "sales"
 msgstr "مبيعات"
 
-#: template-parts/dashboard/overview.php:169
+#: template-parts/dashboard/overview.php:184
 msgid "purchases"
 msgstr "مشتريات"
 
-#: template-parts/dashboard/overview.php:169
+#: template-parts/dashboard/overview.php:184
 msgid "sale"
 msgstr "بيع"
 
-#: template-parts/dashboard/overview.php:169
+#: template-parts/dashboard/overview.php:184
 msgid "purchase"
 msgstr "شراء"
 
-#: template-parts/dashboard/overview.php:176
+#: template-parts/dashboard/overview.php:191
 msgid "My steel on sale"
 msgstr "الفولاذ الذي أعرضه للبيع"
 
-#: template-parts/dashboard/overview.php:195
+#: template-parts/dashboard/overview.php:210
 msgid "No steel on sale at the moment."
 msgstr "لا يوجد فولاذ معروض للبيع حاليا."
 
-#: template-parts/dashboard/overview.php:199
+#: template-parts/dashboard/overview.php:214
 msgid "Views of your listings online"
 msgstr "مشاهدات إعلاناتك المنشورة"
 
-#: template-parts/dashboard/overview.php:204
+#: template-parts/dashboard/overview.php:219
 msgid "To do"
 msgstr "للمعالجة"
 
-#: template-parts/dashboard/overview.php:206
+#: template-parts/dashboard/overview.php:221
 msgid "Nothing waits for you. Well done."
 msgstr "لا شيء ينتظرك. أحسنت."
 
-#: template-parts/dashboard/overview.php:219
+#: template-parts/dashboard/overview.php:234
 msgid "Recent listings"
 msgstr "أحدث الإعلانات"
 
-#: template-parts/dashboard/overview.php:220
+#: template-parts/dashboard/overview.php:235
 msgid "Manage"
 msgstr "إدارة"
 
-#: template-parts/dashboard/overview.php:227
+#: template-parts/dashboard/overview.php:242
 msgid "%s view"
 msgid_plural "%s views"
 msgstr[0] "%s مشاهدة"
@@ -8907,47 +8937,47 @@ msgstr[3] "%s مشاهدات"
 msgstr[4] "%s مشاهدة"
 msgstr[5] "%s مشاهدة"
 
-#: template-parts/dashboard/overview.php:233
+#: template-parts/dashboard/overview.php:248
 msgid "You have no listing yet."
 msgstr "ليس لديك أي إعلان بعد."
 
-#: template-parts/dashboard/overview.php:238
+#: template-parts/dashboard/overview.php:253
 msgid "Account and plan"
 msgstr "الحساب والاشتراك"
 
-#: template-parts/dashboard/overview.php:242 template-parts/landing.php:97
+#: template-parts/dashboard/overview.php:257 template-parts/landing.php:97
 msgid "Listings"
 msgstr "الإعلانات"
 
-#: template-parts/dashboard/overview.php:243
+#: template-parts/dashboard/overview.php:258
 msgid "Featured slots"
 msgstr "خانات التمييز"
 
-#: template-parts/dashboard/overview.php:244
+#: template-parts/dashboard/overview.php:259
 msgid "AI credits used"
 msgstr "أرصدة الذكاء الاصطناعي المستعملة"
 
-#: template-parts/dashboard/overview.php:258
+#: template-parts/dashboard/overview.php:273
 msgid "Change plan"
 msgstr "تغيير الاشتراك"
 
-#: template-parts/dashboard/overview.php:264
+#: template-parts/dashboard/overview.php:279
 msgid "Quick actions"
 msgstr "إجراءات سريعة"
 
-#: template-parts/dashboard/overview.php:266
+#: template-parts/dashboard/overview.php:281
 msgid "Sell new steel"
 msgstr "بيع فولاذ جديد"
 
-#: template-parts/dashboard/overview.php:267
+#: template-parts/dashboard/overview.php:282
 msgid "Sell offcuts or surplus"
 msgstr "بيع البقايا أو الفائض"
 
-#: template-parts/dashboard/overview.php:268
+#: template-parts/dashboard/overview.php:283
 msgid "Sell a building"
 msgstr "بيع مبنى"
 
-#: template-parts/dashboard/overview.php:269
+#: template-parts/dashboard/overview.php:284
 msgid "Complete the company profile"
 msgstr "استكمال ملف المؤسسة"
 
@@ -9851,10 +9881,6 @@ msgstr "تم استلام الدفع"
 #: template-parts/dashboard/studies.php:144
 msgid "To pay"
 msgstr "للدفع"
-
-#: template-parts/dashboard/studies.php:144
-msgid "Later"
-msgstr "لاحقا"
 
 #: template-parts/dashboard/studies.php:160
 msgid "Your study is delivered"

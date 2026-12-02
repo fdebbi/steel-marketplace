@@ -78,6 +78,21 @@ foreach ( array( 'products', 'buildings', 'reuse' ) as $m ) {
 }
 ?>
 <div class="smo" data-smo data-period="<?php echo esc_attr( $period ); ?>">
+	<?php if ( ! empty( $account['photo_reminder'] ) ) : ?>
+		<section class="smo-photo" aria-labelledby="smo-photo-title">
+			<img class="smo-photo__img" src="<?php echo esc_url( (string) $account['company']['logo'] ); ?>" alt="" width="56" height="56">
+			<div class="smo-photo__body">
+				<h2 class="smo-photo__title" id="smo-photo-title"><?php echo esc_html( 'company' === ( $account['class'] ?? '' ) ? __( 'Add your logo', 'sm-marketplace' ) : __( 'Add your photo', 'sm-marketplace' ) ); ?></h2>
+				<p><?php echo esc_html( 'company' === ( $account['class'] ?? '' ) ? __( 'Your profile shows the ReuSteel image. Your logo inspires confidence in customers.', 'sm-marketplace' ) : __( 'Your profile shows the ReuSteel image. A real photo or your logo inspires confidence in customers.', 'sm-marketplace' ) ); ?></p>
+				<div class="smo-photo__actions">
+					<a class="sm-btn sm-btn--accent sm-btn--sm" href="<?php echo esc_url( sm_page_url( 'account', array( 'view' => 'company' ) ) ); ?>"><?php sm_icon( 'camera' ); ?><?php echo esc_html( 'company' === ( $account['class'] ?? '' ) ? __( 'Add my logo', 'sm-marketplace' ) : __( 'Add my photo', 'sm-marketplace' ) ); ?></a>
+					<?php sm_theme_form_open( 'photo_later', array( 'class' => 'smo-photo__later' ) ); ?>
+						<button type="submit" class="sm-link-btn"><?php esc_html_e( 'Later', 'sm-marketplace' ); ?></button>
+					</form>
+				</div>
+			</div>
+		</section>
+	<?php endif; ?>
 	<section class="smo-hero">
 		<div>
 			<h2 class="smo-hero__title">

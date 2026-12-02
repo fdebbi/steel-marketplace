@@ -5,6 +5,15 @@
 .smo .sm-panel { margin: 0; }
 
 /* Greeting and period */
+/* 0.67.0: « Add your photo » while the default image is shown. */
+.smo-photo { display: flex; gap: var(--sm-s3); align-items: center; margin-block-end: var(--sm-s4); padding: var(--sm-s3) var(--sm-s4); border: 1px solid var(--sm-accent); border-radius: var(--sm-radius-lg); background: color-mix(in srgb, var(--sm-accent) 9%, var(--sm-surface)); }
+.smo-photo__img { inline-size: 56px; block-size: 56px; flex: none; border-radius: var(--sm-radius); object-fit: cover; }
+.smo-photo__body { flex: 1; min-inline-size: 0; }
+.smo-photo__title { margin: 0; font-size: var(--sm-fs-md); }
+.smo-photo__body p { margin: 2px 0 0; color: var(--sm-muted); font-size: var(--sm-fs-sm); }
+.smo-photo__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sm-s2) var(--sm-s4); margin-block-start: var(--sm-s2); }
+.smo-photo__later { display: inline; margin: 0; }
+.smo-photo__later button { padding: 0; border: 0; background: none; color: var(--sm-muted); font: inherit; font-size: var(--sm-fs-sm); text-decoration: underline; cursor: pointer; }
 .smo-hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sm-s3); padding: var(--sm-s5); border-radius: var(--sm-radius-lg); color: var(--sm-on-dark); background: radial-gradient(120% 140% at 85% 0%, color-mix(in srgb, var(--sm-accent) 22%, var(--sm-primary)) 0%, var(--sm-primary) 55%); }
 .smo-hero__title { margin: 0 0 4px; font-family: var(--sm-font-display); font-size: clamp(1.3rem, 1rem + 1.2vw, 1.7rem); line-height: 1.2; color: inherit; }
 .smo-hero__sub { margin: 0; color: var(--sm-on-dark-muted); font-size: var(--sm-fs-sm); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
