@@ -272,3 +272,6 @@ T.update({  # 0.7.0 — SM → Accounts
 P.update({
 ("%d month", "%d months"): (["%d mois", "%d mois"], ["%d شهر", "شهر واحد", "شهران", "%d أشهر", "%d شهرًا", "%d شهر"]),
 })
+T.update({  # 0.8.0
+'Custom cover photo': ('Photo de couverture personnalisée', 'صورة غلاف خاصة'),
+})

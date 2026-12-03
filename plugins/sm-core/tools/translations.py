@@ -664,3 +664,17 @@ T.update({  # 0.15.0 — SM → Accounts, message of the platform team
 P.update({
 ("All the members of the account (%d)", "All the members of the account (%d)"): (["Tous les membres du compte (%d)", "Tous les membres du compte (%d)"], ["جميع أعضاء الحساب (%d)", "جميع أعضاء الحساب (%d)", "جميع أعضاء الحساب (%d)", "جميع أعضاء الحساب (%d)", "جميع أعضاء الحساب (%d)", "جميع أعضاء الحساب (%d)"]),
 })
+T.update({  # 0.16.0 — cover photo
+'The cover photo is available with a paid plan.': ('La photo de couverture est disponible avec une formule payante.', 'صورة الغلاف متاحة مع صيغة مدفوعة.'),
+'Default cover': ('Couverture par défaut', 'الغلاف الافتراضي'),
+'At the top of the public page of an account without its own cover (free plan, or paid plan without a photo). Wide image, 1600 × 400 pixels at least. Like the profile image, it is not saved in the accounts.': ('En haut de la page publique d’un compte sans couverture personnalisée (formule gratuite, ou formule payante sans photo). Image large, 1600 × 400 pixels au moins. Comme pour l’image de profil, elle n’est pas enregistrée dans les comptes.', 'في أعلى الصفحة العامة لحساب بدون غلاف خاص (صيغة مجانية، أو صيغة مدفوعة بدون صورة). صورة عريضة، 1600 × 400 بكسل على الأقل. مثل صورة الملف، لا تُحفظ في الحسابات.'),
+'Pages of the professionals.': ('Pages des professionnels.', 'صفحات المهنيين.'),
+'Pages of the companies.': ('Pages des entreprises.', 'صفحات المؤسسات.'),
+'Cover photo': ('Photo de couverture', 'صورة الغلاف'),
+'Not shown: the plan of the account does not include a cover. The photo is kept and comes back with a plan that includes it.': ('Non affichée : la formule du compte n’inclut pas de couverture. La photo est gardée et revient avec une formule qui l’inclut.', 'غير معروضة: صيغة الحساب لا تشمل الغلاف. الصورة محفوظة وتعود مع صيغة تشملها.'),
+'Remove this cover? The photo is deleted and the page shows the ReuSteel cover. You can then tell the member why.': ('Retirer cette couverture ? La photo est supprimée et la page affiche la couverture ReuSteel. Vous pourrez ensuite expliquer pourquoi au membre.', 'إزالة هذا الغلاف؟ تُحذف الصورة وتعرض الصفحة غلاف ReuSteel. يمكنك بعدها إخبار العضو بالسبب.'),
+'Remove the cover': ('Retirer la couverture', 'إزالة الغلاف'),
+'Cover removed. You can tell the member why.': ('Couverture retirée. Vous pouvez expliquer pourquoi au membre.', 'أُزيل الغلاف. يمكنك إخبار العضو بالسبب.'),
+'Your cover photo was removed': ('Votre photo de couverture a été retirée', 'أُزيلت صورة غلافك'),
+'Cover photo removed by the platform team': ('Photo de couverture retirée par l’équipe', 'أزال الفريق صورة الغلاف'),
+})

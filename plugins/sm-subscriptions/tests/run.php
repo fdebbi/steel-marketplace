@@ -237,6 +237,14 @@ smsub_assert( ! in_array( 'sub.changed', $types_after, true ) && ! in_array( 'su
 smsub_assert( 3 === (int) $GLOBALS['wpdb']->get_var( $GLOBALS['wpdb']->prepare( "SELECT COUNT(*) FROM {$GLOBALS['wpdb']->prefix}sm_products WHERE company_id = %d AND status = 'paused'", $c_ch ) ), 'listings beyond the free plan paused (nothing deleted)' );
 smsub_assert( has_action( 'sm_subscription_ended', array( SM\Subscriptions\Notifications::class, 'on_ended' ) ), 'automatic « Your plan has ended » back for the other cases' );
 
+echo "\n8. Cover photo by plan (0.8.0)\n";
+list( , $c_cv ) = smsub_account( 'cover', 'professional', array( 'trade_welder' ) );
+smsub_assert( ! apply_filters( 'sm_cover_allowed', true, Companies::get( $c_cv ) ), 'free plan: no custom cover' );
+Subscriptions::activate( $c_cv, 'artisan_pro', 1 );
+smsub_assert( apply_filters( 'sm_cover_allowed', true, Companies::get( $c_cv ) ), 'Artisan Pro: custom cover' );
+smsub_assert( 1 === Plans::all()['company']['pro']['cover'] && 1 === Plans::all()['company']['business']['cover'] && 0 === Plans::all()['company']['free']['cover'], 'ticked for the paid plans by default' );
+smsub_assert( isset( Plans::limit_labels()['cover'] ), 'line « Custom cover photo » in the plans' );
+
 smsub_cleanup();
 null === $settings_before ? delete_option( Settings::OPTION ) : update_option( Settings::OPTION, $settings_before, false );
 $t = $GLOBALS['smsub_t'];

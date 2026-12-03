@@ -80,7 +80,12 @@ $shares  = array(
 	'telegram' => array( 'Telegram', 'https://t.me/share/url?url=' . rawurlencode( $url ) . '&text=' . rawurlencode( $name ) ),
 );
 ?>
-<section class="smc-head">
+<?php
+// 0.69.0: cover of the page — the member's photo (plans that include it) or the ReuSteel cover of the class.
+$cover     = (string) ( $company['cover'] ?? '' );
+$cover_pos = array( 'top' => 'center top', 'bottom' => 'center bottom' )[ (string) ( $company['cover_pos'] ?? '' ) ] ?? 'center';
+?>
+<section class="smc-head<?php echo '' !== $cover ? ' smc-head--cover' : ''; ?>"<?php echo '' !== $cover ? ' style="' . esc_attr( '--smc-cover:url("' . esc_url( $cover ) . '");--smc-cover-pos:' . $cover_pos ) . '"' : ''; ?>>
 	<div class="sm-container">
 		<?php sm_breadcrumb( array( array( __( 'Company directory', 'sm-marketplace' ), sm_page_url( 'companies' ) ), array( $name, '' ) ) ); ?>
 		<div class="smc-head__row">

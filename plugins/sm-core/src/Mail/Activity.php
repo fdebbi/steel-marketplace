@@ -211,6 +211,7 @@ final class Activity {
 				'admin.wilayas_updated'          => __( 'Wilayas changed', 'sm-core' ),
 				'admin.mail_updated'             => __( 'E-mail settings changed', 'sm-core' ),
 				'admin.mail_template'            => __( 'E-mail template changed', 'sm-core' ),
+				'admin.cover_removed'            => __( 'Cover photo removed by the platform team', 'sm-core' ),
 			)
 		);
 	}

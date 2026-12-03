@@ -639,3 +639,11 @@ Validé sur la maquette 0.37.
 - La formule se change sur la fiche du compte, pas dans la liste (éviter un changement par erreur). Pas de prix spécial par membre. « Prévenir le membre » coché par défaut.
 - Message au membre : au nom de « L'équipe ReuSteel », sur le site et par e-mail seulement (pas WhatsApp pour l'instant, pas de réponse dans le site : le membre répond à l'e-mail). Nom et e-mail de l'administrateur jamais montrés.
 - sm-core 0.15.0, sm-subscriptions 0.7.0.
+
+## Photo de couverture (2026-12-03)
+
+- Validé : photo de couverture personnalisée réservée aux formules qui l'incluent (case dans les formules, cochée pour toutes les formules payantes) ; couverture par défaut par type (entreprises, professionnels) réglée par l'admin, comme l'image de profil.
+- Fin de formule : la photo est gardée mais cachée (couverture par défaut), elle revient au réabonnement. Comptes gratuits : zone verrouillée « Disponible avec une formule payante ».
+- Seulement en haut de la page publique (pas dans les cartes de l'annuaire et de l'accueil, ni dans l'aperçu de partage) ; pas pour les ingénieurs partenaires ni les clients.
+- Pas de coordonnées sur la photo ; l'admin peut la retirer (fichier supprimé) et prévenir le membre.
+- sm-core 0.16.0 (base v9), sm-subscriptions 0.8.0, thème 0.69.0.

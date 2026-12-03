@@ -32,6 +32,7 @@ final class Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_post_sm_admin_company', array( __CLASS__, 'save_company' ) );
 		add_action( 'admin_post_sm_admin_message', array( __CLASS__, 'send_message' ) ); // 0.15.0
+		add_action( 'admin_post_sm_admin_cover_remove', array( __CLASS__, 'remove_cover' ) ); // 0.16.0
 		add_action( 'admin_post_sm_admin_decide', array( __CLASS__, 'save_decision' ) );
 		add_action( 'admin_post_sm_admin_rights', array( __CLASS__, 'save_rights' ) );
 		add_action( 'admin_post_sm_admin_settings', array( __CLASS__, 'save_settings' ) );
@@ -285,6 +286,7 @@ final class Admin {
 
 		/** Sections of other extensions (SM Subscriptions: plan of the account). */
 		do_action( 'sm_admin_company_sections', $c );
+		self::cover_box( $c );
 		self::message_box( $c );
 
 		if ( $req ) {
@@ -297,6 +299,39 @@ final class Admin {
 		echo '</div>';
 	}
 
+	/** Cover photo of the member (0.16.0): seen here, removed when it breaks the rules. */
+	private static function cover_box( $c ) {
+		$id = (int) ( $c->cover_id ?? 0 );
+		if ( ! $id || ! Companies::is_public_class( $c->account_class ) ) {
+			return;
+		}
+		$url = (string) wp_get_attachment_image_url( $id, 'large' );
+		echo '<h2 id="sm-cover">' . esc_html__( 'Cover photo', 'sm-core' ) . '</h2><div class="sm-box">';
+		if ( $url ) {
+			echo '<p><img src="' . esc_url( $url ) . '" alt="" style="width:100%;max-width:720px;aspect-ratio:4/1;object-fit:cover;border-radius:8px;border:1px solid #dcdcde"></p>';
+		}
+		if ( ! Companies::cover_allowed( $c ) ) {
+			echo '<p class="description">' . esc_html__( 'Not shown: the plan of the account does not include a cover. The photo is kept and comes back with a plan that includes it.', 'sm-core' ) . '</p>';
+		}
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'sm_admin_cover_remove_' . $c->id );
+		echo '<input type="hidden" name="action" value="sm_admin_cover_remove"><input type="hidden" name="company" value="' . (int) $c->id . '">';
+		echo '<button class="button button-link-delete" data-sm-confirm="' . esc_attr__( 'Remove this cover? The photo is deleted and the page shows the ReuSteel cover. You can then tell the member why.', 'sm-core' ) . '">' . esc_html__( 'Remove the cover', 'sm-core' ) . '</button></form></div>';
+	}
+
+	public static function remove_cover() {
+		$id = isset( $_POST['company'] ) ? absint( $_POST['company'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
+		check_admin_referer( 'sm_admin_cover_remove_' . $id );
+		if ( ! current_user_can( 'sm_moderate' ) ) {
+			wp_die( '', 403 );
+		}
+		if ( Companies::remove_cover( $id ) ) {
+			AuditLog::add( 'admin.cover_removed', 'company', $id, array(), null, $id );
+		}
+		wp_safe_redirect( add_query_arg( array( 'page' => 'sm-companies', 'company' => $id, 'sm_msg' => 'cover' ), admin_url( 'admin.php' ) ) . '#sm-message' );
+		exit;
+	}
+
 	/** « Send a message to the member » (0.15.0): on the site and by e-mail, signed by the platform team. */
 	private static function message_box( $c ) {
 		$all   = Companies::member_ids( $c->id );
@@ -305,6 +340,11 @@ final class Admin {
 		if ( ! $all ) {
 			echo '<p class="description">' . esc_html__( 'This account has no member to write to.', 'sm-core' ) . '</p>';
 			return;
+		}
+		$subject = '';
+		if ( 'cover' === ( $_GET['sm_msg'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Cover removed. You can tell the member why.', 'sm-core' ) . '</p></div>';
+			$subject = __( 'Your cover photo was removed', 'sm-core' );
 		}
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="sm-box">';
 		wp_nonce_field( 'sm_admin_message_' . $c->id );
@@ -316,7 +356,7 @@ final class Admin {
 			echo '<option value="owner">' . esc_html__( 'The account manager only', 'sm-core' ) . '</option>';
 		}
 		echo '</select></p>';
-		echo '<p><label for="sm-msg-subject"><strong>' . esc_html__( 'Subject', 'sm-core' ) . '</strong></label><br><input id="sm-msg-subject" name="subject" class="large-text" maxlength="150" required></p>';
+		echo '<p><label for="sm-msg-subject"><strong>' . esc_html__( 'Subject', 'sm-core' ) . '</strong></label><br><input id="sm-msg-subject" name="subject" class="large-text" maxlength="150" value="' . esc_attr( $subject ) . '" required></p>';
 		echo '<p><label for="sm-msg-text"><strong>' . esc_html__( 'Message', 'sm-core' ) . '</strong></label><br><textarea id="sm-msg-text" name="message" rows="5" class="large-text" maxlength="3000" required></textarea></p>';
 		/* translators: %s: platform name. */
 		echo '<p class="description">' . esc_html( sprintf( __( 'Sent in the name of « The %s team »: your name and your e-mail are never shown. The member receives it in the notifications of the site and by e-mail. The message is kept in the recent activity of the account.', 'sm-core' ), sm_brand_name() ) ) . '</p>';
@@ -485,6 +525,20 @@ final class Admin {
 			echo '<div><button type="button" class="button" data-sm-avatar-pick data-title="' . esc_attr( $txt[0] ) . '">' . esc_html__( 'Choose an image', 'sm-core' ) . '</button> <button type="button" class="button-link" data-sm-avatar-reset' . ( $own ? '' : ' hidden' ) . '>' . esc_html__( 'Original ReuSteel image', 'sm-core' ) . '</button><p class="description">' . esc_html( $txt[1] ) . '</p></div>';
 			echo '</div></td></tr>';
 		}
+		// 0.16.0: default covers (top of the public page of an account without its own cover).
+		echo '<tr><th colspan="2"><h2 style="margin:0">' . esc_html__( 'Default cover', 'sm-core' ) . '</h2><p class="description" style="font-weight:400">' . esc_html__( 'At the top of the public page of an account without its own cover (free plan, or paid plan without a photo). Wide image, 1600 × 400 pixels at least. Like the profile image, it is not saved in the accounts.', 'sm-core' ) . '</p></th></tr>';
+		foreach ( array(
+			'professional' => array( __( 'Professionals', 'sm-core' ), __( 'Pages of the professionals.', 'sm-core' ) ),
+			'company'      => array( __( 'Companies', 'sm-core' ), __( 'Pages of the companies.', 'sm-core' ) ),
+		) as $class => $txt ) {
+			$id  = (int) ( $s[ 'default_cover_' . $class ] ?? 0 );
+			$own = $id ? (string) wp_get_attachment_image_url( $id, 'medium' ) : '';
+			echo '<tr><th>' . esc_html( $txt[0] ) . '</th><td><div class="sm-avatar-field" data-sm-avatar style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">';
+			echo '<input type="hidden" name="default_cover_' . esc_attr( $class ) . '" value="' . (int) $id . '">';
+			echo '<img src="' . esc_url( Companies::default_cover_url( $class ) ) . '" data-builtin="' . esc_url( SM_CORE_URL . 'assets/covers/' . Companies::DEFAULT_COVERS[ $class ] ) . '" alt="" width="320" height="80" style="border-radius:8px;border:1px solid #dcdcde;object-fit:cover">';
+			echo '<div><button type="button" class="button" data-sm-avatar-pick data-title="' . esc_attr( $txt[0] ) . '">' . esc_html__( 'Choose an image', 'sm-core' ) . '</button> <button type="button" class="button-link" data-sm-avatar-reset' . ( $own ? '' : ' hidden' ) . '>' . esc_html__( 'Original ReuSteel image', 'sm-core' ) . '</button><p class="description">' . esc_html( $txt[1] ) . '</p></div>';
+			echo '</div></td></tr>';
+		}
 		echo '<tr><th>' . esc_html__( 'Uninstall', 'sm-core' ) . '</th><td><label><input type="checkbox" name="delete_on_uninstall" value="1"' . checked( ! empty( $s['delete_on_uninstall'] ), true, false ) . '> ' . esc_html__( 'Delete all platform data (companies, enquiries, logs) when the plugin is deleted', 'sm-core' ) . '</label></td></tr>';
 		echo '</tbody></table>';
 		submit_button();
@@ -609,6 +663,10 @@ final class Admin {
 		foreach ( array_keys( Companies::DEFAULT_AVATARS ) as $class ) {
 			$id = isset( $_POST[ 'default_avatar_' . $class ] ) ? absint( $_POST[ 'default_avatar_' . $class ] ) : 0;
 			$settings[ 'default_avatar_' . $class ] = $id && wp_attachment_is_image( $id ) ? $id : 0;
+		}
+		foreach ( array_keys( Companies::DEFAULT_COVERS ) as $class ) { // 0.16.0
+			$id = isset( $_POST[ 'default_cover_' . $class ] ) ? absint( $_POST[ 'default_cover_' . $class ] ) : 0;
+			$settings[ 'default_cover_' . $class ] = $id && wp_attachment_is_image( $id ) ? $id : 0;
 		}
 		update_option( 'sm_core_settings', $settings );
 		AuditLog::add( 'admin.settings_updated', 'settings', 0, array( 'default_language' => $settings['default_language'] ) );

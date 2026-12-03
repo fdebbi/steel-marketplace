@@ -2,14 +2,14 @@
 # This file is distributed under the Proprietary.
 msgid ""
 msgstr ""
-"Project-Id-Version: SM Core 0.15.0\n"
+"Project-Id-Version: SM Core 0.16.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sm-core\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T13:55:45+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:21:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: sm-core\n"
@@ -57,98 +57,98 @@ msgid "Professional"
 msgstr ""
 
 #: src/Accounts/Companies.php:39
-#: src/Accounts/Companies.php:157
+#: src/Accounts/Companies.php:218
 msgid "Client"
 msgstr ""
 
 #: src/Accounts/Companies.php:40
-#: src/Accounts/Companies.php:158
+#: src/Accounts/Companies.php:219
 msgid "Partner engineer"
 msgstr ""
 
-#: src/Accounts/Companies.php:144
+#: src/Accounts/Companies.php:205
 msgid "Steel construction contractor"
 msgstr ""
 
-#: src/Accounts/Companies.php:145
+#: src/Accounts/Companies.php:206
 msgid "Manufacturing"
 msgstr ""
 
-#: src/Accounts/Companies.php:146
+#: src/Accounts/Companies.php:207
 msgid "Supply and distribution"
 msgstr ""
 
-#: src/Accounts/Companies.php:147
+#: src/Accounts/Companies.php:208
 msgid "Recycling and scrap"
 msgstr ""
 
-#: src/Accounts/Companies.php:148
+#: src/Accounts/Companies.php:209
 msgid "Dismantling and second-hand resale"
 msgstr ""
 
-#: src/Accounts/Companies.php:149
+#: src/Accounts/Companies.php:210
 msgid "Structural steel fabricator"
 msgstr ""
 
-#: src/Accounts/Companies.php:150
+#: src/Accounts/Companies.php:211
 msgid "Steel structure erector"
 msgstr ""
 
-#: src/Accounts/Companies.php:151
+#: src/Accounts/Companies.php:212
 msgid "Roofing and cladding installer"
 msgstr ""
 
-#: src/Accounts/Companies.php:152
+#: src/Accounts/Companies.php:213
 msgid "Welder"
 msgstr ""
 
-#: src/Accounts/Companies.php:153
+#: src/Accounts/Companies.php:214
 msgid "Boilermaker"
 msgstr ""
 
-#: src/Accounts/Companies.php:154
+#: src/Accounts/Companies.php:215
 msgid "Metalworker (locksmith)"
 msgstr ""
 
-#: src/Accounts/Companies.php:155
+#: src/Accounts/Companies.php:216
 msgid "Lifting and handling"
 msgstr ""
 
-#: src/Accounts/Companies.php:156
+#: src/Accounts/Companies.php:217
 msgid "Sandblasting and painting"
 msgstr ""
 
-#: src/Accounts/Companies.php:224
+#: src/Accounts/Companies.php:285
 #: src/Admin/Terms.php:94
 msgid "Unknown type."
 msgstr ""
 
-#: src/Accounts/Companies.php:228
+#: src/Accounts/Companies.php:289
 msgid "Choose a replacement of the same kind for the accounts that use it."
 msgstr ""
 
-#: src/Accounts/Companies.php:301
-#: src/Admin/Admin.php:273
+#: src/Accounts/Companies.php:362
+#: src/Admin/Admin.php:274
 msgid "Featured"
 msgstr ""
 
-#: src/Accounts/Companies.php:302
+#: src/Accounts/Companies.php:363
 msgid "Sponsored"
 msgstr ""
 
-#: src/Accounts/Companies.php:342
+#: src/Accounts/Companies.php:403
 msgid "Choose at least one business activity."
 msgstr ""
 
-#: src/Accounts/Companies.php:364
+#: src/Accounts/Companies.php:425
 msgid "The account could not be saved. Please try again."
 msgstr ""
 
-#: src/Accounts/Companies.php:498
+#: src/Accounts/Companies.php:559
 msgid "The map position is not valid. Place the marker again."
 msgstr ""
 
-#: src/Accounts/Companies.php:504
+#: src/Accounts/Companies.php:565
 msgid "The map position must be in Algeria."
 msgstr ""
 
@@ -186,25 +186,29 @@ msgstr ""
 msgid "Choose at least one trade."
 msgstr ""
 
-#: src/Accounts/CompanyForms.php:115
+#: src/Accounts/CompanyForms.php:77
+msgid "The cover photo is available with a paid plan."
+msgstr ""
+
+#: src/Accounts/CompanyForms.php:142
 msgid "Company profile saved."
 msgstr ""
 
-#: src/Accounts/CompanyForms.php:126
+#: src/Accounts/CompanyForms.php:153
 #: src/Accounts/Registration.php:163
 msgid "Enter your full name."
 msgstr ""
 
-#: src/Accounts/CompanyForms.php:140
+#: src/Accounts/CompanyForms.php:167
 msgid "Your current password is not correct."
 msgstr ""
 
-#: src/Accounts/CompanyForms.php:142
+#: src/Accounts/CompanyForms.php:169
 #: src/Accounts/Registration.php:192
 msgid "The password must have at least 10 characters."
 msgstr ""
 
-#: src/Accounts/CompanyForms.php:162
+#: src/Accounts/CompanyForms.php:189
 msgid "Settings saved."
 msgstr ""
 
@@ -338,50 +342,50 @@ msgstr ""
 msgid "Your %s account does not give a confirmed e-mail address. Create your account with your e-mail."
 msgstr ""
 
-#: src/Admin/Admin.php:51
+#: src/Admin/Admin.php:52
 msgid "Overview"
 msgstr ""
 
-#: src/Admin/Admin.php:52
-#: src/Admin/Admin.php:174
-#: src/Admin/Admin.php:229
+#: src/Admin/Admin.php:53
+#: src/Admin/Admin.php:175
+#: src/Admin/Admin.php:230
 #: src/Mail/Events.php:45
 msgid "Accounts"
 msgstr ""
 
-#: src/Admin/Admin.php:53
+#: src/Admin/Admin.php:54
 msgid "Verifications"
 msgstr ""
 
-#: src/Admin/Admin.php:54
+#: src/Admin/Admin.php:55
 #: src/Admin/Terms.php:138
 msgid "Types and categories"
 msgstr ""
 
-#: src/Admin/Admin.php:55
+#: src/Admin/Admin.php:56
 msgid "Rights"
 msgstr ""
 
-#: src/Admin/Admin.php:56
-#: src/Admin/Admin.php:428
+#: src/Admin/Admin.php:57
+#: src/Admin/Admin.php:468
 msgid "Wilayas"
 msgstr ""
 
-#: src/Admin/Admin.php:57
-#: src/Admin/Admin.php:447
+#: src/Admin/Admin.php:58
+#: src/Admin/Admin.php:487
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Admin.php:58
+#: src/Admin/Admin.php:59
 #: src/Admin/MailAdmin.php:639
 msgid "Activity journal"
 msgstr ""
 
-#: src/Admin/Admin.php:72
+#: src/Admin/Admin.php:73
 msgid "Message sent."
 msgstr ""
 
-#: src/Admin/Admin.php:76
+#: src/Admin/Admin.php:77
 #: src/Admin/LegalAdmin.php:67
 #: src/Admin/MailAdmin.php:74
 #: src/Admin/Terms.php:237
@@ -389,246 +393,272 @@ msgstr ""
 msgid "Saved."
 msgstr ""
 
-#: src/Admin/Admin.php:92
+#: src/Admin/Admin.php:93
 msgid "0 — E-mail only"
 msgstr ""
 
-#: src/Admin/Admin.php:93
+#: src/Admin/Admin.php:94
 msgid "1 — Contact verified"
 msgstr ""
 
-#: src/Admin/Admin.php:94
+#: src/Admin/Admin.php:95
 msgid "2 — Verified business"
 msgstr ""
 
-#: src/Admin/Admin.php:95
+#: src/Admin/Admin.php:96
 msgid "3 — Verified engineer"
 msgstr ""
 
-#: src/Admin/Admin.php:112
+#: src/Admin/Admin.php:113
 msgid "Verified (level 2+)"
 msgstr ""
 
-#: src/Admin/Admin.php:113
-#: src/Admin/Admin.php:370
+#: src/Admin/Admin.php:114
+#: src/Admin/Admin.php:410
 msgid "Verifications to review"
 msgstr ""
 
-#: src/Admin/Admin.php:114
+#: src/Admin/Admin.php:115
 msgid "Enquiries (30 days)"
 msgstr ""
 
-#: src/Admin/Admin.php:117
+#: src/Admin/Admin.php:118
 msgid "No SMS gateway is configured: verification codes are sent by e-mail. Make sure the site can send e-mails (Hostinger: create the mailbox and set up SMTP)."
 msgstr ""
 
-#: src/Admin/Admin.php:119
+#: src/Admin/Admin.php:120
 msgid "Modules"
 msgstr ""
 
-#: src/Admin/Admin.php:129
-#: src/Admin/Admin.php:477
+#: src/Admin/Admin.php:130
+#: src/Admin/Admin.php:517
+#: src/Admin/Admin.php:532
 msgid "Companies"
 msgstr ""
 
-#: src/Admin/Admin.php:130
-#: src/Admin/Admin.php:476
+#: src/Admin/Admin.php:131
+#: src/Admin/Admin.php:516
+#: src/Admin/Admin.php:531
 msgid "Professionals"
 msgstr ""
 
-#: src/Admin/Admin.php:131
+#: src/Admin/Admin.php:132
 msgid "Partner engineers"
 msgstr ""
 
-#: src/Admin/Admin.php:132
+#: src/Admin/Admin.php:133
 msgid "Clients"
 msgstr ""
 
-#: src/Admin/Admin.php:184
+#: src/Admin/Admin.php:185
 msgid "All statuses"
 msgstr ""
 
-#: src/Admin/Admin.php:184
-#: src/Admin/Admin.php:209
-#: src/Admin/Admin.php:264
-#: src/Admin/Admin.php:433
+#: src/Admin/Admin.php:185
+#: src/Admin/Admin.php:210
+#: src/Admin/Admin.php:265
+#: src/Admin/Admin.php:473
 msgid "Active"
 msgstr ""
 
-#: src/Admin/Admin.php:184
-#: src/Admin/Admin.php:209
-#: src/Admin/Admin.php:264
+#: src/Admin/Admin.php:185
+#: src/Admin/Admin.php:210
+#: src/Admin/Admin.php:265
 msgid "Suspended"
 msgstr ""
 
-#: src/Admin/Admin.php:185
+#: src/Admin/Admin.php:186
 #: src/Admin/MailAdmin.php:349
 #: src/Admin/MailAdmin.php:651
 msgid "Filter"
 msgstr ""
 
-#: src/Admin/Admin.php:186
+#: src/Admin/Admin.php:187
 #: src/Admin/MailAdmin.php:291
 #: src/Admin/Terms.php:191
 msgid "Name"
 msgstr ""
 
-#: src/Admin/Admin.php:188
-#: src/Admin/Admin.php:265
+#: src/Admin/Admin.php:189
+#: src/Admin/Admin.php:266
 msgid "Activities"
 msgstr ""
 
-#: src/Admin/Admin.php:190
-#: src/Admin/Admin.php:234
+#: src/Admin/Admin.php:191
+#: src/Admin/Admin.php:235
 msgid "Wilaya"
 msgstr ""
 
-#: src/Admin/Admin.php:190
+#: src/Admin/Admin.php:191
 #: src/Mail/Events.php:46
 msgid "Verification"
 msgstr ""
 
 #. translators: %d: count.
-#: src/Admin/Admin.php:194
-#: src/Admin/Admin.php:264
+#: src/Admin/Admin.php:195
+#: src/Admin/Admin.php:265
 #: src/Admin/MailAdmin.php:350
 msgid "Status"
 msgstr ""
 
-#: src/Admin/Admin.php:194
+#: src/Admin/Admin.php:195
 msgid "Created"
 msgstr ""
 
-#: src/Admin/Admin.php:198
+#: src/Admin/Admin.php:199
 msgid "No account here yet."
 msgstr ""
 
-#: src/Admin/Admin.php:222
+#: src/Admin/Admin.php:223
 #: src/Rest/Api.php:160
 msgid "Company not found."
 msgstr ""
 
-#: src/Admin/Admin.php:229
+#: src/Admin/Admin.php:230
 msgid "View public page"
 msgstr ""
 
-#: src/Admin/Admin.php:233
+#: src/Admin/Admin.php:234
 #: src/Admin/MailAdmin.php:657
 #: src/Admin/MailAdmin.php:690
 msgid "Type"
 msgstr ""
 
-#: src/Admin/Admin.php:233
+#: src/Admin/Admin.php:234
 msgid "fixed at registration"
 msgstr ""
 
-#: src/Admin/Admin.php:235
+#: src/Admin/Admin.php:236
 #: src/Admin/MailAdmin.php:292
 msgid "Phone"
 msgstr ""
 
-#: src/Admin/Admin.php:236
+#: src/Admin/Admin.php:237
 #: src/Admin/MailAdmin.php:214
 #: src/Admin/MailAdmin.php:293
 #: src/Admin/MailAdmin.php:690
 msgid "E-mail"
 msgstr ""
 
-#: src/Admin/Admin.php:244
+#: src/Admin/Admin.php:245
 msgid "Members"
 msgstr ""
 
-#: src/Admin/Admin.php:253
+#: src/Admin/Admin.php:254
 msgid "Moderation"
 msgstr ""
 
-#: src/Admin/Admin.php:256
+#: src/Admin/Admin.php:257
 msgid "Verification level"
 msgstr ""
 
-#: src/Admin/Admin.php:272
+#: src/Admin/Admin.php:273
 msgid "Featured on the home page"
 msgstr ""
 
-#: src/Admin/Admin.php:274
+#: src/Admin/Admin.php:275
 msgid "Label"
 msgstr ""
 
-#: src/Admin/Admin.php:278
+#: src/Admin/Admin.php:279
 msgid "Until"
 msgstr ""
 
-#: src/Admin/Admin.php:279
+#: src/Admin/Admin.php:280
 msgid "Priority"
 msgstr ""
 
-#: src/Admin/Admin.php:280
+#: src/Admin/Admin.php:281
 msgid "Shown first on the home page and in the directory until the end date (1 = first). Later, a subscription that includes it will set this automatically. Without any featured account, the home page shows the latest verified accounts with a logo."
 msgstr ""
 
-#: src/Admin/Admin.php:283
+#: src/Admin/Admin.php:284
 #: src/Admin/Terms.php:184
 msgid "Save"
 msgstr ""
 
-#: src/Admin/Admin.php:291
+#: src/Admin/Admin.php:293
 msgid "Latest verification request"
 msgstr ""
 
-#: src/Admin/Admin.php:294
+#: src/Admin/Admin.php:296
 msgid "Recent activity"
 msgstr ""
 
-#: src/Admin/Admin.php:296
+#: src/Admin/Admin.php:298
 msgid "Full activity of this company"
 msgstr ""
 
-#: src/Admin/Admin.php:304
+#: src/Admin/Admin.php:309
+msgid "Cover photo"
+msgstr ""
+
+#: src/Admin/Admin.php:314
+msgid "Not shown: the plan of the account does not include a cover. The photo is kept and comes back with a plan that includes it."
+msgstr ""
+
+#: src/Admin/Admin.php:319
+msgid "Remove this cover? The photo is deleted and the page shows the ReuSteel cover. You can then tell the member why."
+msgstr ""
+
+#: src/Admin/Admin.php:319
+msgid "Remove the cover"
+msgstr ""
+
+#: src/Admin/Admin.php:339
 msgid "Send a message to the member"
 msgstr ""
 
-#: src/Admin/Admin.php:306
+#: src/Admin/Admin.php:341
 msgid "This account has no member to write to."
 msgstr ""
 
+#: src/Admin/Admin.php:346
+msgid "Cover removed. You can tell the member why."
+msgstr ""
+
+#: src/Admin/Admin.php:347
+msgid "Your cover photo was removed"
+msgstr ""
+
 #. translators: %d: count.
-#: src/Admin/Admin.php:312
+#: src/Admin/Admin.php:352
 #: src/Admin/MailAdmin.php:350
 #: src/Admin/MailAdmin.php:384
 msgid "Recipient"
 msgstr ""
 
 #. translators: %d: number of members.
-#: src/Admin/Admin.php:314
+#: src/Admin/Admin.php:354
 msgid "All the members of the account (%d)"
 msgid_plural "All the members of the account (%d)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Admin.php:316
+#: src/Admin/Admin.php:356
 msgid "The account manager only"
 msgstr ""
 
 #. translators: %d: count.
-#: src/Admin/Admin.php:319
+#: src/Admin/Admin.php:359
 #: src/Admin/MailAdmin.php:350
 #: src/Admin/MailAdmin.php:384
 #: src/Admin/MailAdmin.php:441
 msgid "Subject"
 msgstr ""
 
-#: src/Admin/Admin.php:320
+#: src/Admin/Admin.php:360
 #: src/Admin/MailAdmin.php:442
 #: src/Admin/WhatsAppAdmin.php:94
 msgid "Message"
 msgstr ""
 
 #. translators: %s: platform name.
-#: src/Admin/Admin.php:322
+#: src/Admin/Admin.php:362
 msgid "Sent in the name of « The %s team »: your name and your e-mail are never shown. The member receives it in the notifications of the site and by e-mail. The message is kept in the recent activity of the account."
 msgstr ""
 
-#: src/Admin/Admin.php:323
+#: src/Admin/Admin.php:363
 #: src/Admin/MailAdmin.php:188
 #: src/Admin/MailAdmin.php:222
 #: src/Admin/WhatsAppAdmin.php:94
@@ -636,154 +666,172 @@ msgstr ""
 msgid "Send"
 msgstr ""
 
-#: src/Admin/Admin.php:338
+#: src/Admin/Admin.php:378
 msgid "Write a subject and a message."
 msgstr ""
 
 #. translators: 1: date, 2: status.
-#: src/Admin/Admin.php:349
+#: src/Admin/Admin.php:389
 msgid "Submitted %1$s — status: %2$s"
 msgstr ""
 
-#: src/Admin/Admin.php:361
+#: src/Admin/Admin.php:401
 msgid "Reason (sent to the company if rejected)"
 msgstr ""
 
-#: src/Admin/Admin.php:362
+#: src/Admin/Admin.php:402
 msgid "Approve"
 msgstr ""
 
-#: src/Admin/Admin.php:362
+#: src/Admin/Admin.php:402
 msgid "Reject"
 msgstr ""
 
-#: src/Admin/Admin.php:374
+#: src/Admin/Admin.php:414
 msgid "Nothing to review."
 msgstr ""
 
-#: src/Admin/Admin.php:393
+#: src/Admin/Admin.php:433
 msgid "Rights by activity"
 msgstr ""
 
-#: src/Admin/Admin.php:395
+#: src/Admin/Admin.php:435
 msgid "A company gets a right when at least one of its activities has it, its verification level is high enough, and its plan allows it."
 msgstr ""
 
-#: src/Admin/Admin.php:396
+#: src/Admin/Admin.php:436
 msgid "Partner engineer accounts can never receive trading rights (buy, listings, quotations, services, mission requests). This rule is enforced in code and cannot be changed here."
 msgstr ""
 
-#: src/Admin/Admin.php:399
+#: src/Admin/Admin.php:439
 msgid "Right"
 msgstr ""
 
-#: src/Admin/Admin.php:404
+#: src/Admin/Admin.php:444
 msgid "Minimum level"
 msgstr ""
 
-#: src/Admin/Admin.php:409
+#: src/Admin/Admin.php:449
 msgid "Locked"
 msgstr ""
 
-#: src/Admin/Admin.php:418
+#: src/Admin/Admin.php:458
 msgid "Save rights"
 msgstr ""
 
-#: src/Admin/Admin.php:419
+#: src/Admin/Admin.php:459
 msgid "Restore the default rights"
 msgstr ""
 
-#: src/Admin/Admin.php:430
+#: src/Admin/Admin.php:470
 msgid "Official list (69 wilayas: loi n° 26-06 of 4 April 2026 and décret présidentiel n° 26-206 of 25 May 2026, effective 1 January 2027). Correct a spelling or hide a wilaya here."
 msgstr ""
 
-#: src/Admin/Admin.php:433
+#: src/Admin/Admin.php:473
 msgid "Code"
 msgstr ""
 
-#: src/Admin/Admin.php:433
+#: src/Admin/Admin.php:473
 msgid "French"
 msgstr ""
 
-#: src/Admin/Admin.php:433
+#: src/Admin/Admin.php:473
 msgid "Arabic"
 msgstr ""
 
-#: src/Admin/Admin.php:459
+#: src/Admin/Admin.php:499
 msgid "Default language"
 msgstr ""
 
-#: src/Admin/Admin.php:463
+#: src/Admin/Admin.php:503
 msgid "Pages in the default language have no prefix; the other language uses /ar/ (or its code)."
 msgstr ""
 
-#: src/Admin/Admin.php:464
+#: src/Admin/Admin.php:504
 msgid "Verification code channel"
 msgstr ""
 
-#: src/Admin/Admin.php:464
+#: src/Admin/Admin.php:504
 msgid "SMS"
 msgstr ""
 
-#: src/Admin/Admin.php:464
+#: src/Admin/Admin.php:504
 msgid "WhatsApp (Algerian mobiles), otherwise e-mail"
 msgstr ""
 
-#: src/Admin/Admin.php:464
+#: src/Admin/Admin.php:504
 msgid "E-mail (no SMS gateway configured)"
 msgstr ""
 
-#: src/Admin/Admin.php:464
+#: src/Admin/Admin.php:504
 msgid "An SMS gateway is added by a connector plugin through the sm_sms_provider filter."
 msgstr ""
 
-#: src/Admin/Admin.php:466
+#: src/Admin/Admin.php:506
 msgid "Failed sign-ins before a 15-minute lock"
 msgstr ""
 
-#: src/Admin/Admin.php:467
+#: src/Admin/Admin.php:507
 msgid "Sign-ups per hour from one connection"
 msgstr ""
 
-#: src/Admin/Admin.php:468
+#: src/Admin/Admin.php:508
 msgid "Enquiries per hour per account"
 msgstr ""
 
-#: src/Admin/Admin.php:474
+#: src/Admin/Admin.php:514
 msgid "Default profile image"
 msgstr ""
 
-#: src/Admin/Admin.php:474
+#: src/Admin/Admin.php:514
 msgid "Shown for an account without a photo or a logo. It is not saved in the accounts: a change applies to all of them at once. Square image, 400 × 400 pixels at least."
 msgstr ""
 
-#: src/Admin/Admin.php:476
+#: src/Admin/Admin.php:516
 msgid "Professional accounts without a photo."
 msgstr ""
 
-#: src/Admin/Admin.php:477
+#: src/Admin/Admin.php:517
 msgid "Company accounts without a logo."
 msgstr ""
 
-#: src/Admin/Admin.php:485
+#: src/Admin/Admin.php:525
+#: src/Admin/Admin.php:539
 #: src/Admin/MailAdmin.php:274
 msgid "Choose an image"
 msgstr ""
 
-#: src/Admin/Admin.php:485
+#: src/Admin/Admin.php:525
+#: src/Admin/Admin.php:539
 msgid "Original ReuSteel image"
 msgstr ""
 
-#: src/Admin/Admin.php:488
+#: src/Admin/Admin.php:529
+msgid "Default cover"
+msgstr ""
+
+#: src/Admin/Admin.php:529
+msgid "At the top of the public page of an account without its own cover (free plan, or paid plan without a photo). Wide image, 1600 × 400 pixels at least. Like the profile image, it is not saved in the accounts."
+msgstr ""
+
+#: src/Admin/Admin.php:531
+msgid "Pages of the professionals."
+msgstr ""
+
+#: src/Admin/Admin.php:532
+msgid "Pages of the companies."
+msgstr ""
+
+#: src/Admin/Admin.php:542
 msgid "Uninstall"
 msgstr ""
 
-#: src/Admin/Admin.php:488
+#: src/Admin/Admin.php:542
 msgid "Delete all platform data (companies, enquiries, logs) when the plugin is deleted"
 msgstr ""
 
 #. translators: %d: count.
-#: src/Admin/Admin.php:513
+#: src/Admin/Admin.php:567
 #: src/Admin/MailAdmin.php:350
 #: src/Admin/MailAdmin.php:384
 #: src/Admin/MailAdmin.php:657
@@ -791,13 +839,13 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: src/Admin/Admin.php:513
+#: src/Admin/Admin.php:567
 #: src/Admin/MailAdmin.php:657
 #: src/Admin/MailAdmin.php:690
 msgid "Activity"
 msgstr ""
 
-#: src/Admin/Admin.php:513
+#: src/Admin/Admin.php:567
 #: src/Admin/MailAdmin.php:191
 msgid "User"
 msgstr ""
@@ -1890,6 +1938,10 @@ msgstr ""
 
 #: src/Mail/Activity.php:213
 msgid "E-mail template changed"
+msgstr ""
+
+#: src/Mail/Activity.php:214
+msgid "Cover photo removed by the platform team"
 msgstr ""
 
 #: src/Mail/Contact.php:37

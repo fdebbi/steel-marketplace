@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2530"/><stop offset="1" stop-color="#0B1015"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2EE08F"/><stop offset="1" stop-color="#06CE77"/></linearGradient></defs>
+<rect width="1600" height="400" fill="url(#bg)"/>
+<rect x="0" y="352" width="1600" height="48" fill="#141C24" opacity=".9"/>
+<g opacity=".9" transform="translate(-260 0)">
+
+<!-- hangars skyline -->
+<g fill="#222E3A"><path d="M760 352V250l140-70 140 70v102z"/><path d="M1020 352V230l170-85 170 85v122z"/><path d="M1330 352V270l110-55 110 55v82z"/></g>
+<g fill="none" stroke="url(#g)" stroke-width="7" stroke-linejoin="round" opacity=".9"><path d="M760 250l140-70 140 70"/><path d="M1020 230l170-85 170 85"/><path d="M1330 270l110-55 110 55"/></g>
+<g fill="none" stroke="#06CE77" stroke-opacity=".35" stroke-width="3"><path d="M1040 222h300M1080 222l45-44M1125 178v44M1125 222l65-70M1255 178v44M1255 222l-65-70M1300 222l-45-44"/><path d="M775 243h250M810 243l40-36M850 207v36M850 243l50-56M950 207v36M950 243l-50-56M990 243l-40-36"/></g>
+<g fill="#111820"><rect x="1150" y="290" width="80" height="62"/><rect x="870" y="300" width="60" height="52"/></g>
+<g fill="url(#g)" opacity=".7"><rect x="1060" y="280" width="44" height="20" rx="3"/><rect x="1276" y="280" width="44" height="20" rx="3"/><rect x="790" y="292" width="36" height="18" rx="3"/></g>
+<!-- crane -->
+<g stroke="#3A4855" stroke-width="6" fill="none"><path d="M640 352V120M640 130h-160M640 130h60M640 170l-150-40M520 130v60"/></g>
+<rect x="508" y="190" width="24" height="16" fill="#2B3743"/>
+</g>
+<g fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="1.5"><path d="M0 120h1600M0 60h1600"/></g>
+</svg>

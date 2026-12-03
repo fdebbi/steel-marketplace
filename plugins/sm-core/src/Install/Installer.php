@@ -60,6 +60,8 @@ final class Installer {
 				email varchar(190) NOT NULL DEFAULT '',
 				website varchar(190) NOT NULL DEFAULT '',
 				logo_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				cover_id bigint(20) unsigned NOT NULL DEFAULT 0,
+				cover_pos varchar(10) NOT NULL DEFAULT 'center',
 				title_fr varchar(190) NOT NULL DEFAULT '',
 				title_ar varchar(190) NOT NULL DEFAULT '',
 				about_fr text,

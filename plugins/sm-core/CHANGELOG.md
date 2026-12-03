@@ -1,5 +1,13 @@
 # Changelog — sm-core
 
+## 0.16.0 — 2026-12-03 (avec sm-subscriptions 0.8.0 et le thème 0.69.0)
+
+- **Photo de couverture** des entreprises et des professionnels (colonnes `cover_id` et `cover_pos` de `sm_companies`, base v9). `Companies::cover()` → `url`, `pos` (haut / centre / bas), `custom`, `allowed` ; filtre `sm_cover_allowed( true, $company )` (SM Subscriptions : formules qui l'incluent). Sans formule qui l'inclut, la photo du membre est gardée mais la couverture par défaut s'affiche ; elle revient avec une formule qui l'inclut.
+- **Couverture par défaut par type** dans *SM → Réglages* (sous les images de profil), dessins ReuSteel livrés dans `assets/covers/` (hangars / charpente soudée) ; `Companies::default_cover_url()`, filtre `sm_default_cover`. Jamais enregistrée dans les comptes.
+- Formulaire « Mon entreprise » : `cover[]` (JPG, PNG ou WebP, 5 Mo, enregistrée en WebP), `cover_pos`, `cover_remove` ; l'ancienne photo est supprimée quand elle est remplacée ou retirée. Refus clair si la formule ne l'inclut pas.
+- *SM → Comptes*, fiche d'un compte : bloc « Photo de couverture » et **« Retirer la couverture »** (fichier supprimé, journal `admin.cover_removed`), puis le message au membre prérempli « Votre photo de couverture a été retirée ».
+- Données du thème : `cover`, `cover_pos`, `cover_custom`, `cover_allowed`, `cover_default`, `cover_id` dans les comptes.
+
 ## 0.15.0 — 2026-12-03 (avec sm-subscriptions 0.7.0)
 
 - *SM → Entreprises* devient **SM → Comptes**, avec un onglet par type de compte : Entreprises, Professionnels, Ingénieurs partenaires, Clients (avec leur nombre). La colonne « Activités » n'apparaît que pour les entreprises et les professionnels.

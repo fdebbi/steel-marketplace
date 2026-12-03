@@ -70,7 +70,22 @@ final class CompanyForms {
 		if ( $logo['errors'] ) {
 			$errors['logo'] = $logo['errors'][0];
 		}
+		// 0.16.0: cover photo, for the plans that include it.
+		$cover = array( 'ids' => array(), 'errors' => array() );
+		if ( Companies::is_public_class( $company->account_class ) && ! empty( $_FILES['cover']['name'][0] ) ) { // phpcs:ignore WordPress.Security
+			if ( ! Companies::cover_allowed( $company ) ) {
+				$errors['cover'] = __( 'The cover photo is available with a paid plan.', 'sm-core' );
+			} else {
+				$cover = \SM\Core\Content\Media::upload( 'cover', array( 'jpg|jpeg|jpe' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp' ), 1, 5 * MB_IN_BYTES );
+				if ( $cover['errors'] ) {
+					$errors['cover'] = $cover['errors'][0];
+				}
+			}
+		}
 		if ( $errors ) {
+			foreach ( $cover['ids'] as $orphan ) {
+				wp_delete_attachment( $orphan, true );
+			}
 			Forms::back( $errors );
 		}
 
@@ -96,6 +111,15 @@ final class CompanyForms {
 		} elseif ( Forms::post( 'logo_remove' ) ) {
 			$data['logo_id'] = 0;
 		}
+		$old_cover = (int) ( $company->cover_id ?? 0 );
+		if ( Companies::cover_allowed( $company ) ) {
+			if ( $cover['ids'] ) {
+				$data['cover_id'] = $cover['ids'][0];
+			} elseif ( Forms::post( 'cover_remove' ) ) {
+				$data['cover_id'] = 0;
+			}
+			$data['cover_pos'] = Forms::post( 'cover_pos' );
+		}
 		// Professionals present their trade: title, qualifications, specialities, experience.
 		// (Partner engineers have their own profile in SM Engineering.)
 		if ( 'professional' === $company->account_class ) {
@@ -108,6 +132,9 @@ final class CompanyForms {
 			);
 		}
 		Companies::update_profile( $company->id, $data );
+		if ( $old_cover && isset( $data['cover_id'] ) && $data['cover_id'] !== $old_cover ) {
+			wp_delete_attachment( $old_cover, true ); // The previous cover is not kept.
+		}
 		if ( $activities ) {
 			Companies::set_activities( $company->id, $activities );
 		}

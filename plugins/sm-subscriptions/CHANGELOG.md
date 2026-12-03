@@ -1,5 +1,9 @@
 # Changelog — sm-subscriptions
 
+## 0.8.0 — 2026-12-03 (avec SM Core 0.16.0)
+
+- Formules : case **« Photo de couverture personnalisée »** (`cover`), cochée pour toutes les formules payantes, décochée pour les gratuites ; filtre `sm_cover_allowed` fourni à SM Core. Ligne masquée sans SM Core 0.16.0.
+
 ## 0.7.0 — 2026-12-03 (avec SM Core 0.15.0)
 
 - *SM → Comptes* : colonne **« Formule d'abonnement »** (formule en cours, date de fin, membre fondateur) et filtre par formule, pour les entreprises et les professionnels (les ingénieurs partenaires et les clients n'ont pas de formule).

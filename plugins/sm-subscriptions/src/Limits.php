@@ -31,6 +31,7 @@ final class Limits {
 		add_filter( 'sm_stock_tools', array( __CLASS__, 'stock_tools' ), 10, 2 );
 		add_filter( 'sm_insights_access', array( __CLASS__, 'report' ), 10, 2 ); // 0.5.0: Business report (sm-insights).
 		add_filter( 'sm_whatsapp_allowed', array( __CLASS__, 'whatsapp' ), 10, 2 ); // 0.6.0: WhatsApp alerts (sm-core 0.12.0).
+		add_filter( 'sm_cover_allowed', array( __CLASS__, 'cover' ), 10, 2 ); // 0.8.0: cover photo (sm-core 0.16.0).
 		add_filter( 'sm_ai_remaining', array( __CLASS__, 'ai_remaining' ), 10, 2 );
 		add_action( 'sm_ai_used', array( Credits::class, 'on_used' ), 10, 3 );
 		add_filter( 'sm_company_contacts_visible', array( __CLASS__, 'contacts' ), 10, 2 );
@@ -131,6 +132,15 @@ final class Limits {
 		$plan = Subscriptions::plan_of( $company );
 		// Reserved to the paid plans: an account without plans (private buyer) gets none.
 		return $plan['has_plans'] && ! empty( $plan['data']['whatsapp'] );
+	}
+
+	/** Cover photo (0.8.0): the plans that include it (the paid plans by default). */
+	public static function cover( $ok, $company ) {
+		if ( ! $company ) {
+			return false;
+		}
+		$plan = Subscriptions::plan_of( $company );
+		return $plan['has_plans'] && ! empty( $plan['data']['cover'] );
 	}
 
 	/** Business report (0.5.0): the plans that include it (Business by default). */

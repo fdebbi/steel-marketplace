@@ -54,6 +54,56 @@ if ( empty( $account['can_manage'] ) ) {
 				<?php if ( $logo ) : ?><?php sm_saved_files( array( 'ids' => array( (int) ( $account['company']['logo_id'] ?? 0 ) ), 'field' => 'logo[]', 'remove' => 'logo_remove' ) ); ?><?php if ( empty( $account['company']['logo_id'] ) ) : ?><label class="sm-check"><input type="checkbox" name="logo_remove" value="1"><span><?php esc_html_e( 'Remove the image', 'sm-marketplace' ); ?></span></label><?php endif; ?><?php endif; ?>
 			</div>
 		</div>
+		<?php
+		// 0.69.0: cover photo of the public page (companies and professionals; plans that include it).
+		$co = (array) $account['company'];
+		if ( in_array( $class, array( 'company', 'professional' ), true ) && '' !== (string) ( $co['cover'] ?? '' ) ) :
+			$c_default = (string) ( $co['cover_default'] ?? '' );
+			$c_pos     = (string) ( $co['cover_pos'] ?? 'center' );
+			$c_name    = sm_t( $co['name'] );
+			?>
+			<div class="sm-cover-field<?php echo empty( $co['cover_allowed'] ) ? ' is-locked' : ''; ?>" data-sm-cover data-default="<?php echo esc_url( $c_default ); ?>">
+				<div class="sm-cover-field__head">
+					<span class="sm-cover-field__title"><?php esc_html_e( 'Cover photo', 'sm-marketplace' ); ?></span>
+					<?php if ( ! empty( $co['cover_allowed'] ) && ! empty( $account['plan'] ) ) : ?>
+						<span class="sm-chip sm-chip--ok"><?php /* translators: %s: plan name. */ echo esc_html( sprintf( __( 'Included in your plan %s', 'sm-marketplace' ), $account['plan'] ) ); ?></span>
+					<?php endif; ?>
+				</div>
+				<div class="sm-cover-field__preview" data-sm-cover-preview style="<?php echo esc_attr( '--smc-cover:url("' . esc_url( (string) $co['cover'] ) . '");--smc-cover-pos:' . ( array( 'top' => 'center top', 'bottom' => 'center bottom' )[ $c_pos ] ?? 'center' ) ); ?>">
+					<?php if ( empty( $co['cover_allowed'] ) ) : ?>
+						<div class="sm-cover-field__lock">
+							<?php sm_icon( 'lock' ); ?>
+							<strong><?php esc_html_e( 'Available with a paid plan', 'sm-marketplace' ); ?></strong>
+							<span><?php esc_html_e( 'Put a photo of your workshops or of your projects at the top of your page.', 'sm-marketplace' ); ?></span>
+							<a class="sm-btn sm-btn--primary sm-btn--sm" href="<?php echo esc_url( sm_page_url( 'account', array( 'view' => 'plan' ) ) ); ?>"><?php esc_html_e( 'See the plans', 'sm-marketplace' ); ?></a>
+						</div>
+					<?php else : ?>
+						<span class="sm-cover-field__name" dir="auto"><?php echo esc_html( $c_name ); ?></span>
+					<?php endif; ?>
+				</div>
+				<?php if ( empty( $co['cover_allowed'] ) ) : ?>
+					<small class="sm-muted"><?php echo esc_html( 'company' === $class ? __( 'Today your page shows the ReuSteel cover of the companies.', 'sm-marketplace' ) : __( 'Today your page shows the ReuSteel cover of the professionals.', 'sm-marketplace' ) ); ?></small>
+				<?php else : ?>
+					<div class="sm-cover-field__tools">
+						<fieldset class="sm-seg">
+							<legend><?php esc_html_e( 'Part to keep', 'sm-marketplace' ); ?></legend>
+							<?php foreach ( array( 'top' => __( 'Top', 'sm-marketplace' ), 'center' => __( 'Centre', 'sm-marketplace' ), 'bottom' => __( 'Bottom', 'sm-marketplace' ) ) as $k => $l ) : ?>
+								<label><input type="radio" name="cover_pos" value="<?php echo esc_attr( $k ); ?>"<?php checked( $c_pos, $k ); ?> data-sm-cover-pos><span><?php echo esc_html( $l ); ?></span></label>
+							<?php endforeach; ?>
+						</fieldset>
+						<label class="sm-btn sm-btn--ghost sm-btn--sm sm-cover-field__pick">
+							<input type="file" name="cover[]" accept="image/jpeg,image/png,image/webp" data-sm-cover-input hidden>
+							<?php sm_icon( 'camera' ); ?><span><?php echo esc_html( ! empty( $co['cover_custom'] ) ? __( 'Change the photo', 'sm-marketplace' ) : __( 'Add a cover photo', 'sm-marketplace' ) ); ?></span>
+						</label>
+						<?php if ( ! empty( $co['cover_custom'] ) ) : ?>
+							<label class="sm-check"><input type="checkbox" name="cover_remove" value="1" data-sm-cover-remove><span><?php esc_html_e( 'Remove (ReuSteel cover)', 'sm-marketplace' ); ?></span></label>
+						<?php endif; ?>
+					</div>
+					<?php sm_theme_error( 'cover' ); ?>
+					<small class="sm-muted"><?php esc_html_e( 'Wide image, 1600 × 400 pixels recommended, JPG, PNG or WebP, 5 MB maximum. No phone number or e-mail on the photo: your contact details are never public.', 'sm-marketplace' ); ?></small>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
 		<div class="sm-field sm-field--row">
 			<div><label for="c-name"><?php echo esc_html( 'company' === $class ? __( 'Company or trade name', 'sm-marketplace' ) : ( $is_pro ? __( 'Name or business name', 'sm-marketplace' ) : __( 'Your name', 'sm-marketplace' ) ) ); ?></label><input id="c-name" name="name" value="<?php echo esc_attr( $old( 'name' ) ); ?>" dir="auto" required<?php sm_theme_aria( 'name' ); ?>><?php sm_theme_error( 'name' ); ?></div>
 			<div><label for="c-name-ar"><?php esc_html_e( 'Name in Arabic (optional)', 'sm-marketplace' ); ?></label><input id="c-name-ar" name="name_ar" value="<?php echo esc_attr( $old( 'name_ar' ) ); ?>" lang="ar" dir="rtl"></div>

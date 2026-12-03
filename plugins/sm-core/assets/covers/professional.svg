@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2530"/><stop offset="1" stop-color="#0B1015"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2EE08F"/><stop offset="1" stop-color="#06CE77"/></linearGradient>
+<radialGradient id="spark" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".4" stop-color="#F59E0B" stop-opacity=".6"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient></defs>
+<rect width="1600" height="400" fill="url(#bg)"/>
+<g transform="translate(-380 0)"><!-- steel frame structure -->
+<g stroke="#2B3743" stroke-width="16" fill="none"><path d="M820 400V110M1060 400V110M1300 400V110M1540 400V110M800 120h760M800 250h760"/></g>
+<g stroke="url(#g)" stroke-width="5" fill="none" opacity=".55"><path d="M820 120l240 130M1060 120l-240 130M1300 120l240 130M1540 120l-240 130"/></g>
+<!-- weld spark -->
+<circle cx="1060" cy="250" r="70" fill="url(#spark)"/>
+<g stroke="#FCD34D" stroke-width="2.5" stroke-linecap="round" opacity=".9"><path d="M1060 250l-40 60M1060 250l-10 75M1060 250l30 55M1060 250l55 30M1060 250l-62 22M1060 250l18 -50"/></g>
+</g><rect x="0" y="372" width="1600" height="28" fill="#141C24"/>
+</svg>

@@ -83,6 +83,7 @@ final class Bridge {
 		$name_ar = $c->name_ar ? $c->name_ar : $c->name;
 		$logo    = Companies::logo_url( $c, 'medium' );
 		$default = '' === $logo ? Companies::default_logo_url( $c->account_class ) : '';
+		$cover   = Companies::cover( $c );
 		return array_merge( array(
 			'id'             => (int) $c->id,
 			'slug'           => $c->slug,
@@ -95,6 +96,13 @@ final class Bridge {
 			'logo'           => '' !== $logo ? $logo : $default,
 			'logo_default'   => '' === $logo && '' !== $default,
 			'logo_id'        => (int) $c->logo_id,
+			// 0.16.0: cover of the public page (the member's photo, or the default of the class).
+			'cover'          => $cover['url'],
+			'cover_pos'      => $cover['pos'],
+			'cover_custom'   => $cover['custom'],
+			'cover_allowed'  => $cover['allowed'],
+			'cover_default'  => Companies::default_cover_url( $c->account_class ),
+			'cover_id'       => (int) ( $c->cover_id ?? 0 ),
 			'wilaya'         => $c->wilaya,
 			'verification'   => (int) $c->verification_level,
 			'featured'       => Companies::featured_label( $c ),

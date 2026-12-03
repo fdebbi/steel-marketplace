@@ -800,6 +800,33 @@ foreach ( array( $ac_a, $ac_b ) as $ac ) {
 	$wpdb->delete( sm_table( 'companies' ), array( 'id' => $ac ) );
 }
 
+sm_section( 'Cover photo (0.16.0)' );
+list( $cv_u, $cv_c ) = sm_test_company( 'cover' . wp_rand(), 'company', array( 'supplier' ) );
+$cv = Companies::cover( Companies::get( $cv_c ) );
+sm_assert( ! $cv['custom'] && false !== strpos( $cv['url'], 'assets/covers/company.svg' ), 'no photo: the ReuSteel cover of the companies' );
+sm_assert( false !== strpos( Companies::default_cover_url( 'professional' ), 'covers/professional.svg' ) && '' === Companies::default_cover_url( 'client' ), 'a cover for companies and professionals only' );
+add_filter( 'sm_cover_allowed', '__return_true', 99 ); // A plan that includes the cover.
+$cv_img = wp_insert_attachment( array( 'post_mime_type' => 'image/jpeg', 'post_title' => 'cover', 'post_status' => 'inherit' ), 'cover-test.jpg' );
+update_attached_file( $cv_img, 'cover-test.jpg' );
+Companies::update_profile( $cv_c, array( 'cover_id' => $cv_img, 'cover_pos' => 'bottom' ) );
+Companies::flush( $cv_c );
+$cv = Companies::cover( Companies::get( $cv_c ) );
+sm_assert( $cv['custom'] && 'bottom' === $cv['pos'] && false !== strpos( $cv['url'], 'cover-test.jpg' ), 'the photo of the member, part « bottom »' );
+Companies::update_profile( $cv_c, array( 'cover_pos' => 'left' ) );
+Companies::flush( $cv_c );
+sm_assert( 'bottom' === Companies::get( $cv_c )->cover_pos, 'an unknown part is refused' );
+add_filter( 'sm_cover_allowed', '__return_false', 100 );
+$cv = Companies::cover( Companies::get( $cv_c ) );
+sm_assert( ! $cv['custom'] && ! $cv['allowed'] && (int) Companies::get( $cv_c )->cover_id === $cv_img, 'plan without cover: the default is shown, the photo is kept' );
+remove_filter( 'sm_cover_allowed', '__return_false', 100 );
+sm_assert( Companies::cover( Companies::get( $cv_c ) )['custom'], 'plan with cover again: the photo comes back' );
+sm_assert( Companies::remove_cover( $cv_c ) && ! get_post( $cv_img ), 'removed: the file is deleted' );
+Companies::flush( $cv_c );
+sm_assert( 0 === (int) Companies::get( $cv_c )->cover_id && ! Companies::cover( Companies::get( $cv_c ) )['custom'], 'removed: back to the ReuSteel cover' );
+remove_filter( 'sm_cover_allowed', '__return_true', 99 );
+list( , $cv_cl ) = sm_test_company( 'covercl' . wp_rand(), 'client', array() );
+sm_assert( '' === Companies::cover( Companies::get( $cv_cl ) )['url'], 'a client has no cover' );
+
 sm_test_cleanup();
 
 $t = $GLOBALS['sm_t'];

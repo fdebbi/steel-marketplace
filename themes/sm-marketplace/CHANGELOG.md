@@ -1,5 +1,11 @@
 # Changelog — sm-marketplace
 
+## 0.69.0 — 2026-12-03 (avec SM Core 0.16.0 et SM Subscriptions 0.8.0)
+
+- Page publique d'une entreprise ou d'un professionnel : **photo de couverture** en haut (celle du membre, ou la couverture ReuSteel de son type), plus haute qu'avant, avec un voile sombre sous le logo, les badges et le nom ; partie gardée haut / centre / bas.
+- « Mon entreprise » : zone **« Photo de couverture »** sous le logo — aperçu avec le nom, « Partie à garder : Haut / Centre / Bas », « Ajouter / Changer la photo », « Retirer (couverture ReuSteel) », « Incluse dans votre formule … » ; aperçu immédiat avant d'enregistrer. Formule gratuite : zone verrouillée « Disponible avec une formule payante » et « Voir les formules ».
+- Cartes des formules : ligne « Photo de couverture personnalisée ». Nouveau fichier `assets/css/47-cover.css`.
+
 ## 0.68.0 — 2026-12-03 (avec sm-core 0.14.0, sm-products 0.25.0)
 
 - **Achat → Annonces enregistrées** (`dashboard/saved.php`) : les cartes des annonces avec ♥, filtres « Toutes / Disponibles / Plus disponibles », date d'enregistrement et « Retirer ». Une annonce vendue, expirée ou retirée reste, grisée, avec son état et « Voir des annonces semblables ». Page vide : « Aucune annonce enregistrée » et « Parcourir les annonces ».

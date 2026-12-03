@@ -1094,4 +1094,46 @@
 		} );
 	} );
 
+	/*
+	 * ---- Cover photo (0.69.0) ----------------------------------------------
+	 * Preview of the cover in « My company »: chosen photo, part to keep, removal.
+	 */
+	document.querySelectorAll( '[data-sm-cover]' ).forEach( function ( box ) {
+		var preview = box.querySelector( '[data-sm-cover-preview]' );
+		var input   = box.querySelector( '[data-sm-cover-input]' );
+		var remove  = box.querySelector( '[data-sm-cover-remove]' );
+		var shown   = preview ? preview.style.getPropertyValue( '--smc-cover' ) : '';
+		var pos     = { top: 'center top', center: 'center', bottom: 'center bottom' };
+		if ( ! preview ) {
+			return;
+		}
+		box.querySelectorAll( '[data-sm-cover-pos]' ).forEach( function ( r ) {
+			r.addEventListener( 'change', function () {
+				preview.style.setProperty( '--smc-cover-pos', pos[ r.value ] || 'center' );
+			} );
+		} );
+		if ( input ) {
+			input.addEventListener( 'change', function () {
+				var f = input.files && input.files[ 0 ];
+				if ( ! f || ! window.FileReader ) {
+					return;
+				}
+				var reader = new FileReader();
+				reader.onload = function () {
+					shown = 'url("' + reader.result + '")';
+					preview.style.setProperty( '--smc-cover', shown );
+					if ( remove ) {
+						remove.checked = false;
+					}
+				};
+				reader.readAsDataURL( f );
+			} );
+		}
+		if ( remove ) {
+			remove.addEventListener( 'change', function () {
+				preview.style.setProperty( '--smc-cover', remove.checked ? 'url("' + box.getAttribute( 'data-default' ) + '")' : shown );
+			} );
+		}
+	} );
+
 }() );

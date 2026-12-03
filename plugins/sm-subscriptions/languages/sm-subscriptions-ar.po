@@ -621,12 +621,12 @@ msgstr "لا يمكن إلغاء هذا الطلب."
 msgid "Order cancelled."
 msgstr "تم إلغاء الطلب."
 
-#: src/Limits.php:53
+#: src/Limits.php:54
 msgid "Choose a higher plan in your account (Plan) or take a listing offline."
 msgstr "اختر اشتراكا أعلى من حسابك (الاشتراك) أو اسحب إعلانا."
 
 #. translators: 1: plan name, 2: number of buildings, 3: hint.
-#: src/Limits.php:68
+#: src/Limits.php:69
 msgid "Your plan %1$s allows %2$d building online. %3$s"
 msgid_plural "Your plan %1$s allows %2$d buildings online. %3$s"
 msgstr[0] "يسمح اشتراكك %1$s بـ %2$d بناية منشورة. %3$s"
@@ -637,7 +637,7 @@ msgstr[4] "يسمح اشتراكك %1$s بـ %2$d بناية منشورة. %3$s"
 msgstr[5] "يسمح اشتراكك %1$s بـ %2$d بناية منشورة. %3$s"
 
 #. translators: 1: plan name, 2: number of listings, 3: hint.
-#: src/Limits.php:74
+#: src/Limits.php:75
 msgid "Your plan %1$s allows %2$d listing online. %3$s"
 msgid_plural "Your plan %1$s allows %2$d listings online. %3$s"
 msgstr[0] "يسمح اشتراكك %1$s بـ %2$d إعلان منشور. %3$s"
@@ -649,7 +649,7 @@ msgstr[5] "يسمح اشتراكك %1$s بـ %2$d إعلان منشور. %3$s"
 
 #. translators: 1: plan name, 2: tonnes allowed, 3: tonnes already online, 4:
 #. hint.
-#: src/Limits.php:79
+#: src/Limits.php:80
 msgid ""
 "Your plan %1$s allows %2$s t of steel online in total; you already have %3$s"
 " t online. %4$s"
@@ -658,7 +658,7 @@ msgstr ""
 "%4$s"
 
 #. translators: 1: number of pages, 2: hint.
-#: src/Limits.php:93
+#: src/Limits.php:94
 msgid "Your plan allows %1$d service page. %2$s"
 msgid_plural "Your plan allows %1$d service pages. %2$s"
 msgstr[0] "يسمح اشتراكك بـ %1$d صفحة خدمات. %2$s"
@@ -670,12 +670,12 @@ msgstr[5] "يسمح اشتراكك بـ %1$d صفحة خدمات. %2$s"
 
 #. translators: 1: number of pages, 2: hint.
 #. translators: 1: number of projects, 2: hint.
-#: src/Limits.php:93 src/Limits.php:102
+#: src/Limits.php:94 src/Limits.php:103
 msgid "Choose a higher plan in your account (Plan)."
 msgstr "اختر اشتراكا أعلى من حسابك (الاشتراك)."
 
 #. translators: 1: number of projects, 2: hint.
-#: src/Limits.php:102
+#: src/Limits.php:103
 msgid "Your plan allows %1$d completed project. %2$s"
 msgid_plural "Your plan allows %1$d completed projects. %2$s"
 msgstr[0] "يسمح اشتراكك بـ %1$d إنجاز. %2$s"
@@ -686,7 +686,7 @@ msgstr[4] "يسمح اشتراكك بـ %1$d إنجاز. %2$s"
 msgstr[5] "يسمح اشتراكك بـ %1$d إنجاز. %2$s"
 
 #. translators: 1: number of answers, 2: hint.
-#: src/Limits.php:111
+#: src/Limits.php:112
 msgid "Your plan allows %1$d answer to requests for quotation per month. %2$s"
 msgid_plural ""
 "Your plan allows %1$d answers to requests for quotation per month. %2$s"
@@ -698,18 +698,18 @@ msgstr[4] "يسمح اشتراكك بـ %1$d رد على طلبات الأسعا
 msgstr[5] "يسمح اشتراكك بـ %1$d رد على طلبات الأسعار شهريا. %2$s"
 
 #. translators: 1: number of answers, 2: hint.
-#: src/Limits.php:111
+#: src/Limits.php:112
 msgid "Choose a higher plan in your account (Plan) to answer without limit."
 msgstr "اختر اشتراكا أعلى من حسابك (الاشتراك) للرد بلا حدود."
 
-#: src/Limits.php:149
+#: src/Limits.php:159
 msgid ""
 "Upgrade your plan to benefit from the AI assistant, or buy a pack of AI "
 "credits."
 msgstr ""
 "رقِّ اشتراكك للاستفادة من مساعد الذكاء الاصطناعي، أو اشترِ باقة أرصدة."
 
-#: src/Limits.php:151
+#: src/Limits.php:161
 msgid ""
 "You used all your AI credits this month. Upgrade your plan or buy a pack of "
 "AI credits."
@@ -718,7 +718,7 @@ msgstr ""
 "أرصدة."
 
 #. translators: 1: credits of the tool, 2: credits left.
-#: src/Limits.php:155
+#: src/Limits.php:165
 msgid ""
 "This tool uses %1$s credits and you have %2$s left. Buy a pack of AI credits"
 " or upgrade your plan."
@@ -971,6 +971,10 @@ msgid "WhatsApp alerts"
 msgstr "تنبيهات WhatsApp"
 
 #: src/Plans.php:133
+msgid "Custom cover photo"
+msgstr "صورة غلاف خاصة"
+
+#: src/Plans.php:134
 msgid "Featured on the home page"
 msgstr "الإبراز في الصفحة الرئيسية"
 

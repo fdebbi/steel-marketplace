@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Cover photo (0.69.0): top of the public page of a company or a professional
+   (the member's photo with a plan that includes it, else the ReuSteel cover of
+   the class) and its field in « My company ».
+   ========================================================================== */
+
+/* Public page */
+.smc-head--cover { background: #0B1015 var(--smc-cover) var(--smc-cover-pos, center) / cover no-repeat; padding-block-end: var(--sm-s5); }
+.smc-head--cover::before { opacity: 1; background: linear-gradient(to top, rgb(11 16 21 / .92) 0%, rgb(11 16 21 / .55) 45%, rgb(11 16 21 / .15) 100%); }
+.smc-head--cover .sm-container { display: flex; flex-direction: column; min-block-size: 300px; }
+.smc-head--cover .smc-head__row { margin-block-start: auto; padding-block-start: var(--sm-s6); }
+.smc-head--cover .smc-head__meta { color: rgb(255 255 255 / .85); }
+@media (max-width: 599px) {
+	.smc-head--cover .sm-container { min-block-size: 250px; }
+}
+
+/* Field in « My company » */
+.sm-cover-field { display: grid; gap: var(--sm-s2); margin-block: 0 var(--sm-s5); }
+.sm-cover-field__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sm-s2); }
+.sm-cover-field__title { font-weight: 700; }
+.sm-chip--ok { background: var(--sm-accent-soft, #E7F6EF); color: var(--sm-accent-ink, #0B5A3A); }
+.sm-cover-field__preview { position: relative; overflow: hidden; block-size: 150px; border-radius: var(--sm-radius-lg, 14px); background: #0B1015 var(--smc-cover) var(--smc-cover-pos, center) / cover no-repeat; }
+.sm-cover-field__preview::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(11 16 21 / .85), rgb(11 16 21 / .1)); }
+.sm-cover-field__name { position: absolute; inset-inline-start: var(--sm-s4); inset-block-end: var(--sm-s3); color: #fff; font-weight: 800; font-size: var(--sm-fs-lg, 1.15rem); }
+.sm-cover-field.is-locked .sm-cover-field__preview::before { background: rgb(11 16 21 / .6); }
+.sm-cover-field__lock { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; padding: var(--sm-s3); text-align: center; color: #fff; }
+.sm-cover-field__lock .sm-icon { inline-size: 24px; block-size: 24px; }
+.sm-cover-field__lock span { font-size: var(--sm-fs-sm); opacity: .85; }
+.sm-cover-field__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sm-s2) var(--sm-s4); }
+.sm-cover-field__pick { cursor: pointer; }
+.sm-seg { display: inline-flex; align-items: center; gap: 0; border: 0; padding: 0; margin: 0; }
+.sm-seg legend { float: inline-start; margin-inline-end: var(--sm-s2); font-size: var(--sm-fs-sm); padding: 0; }
+.sm-seg label { position: relative; }
+.sm-seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.sm-seg span { display: inline-block; padding: 5px 12px; border: 1px solid var(--sm-line); background: var(--sm-surface); font-size: var(--sm-fs-sm); }
+.sm-seg label:first-of-type span { border-start-start-radius: 8px; border-end-start-radius: 8px; }
+.sm-seg label:last-of-type span { border-start-end-radius: 8px; border-end-end-radius: 8px; }
+.sm-seg label + label span { margin-inline-start: -1px; }
+.sm-seg input:checked + span { background: var(--sm-primary); border-color: var(--sm-primary); color: var(--sm-on-dark); }
+.sm-seg input:focus-visible + span { outline: 2px solid var(--sm-accent); outline-offset: 2px; }

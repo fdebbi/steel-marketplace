@@ -108,7 +108,7 @@ msgstr "Ingénierie"
 
 #: footer.php:32 header.php:109 inc/menus.php:64
 #: template-parts/directory.php:35 template-parts/directory.php:36
-#: templates/company-profile.php:26 templates/company-profile.php:85
+#: templates/company-profile.php:26 templates/company-profile.php:90
 msgid "Company directory"
 msgstr "Annuaire des entreprises"
 
@@ -171,13 +171,13 @@ msgstr "Confidentialité"
 #: template-parts/components/enquiry-form.php:46
 #: template-parts/components/rfq-single.php:158
 #: template-parts/drawer-foot.php:17 templates/auth-login.php:41
-#: templates/company-profile.php:312 templates/dashboard.php:47
+#: templates/company-profile.php:317 templates/dashboard.php:47
 #: templates/mission-request.php:45 templates/single-service.php:131
 msgid "Create an account"
 msgstr "Créer un compte"
 
-#: footer.php:46 header.php:31 templates/company-profile.php:230
-#: templates/company-profile.php:245 templates/contact.php:23
+#: footer.php:46 header.php:31 templates/company-profile.php:235
+#: templates/company-profile.php:250 templates/contact.php:23
 #: templates/contact.php:32 templates/single-listing.php:281
 msgid "Contact"
 msgstr "Contact"
@@ -341,7 +341,7 @@ msgstr "Supprimer"
 
 #: inc/assets.php:81 template-parts/components/enquiry-form.php:29
 #: template-parts/components/listing-place.php:82
-#: templates/company-profile.php:270 templates/engineer-apply.php:38
+#: templates/company-profile.php:275 templates/engineer-apply.php:38
 #: templates/engineer-apply.php:146
 msgid "Close"
 msgstr "Fermer"
@@ -795,7 +795,7 @@ msgid "Not verified"
 msgstr "Non vérifié"
 
 #: inc/template-tags.php:402 template-parts/components/card-featured.php:35
-#: template-parts/directory.php:107 templates/company-profile.php:98
+#: template-parts/directory.php:107 templates/company-profile.php:103
 msgid "Account verified"
 msgstr "Compte vérifié"
 
@@ -1544,6 +1544,7 @@ msgstr ""
 #: template-parts/components/ai-describe-button.php:43
 #: template-parts/components/ai-gate.php:27
 #: template-parts/components/my-products.php:169
+#: template-parts/dashboard/company.php:78
 #: template-parts/dashboard/settings.php:46
 #: template-parts/dashboard/stock-prices.php:22
 #: templates/front-page-template.php:257
@@ -1826,7 +1827,7 @@ msgstr ""
 #: template-parts/components/mission-request-form.php:407
 #: template-parts/components/product-form.php:191
 #: template-parts/components/stock-warehouse.php:82
-#: templates/company-profile.php:222 templates/single-listing.php:81
+#: templates/company-profile.php:227 templates/single-listing.php:81
 #: templates/single-listing.php:90
 msgid "Location"
 msgstr "Localisation"
@@ -1858,7 +1859,7 @@ msgstr "Connectez-vous pour utiliser cet outil."
 #: template-parts/components/rfq-single.php:157
 #: template-parts/drawer-foot.php:16 template-parts/header-actions.php:31
 #: templates/auth-login.php:17 templates/auth-login.php:40
-#: templates/auth-register.php:123 templates/company-profile.php:311
+#: templates/auth-register.php:123 templates/company-profile.php:316
 #: templates/engineer-apply.php:165 templates/mission-request.php:40
 #: templates/single-service.php:130
 msgid "Sign in"
@@ -2441,7 +2442,7 @@ msgstr "Ingénieur partenaire vérifié par la plateforme"
 #. translators: %d: years.
 #: template-parts/components/card-engineer.php:26
 #: template-parts/components/card-featured.php:40
-#: templates/company-profile.php:110 templates/single-service.php:80
+#: templates/company-profile.php:115 templates/single-service.php:80
 msgid "%d year of experience"
 msgid_plural "%d years of experience"
 msgstr[0] "%d an d’expérience"
@@ -2468,8 +2469,8 @@ msgstr "Demander une étude"
 #. translators: %d: years.
 #: template-parts/components/card-featured.php:41
 #: template-parts/directory.php:115 template-parts/landing.php:111
-#: templates/company-profile.php:194 templates/company-profile.php:243
-#: templates/company-profile.php:267
+#: templates/company-profile.php:199 templates/company-profile.php:248
+#: templates/company-profile.php:272
 msgid "Request a quote"
 msgstr "Demander un devis"
 
@@ -2579,14 +2580,14 @@ msgstr "Voir et répondre"
 #. translators: %d: days.
 #: template-parts/components/card-service.php:34
 #: template-parts/components/service-form.php:101
-#: templates/company-profile.php:59 templates/company-profile.php:188
+#: templates/company-profile.php:59 templates/company-profile.php:193
 #: templates/single-service.php:70
 msgid "All of Algeria"
 msgstr "Toute l’Algérie"
 
 #. translators: %d: number of wilayas.
 #: template-parts/components/card-service.php:34
-#: templates/company-profile.php:188
+#: templates/company-profile.php:193
 msgid "%d wilaya served"
 msgid_plural "%d wilayas served"
 msgstr[0] "%d wilaya desservie"
@@ -2636,7 +2637,7 @@ msgstr "Commune"
 #: template-parts/dashboard/portfolio.php:54
 #: template-parts/dashboard/portfolio.php:74
 #: template-parts/dashboard/stock-prices.php:49
-#: templates/company-profile.php:294 templates/company-profile.php:301
+#: templates/company-profile.php:299 templates/company-profile.php:306
 #: templates/contact.php:56
 msgid "optional"
 msgstr "facultatif"
@@ -2840,7 +2841,7 @@ msgstr "États acceptés"
 #: template-parts/components/filter-panel.php:175
 #: template-parts/components/mission-request-form.php:410
 #: template-parts/components/product-form.php:195
-#: template-parts/dashboard/company.php:103
+#: template-parts/dashboard/company.php:153
 #: template-parts/dashboard/engineer-missions.php:135
 #: template-parts/dashboard/engineer-missions.php:140
 #: template-parts/dashboard/engineer-partner.php:83
@@ -3153,7 +3154,7 @@ msgid "Print"
 msgstr "Imprimer"
 
 #: template-parts/components/cutting-optimizer.php:399
-#: templates/company-profile.php:256
+#: templates/company-profile.php:261
 msgid "Copy the link"
 msgstr "Copier le lien"
 
@@ -3442,7 +3443,7 @@ msgid "Specify your speciality"
 msgstr "Précisez votre spécialité"
 
 #: template-parts/components/engineer-fields.php:66
-#: templates/company-profile.php:169
+#: templates/company-profile.php:174
 msgid "Services offered"
 msgstr "Services proposés"
 
@@ -3517,7 +3518,7 @@ msgstr "Message"
 
 #: template-parts/components/enquiry-form.php:61
 #: template-parts/components/listing-place.php:103
-#: templates/company-profile.php:304
+#: templates/company-profile.php:309
 msgid "Send the request"
 msgstr "Envoyer la demande"
 
@@ -3855,7 +3856,7 @@ msgstr "Devis"
 #: template-parts/components/listing-building.php:193
 #: template-parts/components/listing-product.php:240
 #: template-parts/components/stock-warehouse.php:83
-#: template-parts/dashboard/company.php:151
+#: template-parts/dashboard/company.php:201
 #: template-parts/dashboard/settings.php:92 templates/single-listing.php:154
 msgid "Save"
 msgstr "Enregistrer"
@@ -5599,7 +5600,7 @@ msgstr "Wilaya où se trouve le produit"
 #: template-parts/components/service-request-form.php:28
 #: template-parts/components/weight-calculator.php:139
 #: template-parts/dashboard/stock-prices.php:39
-#: templates/company-profile.php:289
+#: templates/company-profile.php:294
 msgid "Choose…"
 msgstr "Choisir…"
 
@@ -6317,7 +6318,7 @@ msgstr "Demande de devis n° %d"
 
 #. translators: %d: request number.
 #: template-parts/components/rfq-compare.php:86
-#: template-parts/dashboard/company.php:128 templates/contact.php:49
+#: template-parts/dashboard/company.php:178 templates/contact.php:49
 msgid "E-mail"
 msgstr "E-mail"
 
@@ -6735,7 +6736,7 @@ msgstr "Votre compte ne peut pas publier de services."
 #: template-parts/components/service-form.php:52
 #: template-parts/dashboard/studies.php:87
 #: template-parts/dashboard/studies.php:226
-#: template-parts/dashboard/studies.php:231 templates/company-profile.php:276
+#: template-parts/dashboard/studies.php:231 templates/company-profile.php:281
 #: templates/marketplace-engineers.php:86
 msgid "Service"
 msgstr "Service"
@@ -6773,7 +6774,7 @@ msgstr ""
 "pourra ajouter ce nom à la liste."
 
 #: template-parts/components/service-form.php:74
-#: templates/company-profile.php:62 templates/company-profile.php:129
+#: templates/company-profile.php:62 templates/company-profile.php:134
 #: templates/engineer-apply.php:235
 msgid "Presentation"
 msgstr "Présentation"
@@ -6890,12 +6891,12 @@ msgid "Publish the service"
 msgstr "Publier le service"
 
 #: template-parts/components/service-request-form.php:20
-#: templates/company-profile.php:282
+#: templates/company-profile.php:287
 msgid "Your project"
 msgstr "Votre projet"
 
 #: template-parts/components/service-request-form.php:21
-#: templates/company-profile.php:283
+#: templates/company-profile.php:288
 msgid ""
 "What must be made or installed: profiles, quantities, dimensions, site, "
 "finish…"
@@ -6905,12 +6906,12 @@ msgstr ""
 
 #: template-parts/components/service-request-form.php:26
 #: template-parts/components/services-board.php:44
-#: templates/company-profile.php:287
+#: templates/company-profile.php:292
 msgid "Wilaya of the project"
 msgstr "Wilaya du projet"
 
 #: template-parts/components/service-request-form.php:34
-#: templates/company-profile.php:294
+#: templates/company-profile.php:299
 msgid "Wanted by"
 msgstr "Souhaité pour le"
 
@@ -7795,6 +7796,7 @@ msgid "Add your logo"
 msgstr "Ajouter votre logo"
 
 #: template-parts/dashboard/company.php:50
+#: template-parts/dashboard/company.php:96
 msgid "Change the photo"
 msgstr "Changer la photo"
 
@@ -7810,40 +7812,104 @@ msgstr "Image carrée, JPG, PNG ou WebP, 2 Mo maximum."
 msgid "Remove the image"
 msgstr "Retirer l’image"
 
-#: template-parts/dashboard/company.php:58 templates/auth-register.php:76
+#: template-parts/dashboard/company.php:67
+msgid "Cover photo"
+msgstr "Photo de couverture"
+
+#. translators: %s: plan name.
+#: template-parts/dashboard/company.php:69
+msgid "Included in your plan %s"
+msgstr "Incluse dans votre formule %s"
+
+#: template-parts/dashboard/company.php:76
+msgid "Available with a paid plan"
+msgstr "Disponible avec une formule payante"
+
+#: template-parts/dashboard/company.php:77
+msgid ""
+"Put a photo of your workshops or of your projects at the top of your page."
+msgstr ""
+"Mettez une photo de vos ateliers ou de vos réalisations en haut de votre "
+"page."
+
+#: template-parts/dashboard/company.php:85
+msgid "Today your page shows the ReuSteel cover of the companies."
+msgstr ""
+"Aujourd’hui, votre page affiche la couverture ReuSteel des entreprises."
+
+#: template-parts/dashboard/company.php:85
+msgid "Today your page shows the ReuSteel cover of the professionals."
+msgstr ""
+"Aujourd’hui, votre page affiche la couverture ReuSteel des professionnels."
+
+#: template-parts/dashboard/company.php:89
+msgid "Part to keep"
+msgstr "Partie à garder :"
+
+#: template-parts/dashboard/company.php:90
+msgid "Top"
+msgstr "Haut"
+
+#: template-parts/dashboard/company.php:90
+msgid "Centre"
+msgstr "Centre"
+
+#: template-parts/dashboard/company.php:90
+msgid "Bottom"
+msgstr "Bas"
+
+#: template-parts/dashboard/company.php:96
+msgid "Add a cover photo"
+msgstr "Ajouter une photo de couverture"
+
+#: template-parts/dashboard/company.php:99
+msgid "Remove (ReuSteel cover)"
+msgstr "Retirer (couverture ReuSteel)"
+
+#: template-parts/dashboard/company.php:103
+msgid ""
+"Wide image, 1600 × 400 pixels recommended, JPG, PNG or WebP, 5 MB maximum. "
+"No phone number or e-mail on the photo: your contact details are never "
+"public."
+msgstr ""
+"Image large, 1600 × 400 pixels conseillés, JPG, PNG ou WebP, 5 Mo maximum. "
+"Pas de numéro de téléphone ni d’e-mail sur la photo : vos coordonnées ne "
+"sont jamais publiques."
+
+#: template-parts/dashboard/company.php:108 templates/auth-register.php:76
 msgid "Company or trade name"
 msgstr "Raison sociale ou nom commercial"
 
-#: template-parts/dashboard/company.php:58
+#: template-parts/dashboard/company.php:108
 msgid "Name or business name"
 msgstr "Nom ou nom commercial"
 
-#: template-parts/dashboard/company.php:58 templates/contact.php:44
+#: template-parts/dashboard/company.php:108 templates/contact.php:44
 msgid "Your name"
 msgstr "Votre nom"
 
-#: template-parts/dashboard/company.php:59
+#: template-parts/dashboard/company.php:109
 msgid "Name in Arabic (optional)"
 msgstr "Nom en arabe (facultatif)"
 
-#: template-parts/dashboard/company.php:63
+#: template-parts/dashboard/company.php:113
 msgid "Professional title in French"
 msgstr "Titre professionnel en français"
 
-#: template-parts/dashboard/company.php:64
+#: template-parts/dashboard/company.php:114
 msgid "Professional title in Arabic"
 msgstr "Titre professionnel en arabe"
 
-#: template-parts/dashboard/company.php:69 templates/auth-register.php:62
+#: template-parts/dashboard/company.php:119 templates/auth-register.php:62
 msgid "Your trades"
 msgstr "Vos métiers"
 
-#: template-parts/dashboard/company.php:69 template-parts/directory.php:60
+#: template-parts/dashboard/company.php:119 template-parts/directory.php:60
 #: templates/auth-register.php:62
 msgid "Type of company"
 msgstr "Type d’entreprise"
 
-#: template-parts/dashboard/company.php:76
+#: template-parts/dashboard/company.php:126
 msgid ""
 "Shown on your public page and used by the directory filters. The kind of "
 "account cannot be changed."
@@ -7851,55 +7917,55 @@ msgstr ""
 "Affichés sur votre page publique et utilisés par les filtres de l’annuaire. "
 "Le type de compte ne peut pas être changé."
 
-#: template-parts/dashboard/company.php:80
+#: template-parts/dashboard/company.php:130
 msgid "Presentation in French"
 msgstr "Présentation en français"
 
-#: template-parts/dashboard/company.php:84
+#: template-parts/dashboard/company.php:134
 msgid "Presentation in Arabic"
 msgstr "Présentation en arabe"
 
-#: template-parts/dashboard/company.php:89
+#: template-parts/dashboard/company.php:139
 msgid "Qualifications (one per line)"
 msgstr "Qualifications (une par ligne)"
 
-#: template-parts/dashboard/company.php:90
+#: template-parts/dashboard/company.php:140
 msgid "Specialisations (one per line)"
 msgstr "Spécialités (une par ligne)"
 
-#: template-parts/dashboard/company.php:93
+#: template-parts/dashboard/company.php:143
 msgid "Years of professional experience"
 msgstr "Années d’expérience professionnelle"
 
-#: template-parts/dashboard/company.php:100
+#: template-parts/dashboard/company.php:150
 msgid "Contact and location"
 msgstr "Contact et localisation"
 
-#: template-parts/dashboard/company.php:111
+#: template-parts/dashboard/company.php:161
 msgid "Address"
 msgstr "Adresse"
 
-#: template-parts/dashboard/company.php:127 templates/contact.php:56
+#: template-parts/dashboard/company.php:177 templates/contact.php:56
 msgid "Phone"
 msgstr "Téléphone"
 
-#: template-parts/dashboard/company.php:127
+#: template-parts/dashboard/company.php:177
 msgid "Public phone"
 msgstr "Téléphone public"
 
-#: template-parts/dashboard/company.php:128
+#: template-parts/dashboard/company.php:178
 msgid "Public e-mail"
 msgstr "E-mail public"
 
-#: template-parts/dashboard/company.php:129 templates/company-profile.php:235
+#: template-parts/dashboard/company.php:179 templates/company-profile.php:240
 msgid "Website"
 msgstr "Site web"
 
-#: template-parts/dashboard/company.php:135
+#: template-parts/dashboard/company.php:185
 msgid "Registration numbers"
 msgstr "Numéros d’immatriculation"
 
-#: template-parts/dashboard/company.php:136
+#: template-parts/dashboard/company.php:186
 msgid ""
 "Stored encrypted and never shown publicly. Only the platform team sees them "
 "during verification."
@@ -7907,16 +7973,16 @@ msgstr ""
 "Stockés chiffrés et jamais affichés publiquement. Seule l’équipe de la "
 "plateforme les voit lors de la vérification."
 
-#: template-parts/dashboard/company.php:138
+#: template-parts/dashboard/company.php:188
 #: template-parts/dashboard/verification.php:42
 msgid "RC number"
 msgstr "Numéro RC"
 
-#: template-parts/dashboard/company.php:147
+#: template-parts/dashboard/company.php:197
 msgid "View public page"
 msgstr "Voir la page publique"
 
-#: template-parts/dashboard/company.php:149
+#: template-parts/dashboard/company.php:199
 msgid ""
 "Client accounts have no public page. Your listings show “Private seller”."
 msgstr ""
@@ -10842,70 +10908,70 @@ msgid_plural "%d wilayas"
 msgstr[0] "%d wilaya"
 msgstr[1] "%d wilayas"
 
-#: templates/company-profile.php:64 templates/company-profile.php:160
+#: templates/company-profile.php:64 templates/company-profile.php:165
 #: templates/dashboard.php:148 templates/single-service.php:160
 msgid "Completed projects"
 msgstr "Réalisations"
 
-#: templates/company-profile.php:70 templates/company-profile.php:209
+#: templates/company-profile.php:70 templates/company-profile.php:214
 msgid "Products for sale"
 msgstr "Produits à vendre"
 
 #. translators: %s: company name.
-#: templates/company-profile.php:89
+#: templates/company-profile.php:94
 msgid "Logo of %s"
 msgstr "Logo de %s"
 
 #. translators: %s: year.
-#: templates/company-profile.php:108
+#: templates/company-profile.php:113
 msgid "Member since %s"
 msgstr "Membre depuis %s"
 
-#: templates/company-profile.php:122
+#: templates/company-profile.php:127
 msgid "Company sections"
 msgstr "Rubriques de l’entreprise"
 
-#: templates/company-profile.php:133
+#: templates/company-profile.php:138
 msgid "This company has not written its presentation yet."
 msgstr "Cette entreprise n’a pas encore rédigé sa présentation."
 
-#: templates/company-profile.php:137
+#: templates/company-profile.php:142
 msgid "Trades"
 msgstr "Métiers"
 
-#: templates/company-profile.php:137
+#: templates/company-profile.php:142
 msgid "Types of company"
 msgstr "Types d’entreprise"
 
-#: templates/company-profile.php:142
+#: templates/company-profile.php:147
 msgid "Area covered"
 msgstr "Zone couverte"
 
-#: templates/company-profile.php:148
+#: templates/company-profile.php:153
 msgid "Qualifications"
 msgstr "Qualifications"
 
-#: templates/company-profile.php:152
+#: templates/company-profile.php:157
 msgid "Specialisations"
 msgstr "Spécialités"
 
-#: templates/company-profile.php:170
+#: templates/company-profile.php:175
 msgid "Choose a service to ask this company for a quote."
 msgstr "Choisissez un service pour demander un devis à cette entreprise."
 
-#: templates/company-profile.php:196
+#: templates/company-profile.php:201
 msgid "See the service"
 msgstr "Voir le service"
 
-#: templates/company-profile.php:210
+#: templates/company-profile.php:215
 msgid "Listings published by this company on the marketplace."
 msgstr "Annonces publiées par cette entreprise sur le marché."
 
-#: templates/company-profile.php:220
+#: templates/company-profile.php:225
 msgid "Company details"
 msgstr "Informations"
 
-#: templates/company-profile.php:239
+#: templates/company-profile.php:244
 msgid ""
 "Phone and e-mail are not shown on ReuSteel: write to this account, it "
 "answers you."
@@ -10913,33 +10979,33 @@ msgstr ""
 "Le téléphone et l’e-mail ne sont pas affichés sur ReuSteel : écrivez à ce "
 "compte, il vous répond."
 
-#: templates/company-profile.php:251
+#: templates/company-profile.php:256
 msgid "Share this page"
 msgstr "Partager cette page"
 
 #. translators: %s: social network.
-#: templates/company-profile.php:254
+#: templates/company-profile.php:259
 msgid "Share on %s"
 msgstr "Partager sur %s"
 
-#: templates/company-profile.php:256
+#: templates/company-profile.php:261
 msgid "Link copied"
 msgstr "Lien copié"
 
 #. translators: %s: company name.
-#: templates/company-profile.php:268
+#: templates/company-profile.php:273
 msgid "to %s · the answer arrives in your dashboard"
 msgstr "à %s · la réponse arrive dans votre tableau de bord"
 
-#: templates/company-profile.php:301
+#: templates/company-profile.php:306
 msgid "Add plans or photos"
 msgstr "Joindre des plans ou des photos"
 
-#: templates/company-profile.php:302
+#: templates/company-profile.php:307
 msgid "PDF, JPG or PNG"
 msgstr "PDF, JPG ou PNG"
 
-#: templates/company-profile.php:305
+#: templates/company-profile.php:310
 msgid ""
 "Your contact details are sent to the company with the request. It answers "
 "with a quote."
@@ -10947,11 +11013,11 @@ msgstr ""
 "Vos coordonnées sont transmises à l’entreprise avec la demande. Elle vous "
 "répond par un devis."
 
-#: templates/company-profile.php:308 templates/single-service.php:125
+#: templates/company-profile.php:313 templates/single-service.php:125
 msgid "You already sent a request for this service."
 msgstr "Vous avez déjà envoyé une demande pour ce service."
 
-#: templates/company-profile.php:328
+#: templates/company-profile.php:333
 msgid "Contact from the company page"
 msgstr "Contact depuis la page entreprise"
 

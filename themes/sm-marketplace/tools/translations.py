@@ -3109,3 +3109,19 @@ T.update({  # 0.66.0: WhatsApp alerts.
 ('one saved listing', 'No longer available'): ('Plus disponible', 'لم يعد متوفرا'),
 ('one saved listing', 'Remove'): ('Retirer', 'إزالة'),
 })
+T.update({  # 0.69.0 — cover photo
+'Cover photo': ('Photo de couverture', 'صورة الغلاف'),
+'Included in your plan %s': ('Incluse dans votre formule %s', 'مشمولة في صيغتك %s'),
+'Available with a paid plan': ('Disponible avec une formule payante', 'متاحة مع صيغة مدفوعة'),
+'Put a photo of your workshops or of your projects at the top of your page.': ('Mettez une photo de vos ateliers ou de vos réalisations en haut de votre page.', 'ضع صورة لورشاتك أو لإنجازاتك في أعلى صفحتك.'),
+'Today your page shows the ReuSteel cover of the companies.': ('Aujourd’hui, votre page affiche la couverture ReuSteel des entreprises.', 'تعرض صفحتك حاليًا غلاف ReuSteel للمؤسسات.'),
+'Today your page shows the ReuSteel cover of the professionals.': ('Aujourd’hui, votre page affiche la couverture ReuSteel des professionnels.', 'تعرض صفحتك حاليًا غلاف ReuSteel للمهنيين.'),
+'Part to keep': ('Partie à garder :', 'الجزء المعروض:'),
+'Top': ('Haut', 'أعلى'),
+'Centre': ('Centre', 'وسط'),
+'Bottom': ('Bas', 'أسفل'),
+'Change the photo': ('Changer la photo', 'تغيير الصورة'),
+'Add a cover photo': ('Ajouter une photo de couverture', 'إضافة صورة غلاف'),
+'Remove (ReuSteel cover)': ('Retirer (couverture ReuSteel)', 'إزالة (غلاف ReuSteel)'),
+'Wide image, 1600 × 400 pixels recommended, JPG, PNG or WebP, 5 MB maximum. No phone number or e-mail on the photo: your contact details are never public.': ('Image large, 1600 × 400 pixels conseillés, JPG, PNG ou WebP, 5 Mo maximum. Pas de numéro de téléphone ni d’e-mail sur la photo : vos coordonnées ne sont jamais publiques.', 'صورة عريضة، 1600 × 400 بكسل مستحسنة، JPG أو PNG أو WebP، بحد أقصى 5 ميغابايت. لا رقم هاتف ولا بريد إلكتروني على الصورة: بيانات الاتصال الخاصة بك لا تُنشر أبدًا.'),
+})

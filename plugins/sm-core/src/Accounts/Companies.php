@@ -75,6 +75,67 @@ final class Companies {
 		return (string) apply_filters( 'sm_default_avatar', $url, $class );
 	}
 
+	const DEFAULT_COVERS = array( 'professional' => 'professional.svg', 'company' => 'company.svg' );
+	const COVER_POSITIONS = array( 'top', 'center', 'bottom' );
+
+	/**
+	 * Default cover of a class (0.16.0): the image chosen in SM → Settings, else the
+	 * built-in ReuSteel drawing; '' for classes without a public page.
+	 */
+	public static function default_cover_url( $class ) {
+		if ( ! isset( self::DEFAULT_COVERS[ $class ] ) ) {
+			return '';
+		}
+		$id  = (int) sm_setting( 'default_cover_' . $class, 0 );
+		$url = $id ? (string) wp_get_attachment_image_url( $id, 'full' ) : '';
+		if ( '' === $url ) {
+			$url = SM_CORE_URL . 'assets/covers/' . self::DEFAULT_COVERS[ $class ];
+		}
+		return (string) apply_filters( 'sm_default_cover', $url, $class );
+	}
+
+	/**
+	 * Can the account show its own cover? Public accounts only; SM Subscriptions
+	 * reserves it to the plans that include it (filter sm_cover_allowed).
+	 */
+	public static function cover_allowed( $company ) {
+		return $company && self::is_public_class( $company->account_class ) && (bool) apply_filters( 'sm_cover_allowed', true, $company );
+	}
+
+	/**
+	 * Cover shown at the top of the public page: { url, pos, custom, allowed }. The photo of the
+	 * member is kept when his plan no longer includes it, but the default cover is shown.
+	 */
+	public static function cover( $company ) {
+		$out = array( 'url' => '', 'pos' => 'center', 'custom' => false, 'allowed' => false );
+		if ( ! $company || ! self::is_public_class( $company->account_class ) ) {
+			return $out;
+		}
+		$out['allowed'] = self::cover_allowed( $company );
+		$id             = (int) ( $company->cover_id ?? 0 );
+		if ( $id && $out['allowed'] ) {
+			$url = (string) wp_get_attachment_image_url( $id, 'full' );
+			if ( '' !== $url ) {
+				$pos = (string) ( $company->cover_pos ?? 'center' );
+				return array( 'url' => $url, 'pos' => in_array( $pos, self::COVER_POSITIONS, true ) ? $pos : 'center', 'custom' => true, 'allowed' => true );
+			}
+		}
+		$out['url'] = self::default_cover_url( $company->account_class );
+		return $out;
+	}
+
+	/** Remove the photo of the member (file deleted). */
+	public static function remove_cover( $company_id ) {
+		$c  = self::get( $company_id );
+		$id = (int) ( $c->cover_id ?? 0 );
+		if ( ! $id ) {
+			return false;
+		}
+		self::update_profile( $company_id, array( 'cover_id' => 0, 'cover_pos' => 'center' ) );
+		wp_delete_attachment( $id, true );
+		return true;
+	}
+
 	/** Classes with a public page, shown in directories. */
 	public static function is_public_class( $class ) {
 		return in_array( $class, array( 'company', 'professional' ), true );
@@ -551,6 +612,13 @@ final class Companies {
 		}
 		if ( isset( $data['logo_id'] ) ) {
 			$fields['logo_id'] = absint( $data['logo_id'] );
+		}
+		// 0.16.0: cover photo.
+		if ( isset( $data['cover_id'] ) ) {
+			$fields['cover_id'] = absint( $data['cover_id'] );
+		}
+		if ( isset( $data['cover_pos'] ) && in_array( $data['cover_pos'], self::COVER_POSITIONS, true ) ) {
+			$fields['cover_pos'] = $data['cover_pos'];
 		}
 		if ( isset( $data['profile'] ) && is_array( $data['profile'] ) ) {
 			$profile = self::get( $company_id )->profile ?? array();
