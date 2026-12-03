@@ -64,6 +64,12 @@ final class Notifications {
 				'body'    => static fn( $p ) => trim( __( 'The platform team could not validate your documents.', 'sm-core' ) . ' ' . ( $p['note'] ?? '' ) ),
 				'link'    => static fn( $p ) => Routes::url( 'account', array( 'view' => 'verification' ) ),
 			),
+			// 0.15.0: message of the platform team (SM → Accounts), shown as written.
+			'platform.message'       => array(
+				'email'   => true,
+				'subject' => static fn( $p ) => (string) ( $p['subject'] ?? '' ),
+				'body'    => static fn( $p ) => (string) ( $p['message'] ?? '' ),
+			),
 		);
 		return apply_filters( 'sm_notification_types', $types );
 	}

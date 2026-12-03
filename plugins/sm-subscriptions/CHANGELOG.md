@@ -1,5 +1,12 @@
 # Changelog — sm-subscriptions
 
+## 0.7.0 — 2026-12-03 (avec SM Core 0.15.0)
+
+- *SM → Comptes* : colonne **« Formule d'abonnement »** (formule en cours, date de fin, membre fondateur) et filtre par formule, pour les entreprises et les professionnels (les ingénieurs partenaires et les clients n'ont pas de formule).
+- Fiche d'un compte : bloc **« Formule d'abonnement »** — formule actuelle, date de fin, origine (commande, offre fondateur, attribuée par l'équipe) ; « Changer la formule » (formule payante pour 1, 3, 6, 12 ou 24 mois, ou retour à la formule gratuite tout de suite), note interne, case « Prévenir le membre » cochée par défaut ; historique des formules.
+- Même formule : les mois s'ajoutent après la fin ; autre formule : elle remplace l'actuelle aujourd'hui. Une formule inférieure met en pause ce qui dépasse ses limites (rien n'est supprimé). Le membre reçoit « Votre formule a changé » (`sub.changed`) et jamais, dans ce cas, le message automatique « Votre formule est terminée ».
+- Journal : « Formule changée par l'équipe » (`subscription.changed`), libellés de `subscription.assigned` et `subscription.stopped`. Onglet *Formules en cours* : le nom du compte mène à sa fiche.
+
 ## 0.6.0 — 2026-11-30 (avec SM Core 0.12.0)
 
 - Nouvelle case **« Alertes WhatsApp »** dans les formules (*SM → Formules*) : décochée pour les formules gratuites, cochée pour les formules payantes ; ligne affichée dans les cartes des formules. Filtre `sm_whatsapp_allowed` : un compte sans formules (client particulier) n'en reçoit pas. Ligne masquée sans SM Core 0.12.0.

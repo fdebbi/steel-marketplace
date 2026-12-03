@@ -641,7 +641,7 @@ final class Companies {
 	 */
 	public static function query( array $args = array() ) {
 		global $wpdb;
-		$args  = wp_parse_args( $args, array( 'class' => '', 'activity' => '', 'wilaya' => '', 'status' => 'active', 'search' => '', 'per_page' => 20, 'page' => 1, 'min_level' => 0, 'orderby' => 'created_at', 'has_logo' => false ) );
+		$args  = wp_parse_args( $args, array( 'class' => '', 'activity' => '', 'wilaya' => '', 'status' => 'active', 'search' => '', 'per_page' => 20, 'page' => 1, 'min_level' => 0, 'orderby' => 'created_at', 'has_logo' => false, 'ids' => null, 'exclude_ids' => null ) );
 		$t     = sm_table( 'companies' );
 		$where = array( "$t.deleted_at IS NULL" );
 		$vals  = array();
@@ -665,6 +665,14 @@ final class Companies {
 		}
 		if ( $args['has_logo'] ) {
 			$where[] = "$t.logo_id > 0";
+		}
+		// 0.15.0: only / except these accounts (an empty list of ids gives nothing).
+		if ( is_array( $args['ids'] ) ) {
+			$ids     = array_filter( array_map( 'intval', $args['ids'] ) );
+			$where[] = $ids ? "$t.id IN (" . implode( ',', $ids ) . ')' : '1 = 0';
+		}
+		if ( is_array( $args['exclude_ids'] ) && $args['exclude_ids'] ) {
+			$where[] = "$t.id NOT IN (" . implode( ',', array_map( 'intval', $args['exclude_ids'] ) ) . ')';
 		}
 		if ( $args['search'] ) {
 			$where[] = "($t.name LIKE %s OR $t.name_ar LIKE %s OR $t.title_fr LIKE %s OR $t.title_ar LIKE %s)";

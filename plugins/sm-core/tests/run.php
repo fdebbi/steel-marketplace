@@ -773,6 +773,33 @@ ListingIndex::remove( 'sm_test', 910003 );
 wp_delete_user( $sv_u );
 sm_assert( 0 === (int) $GLOBALS['wpdb']->get_var( 'SELECT COUNT(*) FROM ' . sm_table( 'saved_listings' ) . ' WHERE user_id = ' . (int) $sv_u ), 'test data removed' );
 
+sm_section( 'Accounts page and message of the platform team (0.15.0)' );
+global $wpdb;
+$ac_a = Companies::create( array( 'account_class' => 'company', 'name' => 'SMTEST acc A', 'wilaya' => '16' ), wp_insert_user( array( 'user_login' => 'sm_acc_' . wp_rand(), 'user_pass' => wp_generate_password(), 'user_email' => 'acca' . wp_rand() . '@example.test' ) ), array( 'supplier' ) );
+$ac_b = Companies::create( array( 'account_class' => 'company', 'name' => 'SMTEST acc B', 'wilaya' => '16' ), wp_insert_user( array( 'user_login' => 'sm_acc_' . wp_rand(), 'user_pass' => wp_generate_password(), 'user_email' => 'accb' . wp_rand() . '@example.test' ) ), array( 'supplier' ) );
+$ac_q = static fn( $extra ) => wp_list_pluck( Companies::query( array_merge( array( 'search' => 'SMTEST acc', 'status' => '', 'per_page' => 50 ), $extra ) )['items'], 'id' );
+sm_assert( array( $ac_a ) === array_map( 'intval', $ac_q( array( 'ids' => array( $ac_a ) ) ) ), 'query: only the accounts asked (ids)' );
+sm_assert( array() === $ac_q( array( 'ids' => array() ) ), 'query: an empty list of ids gives nothing' );
+sm_assert( array( $ac_b ) === array_map( 'intval', $ac_q( array( 'exclude_ids' => array( $ac_a ) ) ) ), 'query: except the accounts given (exclude_ids)' );
+sm_assert( array( 'company', 'professional', 'engineer', 'client' ) === array_keys( SM\Core\Admin\Admin::account_tabs() ), 'four tabs: companies, professionals, partner engineers, clients' );
+$ac_owner = Companies::member_ids( $ac_a )[0];
+SM\Core\Notifications\Notifications::notify( Companies::member_ids( $ac_a ), 'platform.message', array( 'subject' => 'Bonjour', 'message' => "Ligne 1\nLigne 2" ), $ac_a );
+$ac_n = SM\Core\Notifications\Notifications::for_user( $ac_owner, 1 );
+sm_assert( $ac_n && 'platform.message' === $ac_n[0]->type, 'message stored in the notifications of the member' );
+$ac_def = SM\Core\Notifications\Notifications::types()['platform.message'];
+sm_assert( 'Bonjour' === $ac_def['subject']( array( 'subject' => 'Bonjour' ) ) && ! empty( $ac_def['email'] ), 'message: subject as written, sent by e-mail too' );
+$ac_e = (object) array( 'action' => 'admin.message_sent', 'data' => array( 'subject' => 'Bonjour' ) );
+sm_assert( false !== strpos( SM\Core\Mail\Activity::describe( $ac_e ), 'Bonjour' ), 'recent activity: the subject of the message' );
+foreach ( array( $ac_a, $ac_b ) as $ac ) {
+	foreach ( Companies::member_ids( $ac ) as $u ) {
+		$wpdb->delete( sm_table( 'notifications' ), array( 'user_id' => $u ) );
+		wp_delete_user( $u );
+	}
+	$wpdb->delete( sm_table( 'company_members' ), array( 'company_id' => $ac ) );
+	$wpdb->delete( sm_table( 'company_activities' ), array( 'company_id' => $ac ) );
+	$wpdb->delete( sm_table( 'companies' ), array( 'id' => $ac ) );
+}
+
 sm_test_cleanup();
 
 $t = $GLOBALS['sm_t'];

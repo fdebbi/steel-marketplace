@@ -175,6 +175,10 @@ final class Activity {
 				return $vars ? (string) call_user_func( $ev['describe'], $vars ) : $ev['label'];
 			}
 		}
+		if ( 'admin.message_sent' === $entry->action ) { // 0.15.0
+			/* translators: %s: subject of the message. */
+			return sprintf( __( 'Message of the platform team: « %s »', 'sm-core' ), (string) ( $entry->data['subject'] ?? '' ) );
+		}
 		$labels = self::labels();
 		$text   = $labels[ $entry->action ] ?? '';
 		if ( '' === $text ) {

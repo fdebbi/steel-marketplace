@@ -69,7 +69,7 @@ final class Admin {
 
 	private static function company_cell( $company_id ) {
 		$c = Companies::get( (int) $company_id );
-		return $c ? esc_html( $c->name ) . '<br><small>' . esc_html( Companies::class_label( $c->account_class ) ) . ' · #' . (int) $c->id . '</small>' : '#' . (int) $company_id;
+		return $c ? '<a href="' . esc_url( admin_url( 'admin.php?page=sm-companies&company=' . (int) $c->id ) ) . '">' . esc_html( $c->name ) . '</a><br><small>' . esc_html( Companies::class_label( $c->account_class ) ) . ' · #' . (int) $c->id . '</small>' : '#' . (int) $company_id;
 	}
 
 	public static function page() {

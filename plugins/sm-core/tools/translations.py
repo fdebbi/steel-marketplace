@@ -641,3 +641,26 @@ T.update({  # 0.12.0: WhatsApp alerts and codes.
 'Original ReuSteel image': ('Image ReuSteel d’origine', 'صورة ReuSteel الأصلية'),
 'Removed from saved listings': ('Retirée des annonces enregistrées', 'أُزيل من الإعلانات المحفوظة'),
 })
+T.update({  # 0.15.0 — SM → Accounts, message of the platform team
+'Accounts': ('Comptes', 'الحسابات'),
+'Companies': ('Entreprises', 'المؤسسات'),
+'Professionals': ('Professionnels', 'المهنيون'),
+'Partner engineers': ('Ingénieurs partenaires', 'المهندسون الشركاء'),
+'Clients': ('Clients', 'العملاء'),
+'Name': ('Nom', 'الاسم'),
+'No account here yet.': ('Aucun compte ici pour l’instant.', 'لا يوجد أي حساب هنا بعد.'),
+'Send a message to the member': ('Envoyer un message au membre', 'إرسال رسالة إلى العضو'),
+'This account has no member to write to.': ('Ce compte n’a aucun membre à qui écrire.', 'لا يضم هذا الحساب أي عضو للكتابة إليه.'),
+'Recipient': ('Destinataire', 'المرسل إليه'),
+'The account manager only': ('Le responsable du compte seulement', 'مسؤول الحساب فقط'),
+'Subject': ('Objet', 'الموضوع'),
+'Message': ('Message', 'الرسالة'),
+'Send': ('Envoyer', 'إرسال'),
+'Sent in the name of « The %s team »: your name and your e-mail are never shown. The member receives it in the notifications of the site and by e-mail. The message is kept in the recent activity of the account.': ('Envoyé au nom de « L’équipe %s » : votre nom et votre e-mail ne sont jamais montrés. Le membre le reçoit dans ses notifications sur le site et par e-mail. Le message est gardé dans l’activité récente du compte.', 'يُرسَل باسم « فريق %s »: لا يظهر اسمك ولا بريدك أبدًا. يتلقاها العضو في إشعارات الموقع وعبر البريد الإلكتروني، وتُحفظ في النشاط الأخير للحساب.'),
+'Write a subject and a message.': ('Écrivez un objet et un message.', 'اكتب موضوعًا ورسالة.'),
+'Message sent.': ('Message envoyé.', 'أُرسلت الرسالة.'),
+'Message of the platform team: « %s »': ('Message de l’équipe de la plateforme : « %s »', 'رسالة من فريق المنصة: « %s »'),
+})
+P.update({
+("All the members of the account (%d)", "All the members of the account (%d)"): (["Tous les membres du compte (%d)", "Tous les membres du compte (%d)"], ["جميع أعضاء الحساب (%d)", "جميع أعضاء الحساب (%d)", "جميع أعضاء الحساب (%d)", "جميع أعضاء الحساب (%d)", "جميع أعضاء الحساب (%d)", "جميع أعضاء الحساب (%d)"]),
+})

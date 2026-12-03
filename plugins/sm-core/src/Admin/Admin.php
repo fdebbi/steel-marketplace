@@ -3,7 +3,8 @@
  * wp-admin screens: Steel Marketplace menu.
  *
  *  - Overview          counts and shortcuts
- *  - Companies         list (search, class, status) + detail (level, status, activities, documents)
+ *  - Accounts          one tab per type (companies, professionals, partner engineers, clients),
+ *                      detail (level, status, activities, documents, message to the member)
  *  - Verifications     pending queue with approve / reject
  *  - Rights            activity x capability matrix + minimum verification levels
  *  - Wilayas           reference list (names, active)
@@ -30,6 +31,7 @@ final class Admin {
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_post_sm_admin_company', array( __CLASS__, 'save_company' ) );
+		add_action( 'admin_post_sm_admin_message', array( __CLASS__, 'send_message' ) ); // 0.15.0
 		add_action( 'admin_post_sm_admin_decide', array( __CLASS__, 'save_decision' ) );
 		add_action( 'admin_post_sm_admin_rights', array( __CLASS__, 'save_rights' ) );
 		add_action( 'admin_post_sm_admin_settings', array( __CLASS__, 'save_settings' ) );
@@ -47,7 +49,7 @@ final class Admin {
 		$badge   = $pending ? ' <span class="awaiting-mod">' . (int) $pending . '</span>' : '';
 		add_menu_page( sm_brand_name(), sm_brand_name() . $badge, 'sm_moderate', 'sm-core', array( __CLASS__, 'page_overview' ), 'dashicons-building', 3 );
 		add_submenu_page( 'sm-core', __( 'Overview', 'sm-core' ), __( 'Overview', 'sm-core' ), 'sm_moderate', 'sm-core', array( __CLASS__, 'page_overview' ) );
-		add_submenu_page( 'sm-core', __( 'Companies', 'sm-core' ), __( 'Companies', 'sm-core' ), 'sm_moderate', 'sm-companies', array( __CLASS__, 'page_companies' ) );
+		add_submenu_page( 'sm-core', __( 'Accounts', 'sm-core' ), __( 'Accounts', 'sm-core' ), 'sm_moderate', 'sm-companies', array( __CLASS__, 'page_companies' ) );
 		add_submenu_page( 'sm-core', __( 'Verifications', 'sm-core' ), __( 'Verifications', 'sm-core' ) . $badge, 'sm_moderate', 'sm-verifications', array( __CLASS__, 'page_verifications' ) );
 		add_submenu_page( 'sm-core', __( 'Types and categories', 'sm-core' ), __( 'Types and categories', 'sm-core' ), 'sm_manage_settings', Terms::PAGE, array( Terms::class, 'page' ) );
 		add_submenu_page( 'sm-core', __( 'Rights', 'sm-core' ), __( 'Rights', 'sm-core' ), 'sm_manage_settings', 'sm-rights', array( __CLASS__, 'page_rights' ) );
@@ -61,10 +63,14 @@ final class Admin {
 		if ( ! $screen || false === strpos( $screen->id, 'sm-' ) && 'toplevel_page_sm-core' !== $screen->id ) {
 			return;
 		}
-		echo '<style>.sm-admin .sm-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0}.sm-admin .sm-cards div{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:16px}.sm-admin .sm-cards strong{display:block;font-size:28px;line-height:1.2}.sm-admin .sm-matrix th,.sm-admin .sm-matrix td{text-align:center}.sm-admin .sm-matrix th:first-child,.sm-admin .sm-matrix td:first-child{text-align:start}.sm-admin .sm-lock{color:#b32d2e}.sm-admin .sm-pill{display:inline-block;padding:1px 8px;border-radius:999px;background:#f0f0f1;font-size:12px}.sm-admin .sm-pill.ok{background:#d1fae5;color:#065f46}.sm-admin .sm-pill.warn{background:#fef3c7;color:#92400e}.sm-admin .sm-pill.bad{background:#fee2e2;color:#991b1b}</style>';
+		echo '<style>.sm-admin .sm-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0}.sm-admin .sm-cards div{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:16px}.sm-admin .sm-cards strong{display:block;font-size:28px;line-height:1.2}.sm-admin .sm-matrix th,.sm-admin .sm-matrix td{text-align:center}.sm-admin .sm-matrix th:first-child,.sm-admin .sm-matrix td:first-child{text-align:start}.sm-admin .sm-lock{color:#b32d2e}.sm-admin .sm-pill{display:inline-block;padding:1px 8px;border-radius:999px;background:#f0f0f1;font-size:12px}.sm-admin .sm-pill.ok{background:#d1fae5;color:#065f46}.sm-admin .sm-pill.warn{background:#fef3c7;color:#92400e}.sm-admin .sm-pill.bad{background:#fee2e2;color:#991b1b}.sm-admin .sm-account-tabs{margin-bottom:12px}.sm-admin .sm-count{display:inline-block;min-width:18px;padding:0 6px;border-radius:9px;background:#dcdcde;font-size:12px;font-weight:400;text-align:center}.sm-admin .sm-crumb{margin:8px 0 0}.sm-admin .sm-box{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:12px 16px;max-width:760px}.sm-admin .sm-plan-until{display:block;font-size:12px;color:#646970}</style>';
 	}
 
 	private static function notice() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( isset( $_GET['sm_sent'] ) ) {
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Message sent.', 'sm-core' ) . '</p></div>';
+		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( isset( $_GET['updated'] ) ) {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Saved.', 'sm-core' ) . '</p></div>';
@@ -117,48 +123,90 @@ final class Admin {
 		echo '</tbody></table></div>';
 	}
 
+	/** Tabs of the page « Accounts » (0.15.0): one per type of account. */
+	public static function account_tabs() {
+		return array(
+			'company'      => __( 'Companies', 'sm-core' ),
+			'professional' => __( 'Professionals', 'sm-core' ),
+			'engineer'     => __( 'Partner engineers', 'sm-core' ),
+			'client'       => __( 'Clients', 'sm-core' ),
+		);
+	}
+
+	/** URL of a tab of the page « Accounts ». */
+	public static function accounts_url( $class = 'company', array $args = array() ) {
+		return add_query_arg( array_merge( array( 'page' => 'sm-companies', 'class' => $class ), $args ), admin_url( 'admin.php' ) );
+	}
+
 	public static function page_companies() {
+		global $wpdb;
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended
-		if ( ! empty( $_GET['company'] ) ) {
-			self::page_company( absint( $_GET['company'] ) );
+		if ( ! empty( $_GET['company'] ) || ! empty( $_GET['id'] ) ) { // 0.15.0: « id » too (links of the e-mails and of SM Engineering).
+			self::page_company( absint( $_GET['company'] ?? $_GET['id'] ) );
 			return;
 		}
+		$tabs   = self::account_tabs();
 		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
 		$class  = isset( $_GET['class'] ) ? sanitize_key( wp_unslash( $_GET['class'] ) ) : '';
+		$class  = isset( $tabs[ $class ] ) ? $class : 'company';
 		$status = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
 		$paged  = max( 1, isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1 );
 		// phpcs:enable
-		$result = Companies::query( array( 'search' => $search, 'class' => $class, 'status' => $status, 'per_page' => 30, 'page' => $paged ) );
-		$labels = Companies::activity_labels();
-
-		echo '<div class="wrap sm-admin"><h1>' . esc_html__( 'Companies', 'sm-core' ) . '</h1>';
-		self::notice();
-		echo '<form method="get"><input type="hidden" name="page" value="sm-companies"><p class="search-box">';
-		echo '<select name="class"><option value="">' . esc_html__( 'All types', 'sm-core' ) . '</option>';
-		foreach ( Companies::class_labels() as $k => $l ) {
-			echo '<option value="' . esc_attr( $k ) . '"' . selected( $class, $k, false ) . '>' . esc_html( $l ) . '</option>';
+		$args = array( 'search' => $search, 'class' => $class, 'status' => $status, 'per_page' => 30, 'page' => $paged );
+		/**
+		 * Other extensions narrow the list (SM Subscriptions: filter by plan) with the ids / exclude_ids arguments.
+		 *
+		 * @param array  $args  Arguments of Companies::query().
+		 * @param string $class Tab shown.
+		 */
+		$args    = (array) apply_filters( 'sm_admin_accounts_query', $args, $class );
+		$result  = Companies::query( $args );
+		$labels  = Companies::activity_labels();
+		/** Columns added by other extensions after « Verification »: key => title. */
+		$extra   = (array) apply_filters( 'sm_admin_accounts_columns', array(), $class );
+		$t       = sm_table( 'companies' );
+		$counts  = array();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL
+		foreach ( (array) $wpdb->get_results( "SELECT account_class, COUNT(*) AS n FROM $t WHERE deleted_at IS NULL GROUP BY account_class" ) as $r ) {
+			$counts[ $r->account_class ] = (int) $r->n;
 		}
-		echo '</select> ';
+
+		echo '<div class="wrap sm-admin"><h1>' . esc_html__( 'Accounts', 'sm-core' ) . '</h1>';
+		self::notice();
+		echo '<nav class="nav-tab-wrapper sm-account-tabs">';
+		foreach ( $tabs as $k => $l ) {
+			printf( '<a href="%s" class="nav-tab%s">%s <span class="sm-count">%s</span></a>', esc_url( self::accounts_url( $k ) ), $k === $class ? ' nav-tab-active' : '', esc_html( $l ), esc_html( number_format_i18n( $counts[ $k ] ?? 0 ) ) );
+		}
+		echo '</nav>';
+		echo '<form method="get"><input type="hidden" name="page" value="sm-companies"><input type="hidden" name="class" value="' . esc_attr( $class ) . '"><p class="search-box">';
+		/** Filters added by other extensions (selects named like their query argument). */
+		do_action( 'sm_admin_accounts_filters', $class );
 		echo '<select name="status"><option value="">' . esc_html__( 'All statuses', 'sm-core' ) . '</option><option value="active"' . selected( $status, 'active', false ) . '>' . esc_html__( 'Active', 'sm-core' ) . '</option><option value="suspended"' . selected( $status, 'suspended', false ) . '>' . esc_html__( 'Suspended', 'sm-core' ) . '</option></select> ';
 		echo '<input type="search" name="s" value="' . esc_attr( $search ) . '"> <button class="button">' . esc_html__( 'Filter', 'sm-core' ) . '</button></p></form>';
-		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Company', 'sm-core' ) . '</th><th>' . esc_html__( 'Type', 'sm-core' ) . '</th><th>' . esc_html__( 'Activities', 'sm-core' ) . '</th><th>' . esc_html__( 'Wilaya', 'sm-core' ) . '</th><th>' . esc_html__( 'Verification', 'sm-core' ) . '</th><th>' . esc_html__( 'Status', 'sm-core' ) . '</th><th>' . esc_html__( 'Created', 'sm-core' ) . '</th></tr></thead><tbody>';
+		$head = '<th>' . esc_html__( 'Name', 'sm-core' ) . '</th>';
+		if ( in_array( $class, array( 'company', 'professional' ), true ) ) {
+			$head .= '<th>' . esc_html__( 'Activities', 'sm-core' ) . '</th>';
+		}
+		$head .= '<th>' . esc_html__( 'Wilaya', 'sm-core' ) . '</th><th>' . esc_html__( 'Verification', 'sm-core' ) . '</th>';
+		foreach ( $extra as $title ) {
+			$head .= '<th>' . esc_html( $title ) . '</th>';
+		}
+		$head .= '<th>' . esc_html__( 'Status', 'sm-core' ) . '</th><th>' . esc_html__( 'Created', 'sm-core' ) . '</th>';
+		$cols  = substr_count( $head, '<th>' );
+		echo '<table class="widefat striped"><thead><tr>' . $head . '</tr></thead><tbody>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		if ( ! $result['items'] ) {
-			echo '<tr><td colspan="7">' . esc_html__( 'No company yet.', 'sm-core' ) . '</td></tr>';
+			echo '<tr><td colspan="' . (int) $cols . '">' . esc_html__( 'No account here yet.', 'sm-core' ) . '</td></tr>';
 		}
 		foreach ( $result['items'] as $c ) {
-			$acts = implode( ', ', array_map( static fn( $a ) => $labels[ $a ] ?? $a, $c->activities ) );
-			printf(
-				'<tr><td><strong><a href="%s">%s</a></strong><br><code>%s</code></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
-				esc_url( admin_url( 'admin.php?page=sm-companies&company=' . $c->id ) ),
-				esc_html( $c->name ),
-				esc_html( $c->slug ),
-				esc_html( self::class_label( $c->account_class ) ),
-				esc_html( $acts ),
-				esc_html( $c->wilaya . ' ' . Wilayas::name( $c->wilaya, 'fr' ) ),
-				self::level_pill( (int) $c->verification_level ), // phpcs:ignore WordPress.Security.EscapeOutput
-				'active' === $c->status ? '<span class="sm-pill ok">' . esc_html__( 'Active', 'sm-core' ) . '</span>' : '<span class="sm-pill bad">' . esc_html__( 'Suspended', 'sm-core' ) . '</span>',
-				esc_html( get_date_from_gmt( $c->created_at, 'Y-m-d' ) )
-			);
+			echo '<tr><td><strong><a href="' . esc_url( admin_url( 'admin.php?page=sm-companies&company=' . $c->id ) ) . '">' . esc_html( $c->name ) . '</a></strong><br><code>' . esc_html( $c->slug ) . '</code></td>';
+			if ( in_array( $class, array( 'company', 'professional' ), true ) ) {
+				echo '<td>' . esc_html( implode( ', ', array_map( static fn( $a ) => $labels[ $a ] ?? $a, $c->activities ) ) ) . '</td>';
+			}
+			echo '<td>' . esc_html( $c->wilaya . ' ' . Wilayas::name( $c->wilaya, 'fr' ) ) . '</td><td>' . self::level_pill( (int) $c->verification_level ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			foreach ( array_keys( $extra ) as $key ) {
+				echo '<td>' . wp_kses_post( (string) apply_filters( 'sm_admin_accounts_cell', '', $key, $c ) ) . '</td>';
+			}
+			echo '<td>' . ( 'active' === $c->status ? '<span class="sm-pill ok">' . esc_html__( 'Active', 'sm-core' ) . '</span>' : '<span class="sm-pill bad">' . esc_html__( 'Suspended', 'sm-core' ) . '</span>' ) . '</td><td>' . esc_html( get_date_from_gmt( $c->created_at, 'Y-m-d' ) ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
 		$pages = (int) ceil( $result['total'] / 30 );
@@ -177,7 +225,8 @@ final class Admin {
 		$legal  = Companies::legal_numbers( $c );
 		$labels = Companies::activity_labels();
 		$req    = Verifications::latest( $c->id );
-		echo '<div class="wrap sm-admin"><h1>' . esc_html( $c->name ) . ' <a class="page-title-action" href="' . esc_url( sm_url( 'company', array( 'c' => $c->slug ) ) ) . '" target="_blank">' . esc_html__( 'View public page', 'sm-core' ) . '</a></h1>';
+		$tabs = self::account_tabs();
+		echo '<div class="wrap sm-admin"><p class="sm-crumb"><a href="' . esc_url( self::accounts_url( isset( $tabs[ $c->account_class ] ) ? $c->account_class : 'company' ) ) . '">← ' . esc_html( $tabs[ $c->account_class ] ?? __( 'Accounts', 'sm-core' ) ) . '</a></p><h1>' . esc_html( $c->name ) . ' <a class="page-title-action" href="' . esc_url( sm_url( 'company', array( 'c' => $c->slug ) ) ) . '" target="_blank">' . esc_html__( 'View public page', 'sm-core' ) . '</a></h1>';
 		self::notice();
 		echo '<table class="form-table"><tbody>';
 		$rows = array(
@@ -234,6 +283,10 @@ final class Admin {
 		submit_button( __( 'Save', 'sm-core' ) );
 		echo '</form>';
 
+		/** Sections of other extensions (SM Subscriptions: plan of the account). */
+		do_action( 'sm_admin_company_sections', $c );
+		self::message_box( $c );
+
 		if ( $req ) {
 			echo '<h2>' . esc_html__( 'Latest verification request', 'sm-core' ) . '</h2>';
 			self::request_box( $req, $c );
@@ -242,6 +295,51 @@ final class Admin {
 		self::audit_table( AuditLog::query( array( 'company_id' => $c->id, 'per_page' => 15 ) ) );
 		echo '<p><a href="' . esc_url( admin_url( 'admin.php?page=sm-audit&c=' . (int) $c->id ) ) . '">' . esc_html__( 'Full activity of this company', 'sm-core' ) . '</a></p>';
 		echo '</div>';
+	}
+
+	/** « Send a message to the member » (0.15.0): on the site and by e-mail, signed by the platform team. */
+	private static function message_box( $c ) {
+		$all   = Companies::member_ids( $c->id );
+		$owner = Companies::member_ids( $c->id, array( 'owner' ) );
+		echo '<h2 id="sm-message">' . esc_html__( 'Send a message to the member', 'sm-core' ) . '</h2>';
+		if ( ! $all ) {
+			echo '<p class="description">' . esc_html__( 'This account has no member to write to.', 'sm-core' ) . '</p>';
+			return;
+		}
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="sm-box">';
+		wp_nonce_field( 'sm_admin_message_' . $c->id );
+		echo '<input type="hidden" name="action" value="sm_admin_message"><input type="hidden" name="company" value="' . (int) $c->id . '">';
+		echo '<p><label for="sm-msg-to"><strong>' . esc_html__( 'Recipient', 'sm-core' ) . '</strong></label><br><select id="sm-msg-to" name="to">';
+		/* translators: %d: number of members. */
+		echo '<option value="all">' . esc_html( sprintf( _n( 'All the members of the account (%d)', 'All the members of the account (%d)', count( $all ), 'sm-core' ), count( $all ) ) ) . '</option>';
+		if ( $owner && count( $owner ) < count( $all ) ) {
+			echo '<option value="owner">' . esc_html__( 'The account manager only', 'sm-core' ) . '</option>';
+		}
+		echo '</select></p>';
+		echo '<p><label for="sm-msg-subject"><strong>' . esc_html__( 'Subject', 'sm-core' ) . '</strong></label><br><input id="sm-msg-subject" name="subject" class="large-text" maxlength="150" required></p>';
+		echo '<p><label for="sm-msg-text"><strong>' . esc_html__( 'Message', 'sm-core' ) . '</strong></label><br><textarea id="sm-msg-text" name="message" rows="5" class="large-text" maxlength="3000" required></textarea></p>';
+		/* translators: %s: platform name. */
+		echo '<p class="description">' . esc_html( sprintf( __( 'Sent in the name of « The %s team »: your name and your e-mail are never shown. The member receives it in the notifications of the site and by e-mail. The message is kept in the recent activity of the account.', 'sm-core' ), sm_brand_name() ) ) . '</p>';
+		submit_button( __( 'Send', 'sm-core' ), 'primary', 'submit', false );
+		echo '</form>';
+	}
+
+	public static function send_message() {
+		$id = isset( $_POST['company'] ) ? absint( $_POST['company'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
+		check_admin_referer( 'sm_admin_message_' . $id );
+		if ( ! current_user_can( 'sm_moderate' ) ) {
+			wp_die( '', 403 );
+		}
+		$c       = Companies::get( $id );
+		$subject = mb_substr( sanitize_text_field( wp_unslash( $_POST['subject'] ?? '' ) ), 0, 150 );
+		$message = mb_substr( sanitize_textarea_field( wp_unslash( $_POST['message'] ?? '' ) ), 0, 3000 );
+		$users   = $c ? Companies::member_ids( $id, 'owner' === ( $_POST['to'] ?? '' ) ? array( 'owner' ) : array() ) : array();
+		if ( ! $c || '' === $subject || '' === $message || ! $users ) {
+			self::back( 'sm-companies', array( 'company' => $id, 'updated' => false, 'sm_error' => __( 'Write a subject and a message.', 'sm-core' ) ) );
+		}
+		\SM\Core\Notifications\Notifications::notify( $users, 'platform.message', array( 'subject' => $subject, 'message' => $message ), $id );
+		AuditLog::add( 'admin.message_sent', 'company', $id, array( 'subject' => $subject, 'message' => $message, 'to' => count( $users ) ), null, $id );
+		self::back( 'sm-companies', array( 'company' => $id, 'updated' => false, 'sm_sent' => 1 ) );
 	}
 
 	private static function request_box( $req, $company ) {
@@ -469,7 +567,7 @@ final class Admin {
 		$note   = isset( $_POST['note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['note'] ) ) : '';
 		$result = Verifications::decide( $id, isset( $_POST['decision'] ) && 'approve' === $_POST['decision'], $note );
 		if ( is_wp_error( $result ) ) {
-			self::back( 'sm-verifications', array( 'updated' => null, 'sm_error' => rawurlencode( $result->get_error_message() ) ) );
+			self::back( 'sm-verifications', array( 'updated' => false, 'sm_error' => rawurlencode( $result->get_error_message() ) ) );
 		}
 		self::back( 'sm-verifications' );
 	}

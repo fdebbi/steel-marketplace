@@ -1,5 +1,12 @@
 # Changelog — sm-core
 
+## 0.15.0 — 2026-12-03 (avec sm-subscriptions 0.7.0)
+
+- *SM → Entreprises* devient **SM → Comptes**, avec un onglet par type de compte : Entreprises, Professionnels, Ingénieurs partenaires, Clients (avec leur nombre). La colonne « Activités » n'apparaît que pour les entreprises et les professionnels.
+- Fiche d'un compte : lien de retour vers son onglet ; nouveau bloc **« Envoyer un message au membre »** (tous les membres ou le responsable seulement, objet, message). Envoyé au nom de l'équipe de la plateforme (notification `platform.message` sur le site + e-mail), jamais au nom de l'administrateur ; gardé dans l'activité récente (`admin.message_sent`, « Message de l'équipe de la plateforme : « objet » »).
+- Points d'accroche pour les autres extensions : `sm_admin_accounts_columns`, `sm_admin_accounts_cell`, `sm_admin_accounts_filters`, `sm_admin_accounts_query`, `sm_admin_company_sections`. `Companies::query()` accepte `ids` et `exclude_ids`.
+- Correction : les liens `admin.php?page=sm-companies&id=…` (e-mails aux administrateurs, SM Engineering) ouvraient la liste au lieu de la fiche du compte.
+
 ## 0.14.0 — 2026-12-03 (avec sm-products 0.25.0 et le thème 0.68.0)
 
 - **Annonces enregistrées** (`Listings\Saved`, table `sm_saved_listings`, base v8) : le ♥ d'un membre est gardé dans son compte, sur tous ses appareils. Seule une annonce publiée peut être enregistrée ; 200 au plus par membre (les plus anciennes partent).

@@ -631,3 +631,11 @@ Validé sur la maquette 0.37.
 - Visiteur : ♥ dans le navigateur, ajouté au compte à la connexion. Annonce vendue, expirée ou retirée : gardée, grisée, avec son état et un lien vers des annonces semblables.
 - Vendeur : compteur ♥ dans *Mes annonces* (combien, jamais qui). La page *Statistiques* complète est un autre chantier.
 - Pour plus tard : alerte « le prix a baissé » sur une annonce enregistrée.
+
+## Comptes, formules et message de l'équipe (2026-12-03)
+
+- Validé : un seul menu **SM → Comptes** avec 4 onglets (Entreprises, Professionnels, Ingénieurs partenaires, Clients) plutôt que plusieurs menus.
+- Colonne « Formule d'abonnement » et filtre par formule : oui (entreprises et professionnels ; les ingénieurs partenaires et les clients n'ont pas de formule).
+- La formule se change sur la fiche du compte, pas dans la liste (éviter un changement par erreur). Pas de prix spécial par membre. « Prévenir le membre » coché par défaut.
+- Message au membre : au nom de « L'équipe ReuSteel », sur le site et par e-mail seulement (pas WhatsApp pour l'instant, pas de réponse dans le site : le membre répond à l'e-mail). Nom et e-mail de l'administrateur jamais montrés.
+- sm-core 0.15.0, sm-subscriptions 0.7.0.

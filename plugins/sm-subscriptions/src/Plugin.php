@@ -37,6 +37,7 @@ final class Plugin {
 		Proofs::init();
 		Cron::init();
 		Theme\Bridge::init();
+		Admin\Accounts::init(); // 0.7.0: SM → Accounts (SM Core 0.15.0); its notification and journal labels are needed outside wp-admin too.
 		add_filter( 'sm_dashboard_view_slugs', static fn( $slugs ) => array_merge( $slugs, array( 'plan' => 'abonnement', 'invoice' => 'facture', 'order' => 'commande' ) ) );
 		if ( is_admin() ) {
 			Admin\Admin::init();

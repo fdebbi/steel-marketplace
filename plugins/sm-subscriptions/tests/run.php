@@ -205,6 +205,38 @@ smsub_assert( true === apply_filters( 'sm_insights_access', true, Companies::get
 smsub_assert( 1 === Plans::all()['company']['business']['report'] && 0 === Plans::all()['professional']['artisan_premium']['report'], 'plans: report ticked for Business only by default' );
 smsub_assert( ! defined( 'SM_INSIGHTS_VERSION' ) || isset( Plans::limit_labels()['report'] ), 'admin: the « Business report » line of the plans' );
 
+echo "\n7. SM → Accounts: plan changed by the platform team (0.7.0)\n";
+use SM\Subscriptions\Admin\Accounts as SubAccounts;
+list( $u_ch, $c_ch ) = smsub_account( 'change', 'company', array( 'supplier' ) );
+smsub_assert( isset( apply_filters( 'sm_admin_accounts_columns', array(), 'company' )['plan'] ) && ! apply_filters( 'sm_admin_accounts_columns', array(), 'engineer' ) && ! apply_filters( 'sm_admin_accounts_columns', array(), 'client' ), 'column « Plan » for companies and professionals only' );
+smsub_assert( false !== strpos( apply_filters( 'sm_admin_accounts_cell', '', 'plan', Companies::get( $c_ch ) ), Plans::name( 'free', 'company' ) ), 'list: free plan shown' );
+SubAccounts::change( Companies::get( $c_ch ), 'business', 3, 'salon', true );
+$ch = Subscriptions::plan_of( $c_ch );
+smsub_assert( 'business' === $ch['code'] && 'manual' === $ch['sub']->period && 'salon' === $ch['sub']->note && abs( strtotime( $ch['sub']->ends_at . ' UTC' ) - strtotime( '+3 months' ) ) < 120, 'Business for 3 months, note kept' );
+$cell = apply_filters( 'sm_admin_accounts_cell', '', 'plan', Companies::get( $c_ch ) );
+smsub_assert( false !== strpos( $cell, 'Business' ) && false !== strpos( $cell, wp_date( 'd/m/Y', strtotime( '+3 months' ) ) ), 'list: plan and end date' );
+$n_ch = SM\Core\Notifications\Notifications::for_user( $u_ch, 1 );
+smsub_assert( $n_ch && 'sub.changed' === $n_ch[0]->type, 'member told: « Your plan has changed »' );
+$_GET['plan'] = 'business';
+$fq = apply_filters( 'sm_admin_accounts_query', array(), 'company' );
+smsub_assert( in_array( $c_ch, $fq['ids'], true ), 'filter « Business »: the account is in' );
+$_GET['plan'] = 'free';
+$fq = apply_filters( 'sm_admin_accounts_query', array(), 'company' );
+smsub_assert( in_array( $c_ch, $fq['exclude_ids'], true ), 'filter « Discovery »: the account is left out' );
+unset( $_GET['plan'] );
+smsub_listing( $c_ch, 100, 'products', 3 );
+smsub_listing( $c_ch, 100, 'products', 2 );
+for ( $i = 0; $i < 6; $i++ ) {
+	smsub_listing( $c_ch, 100, 'products', 1 );
+}
+$before_n = count( SM\Core\Notifications\Notifications::for_user( $u_ch, 50 ) );
+SubAccounts::change( Companies::get( $c_ch ), 'free', 12, '', false );
+$types_after = wp_list_pluck( array_slice( SM\Core\Notifications\Notifications::for_user( $u_ch, 50 ), 0, count( SM\Core\Notifications\Notifications::for_user( $u_ch, 50 ) ) - $before_n ), 'type' );
+smsub_assert( 'free' === Subscriptions::plan_of( $c_ch )['code'], 'back to the free plan at once' );
+smsub_assert( ! in_array( 'sub.changed', $types_after, true ) && ! in_array( 'sub.ended', $types_after, true ), 'member not told when the box is unticked' );
+smsub_assert( 3 === (int) $GLOBALS['wpdb']->get_var( $GLOBALS['wpdb']->prepare( "SELECT COUNT(*) FROM {$GLOBALS['wpdb']->prefix}sm_products WHERE company_id = %d AND status = 'paused'", $c_ch ) ), 'listings beyond the free plan paused (nothing deleted)' );
+smsub_assert( has_action( 'sm_subscription_ended', array( SM\Subscriptions\Notifications::class, 'on_ended' ) ), 'automatic « Your plan has ended » back for the other cases' );
+
 smsub_cleanup();
 null === $settings_before ? delete_option( Settings::OPTION ) : update_option( Settings::OPTION, $settings_before, false );
 $t = $GLOBALS['smsub_t'];

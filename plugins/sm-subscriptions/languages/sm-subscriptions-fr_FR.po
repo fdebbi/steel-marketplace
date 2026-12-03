@@ -45,6 +45,197 @@ msgstr "ReuSteel"
 msgid "SM Subscriptions needs the SM Core plugin. Activate it first."
 msgstr "SM Subscriptions a besoin de l’extension SM Core. Activez-la d’abord."
 
+#: src/Admin/Accounts.php:44 src/Admin/Accounts.php:113
+msgid "Subscription plan"
+msgstr "Formule d’abonnement"
+
+#: src/Admin/Accounts.php:62 src/Admin/Accounts.php:118
+#: src/Admin/Admin.php:219
+msgid "founding member"
+msgstr "membre fondateur"
+
+#. translators: %s: date.
+#: src/Admin/Accounts.php:65
+msgid "until %s"
+msgstr "jusqu’au %s"
+
+#: src/Admin/Accounts.php:74
+msgid "All plans"
+msgstr "Toutes les formules"
+
+#: src/Admin/Accounts.php:115
+msgid "Plan changed."
+msgstr "Formule changée."
+
+#: src/Admin/Accounts.php:118
+msgid "Plan in force"
+msgstr "Formule actuelle"
+
+#. translators: 1: founding members, 2: places left.
+#: src/Admin/Accounts.php:120 src/Admin/Accounts.php:123
+#: src/Admin/Admin.php:215
+msgid "Until"
+msgstr "Jusqu’au"
+
+#: src/Admin/Accounts.php:121 src/Admin/Accounts.php:166
+msgid "Origin"
+msgstr "Origine"
+
+#: src/Admin/Accounts.php:123
+msgid "no end (free plan)"
+msgstr "sans fin (formule gratuite)"
+
+#: src/Admin/Accounts.php:130
+msgid "New plan"
+msgstr "Nouvelle formule"
+
+#. translators: %s: name of the free plan.
+#: src/Admin/Accounts.php:135
+msgid "%s — stops the paid plan"
+msgstr "%s — arrête la formule payante"
+
+#. translators: 1: plan name, 2: price.
+#: src/Admin/Accounts.php:138
+msgid "%1$s — %2$s DA/month"
+msgstr "%1$s — %2$s DA/mois"
+
+#: src/Admin/Accounts.php:142
+msgid "Length"
+msgstr "Durée"
+
+#. translators: %d: number of months.
+#: src/Admin/Accounts.php:145
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d mois"
+msgstr[1] "%d mois"
+
+#: src/Admin/Accounts.php:148
+msgid ""
+"Same plan as now: the months are added after its end. Another plan: it "
+"starts today and replaces the current one. A lower plan pauses what goes "
+"beyond its limits; nothing is deleted."
+msgstr ""
+"Même formule qu’aujourd’hui : les mois s’ajoutent après sa fin. Autre "
+"formule : elle commence aujourd’hui et remplace l’actuelle. Une formule "
+"inférieure met en pause ce qui dépasse ses limites ; rien n’est supprimé."
+
+#: src/Admin/Accounts.php:149
+msgid "Internal note (the member does not see it)"
+msgstr "Note interne (le membre ne la voit pas)"
+
+#: src/Admin/Accounts.php:150
+msgid "Tell the member (notification on the site and e-mail)"
+msgstr "Prévenir le membre (notification sur le site et e-mail)"
+
+#: src/Admin/Accounts.php:151
+msgid "Change the plan"
+msgstr "Changer la formule"
+
+#: src/Admin/Accounts.php:156
+msgid "History of the plans"
+msgstr "Historique des formules"
+
+#: src/Admin/Accounts.php:158
+msgid "No paid plan yet: the account has always been on the free plan."
+msgstr ""
+"Aucune formule payante pour l’instant : le compte a toujours été en formule "
+"gratuite."
+
+#: src/Admin/Accounts.php:161
+msgid "In force"
+msgstr "En cours"
+
+#: src/Admin/Accounts.php:162
+msgid "Replaced"
+msgstr "Remplacée"
+
+#: src/Admin/Accounts.php:163
+msgid "Stopped"
+msgstr "Arrêtée"
+
+#: src/Admin/Accounts.php:164
+msgid "Ended"
+msgstr "Terminée"
+
+#. translators: 1: founding members, 2: places left.
+#: src/Admin/Accounts.php:166 src/Admin/Admin.php:215 src/Admin/Admin.php:228
+msgid "Plan"
+msgstr "Formule"
+
+#: src/Admin/Accounts.php:166
+msgid "From"
+msgstr "Du"
+
+#: src/Admin/Accounts.php:166
+msgid "To"
+msgstr "Au"
+
+#: src/Admin/Accounts.php:166
+msgid "State"
+msgstr "État"
+
+#. translators: 1: founding members, 2: places left.
+#: src/Admin/Accounts.php:166 src/Admin/Admin.php:215 src/Admin/Admin.php:234
+msgid "Note"
+msgstr "Note"
+
+#: src/Admin/Accounts.php:185
+msgid "This plan is not for this type of account."
+msgstr "Cette formule n’est pas prévue pour ce type de compte."
+
+#: src/Admin/Accounts.php:232
+msgid "Your plan has changed"
+msgstr "Votre formule a changé"
+
+#. translators: 1: plan name, 2: date.
+#: src/Admin/Accounts.php:235
+msgid ""
+"The platform team changed your plan: you are now on the plan %1$s until "
+"%2$s."
+msgstr ""
+"L’équipe de la plateforme a changé votre formule : vous êtes maintenant en "
+"formule %1$s jusqu’au %2$s."
+
+#. translators: %s: plan name.
+#: src/Admin/Accounts.php:237
+msgid ""
+"The platform team changed your plan: your account is now on the free plan "
+"%s."
+msgstr ""
+"L’équipe de la plateforme a changé votre formule : votre compte est "
+"maintenant en formule gratuite %s."
+
+#: src/Admin/Accounts.php:247
+msgid "Plan changed by the platform team"
+msgstr "Formule changée par l’équipe"
+
+#: src/Admin/Accounts.php:248
+msgid "Plan given by hand"
+msgstr "Formule attribuée à la main"
+
+#: src/Admin/Accounts.php:249
+msgid "Plan stopped by the platform team"
+msgstr "Formule arrêtée par l’équipe"
+
+#. translators: %s: order reference.
+#: src/Admin/Accounts.php:257
+msgid "Order %s"
+msgstr "Commande %s"
+
+#: src/Admin/Accounts.php:260
+msgid "Founding member offer"
+msgstr "Offre membre fondateur"
+
+#: src/Admin/Accounts.php:262
+msgid "Given by the platform team"
+msgstr "Attribuée par l’équipe"
+
+#. translators: %s: name of the free plan.
+#: src/Admin/Accounts.php:269
+msgid "%s (free)"
+msgstr "%s (gratuite)"
+
 #: src/Admin/Admin.php:36 src/Admin/Admin.php:83
 msgid "Subscriptions"
 msgstr "Abonnements"
@@ -172,25 +363,6 @@ msgstr "Indiquez le motif du refus."
 #: src/Admin/Admin.php:214
 msgid "Founding members: %1$d (places left: %2$d)."
 msgstr "Membres fondateurs : %1$d (places restantes : %2$d)."
-
-#. translators: 1: founding members, 2: places left.
-#: src/Admin/Admin.php:215 src/Admin/Admin.php:228
-msgid "Plan"
-msgstr "Formule"
-
-#. translators: 1: founding members, 2: places left.
-#: src/Admin/Admin.php:215
-msgid "Until"
-msgstr "Jusqu’au"
-
-#. translators: 1: founding members, 2: places left.
-#: src/Admin/Admin.php:215 src/Admin/Admin.php:234
-msgid "Note"
-msgstr "Note"
-
-#: src/Admin/Admin.php:219
-msgid "founding member"
-msgstr "membre fondateur"
 
 #: src/Admin/Admin.php:221
 msgid "Stop this plan now? What goes beyond the free plan will be paused."

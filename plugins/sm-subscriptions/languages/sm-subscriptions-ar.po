@@ -44,6 +44,194 @@ msgstr "ReuSteel"
 msgid "SM Subscriptions needs the SM Core plugin. Activate it first."
 msgstr "تحتاج SM Subscriptions إلى إضافة SM Core. فعّلها أولا."
 
+#: src/Admin/Accounts.php:44 src/Admin/Accounts.php:113
+msgid "Subscription plan"
+msgstr "صيغة الاشتراك"
+
+#: src/Admin/Accounts.php:62 src/Admin/Accounts.php:118
+#: src/Admin/Admin.php:219
+msgid "founding member"
+msgstr "عضو مؤسس"
+
+#. translators: %s: date.
+#: src/Admin/Accounts.php:65
+msgid "until %s"
+msgstr "حتى %s"
+
+#: src/Admin/Accounts.php:74
+msgid "All plans"
+msgstr "كل الصيغ"
+
+#: src/Admin/Accounts.php:115
+msgid "Plan changed."
+msgstr "تم تغيير الصيغة."
+
+#: src/Admin/Accounts.php:118
+msgid "Plan in force"
+msgstr "الصيغة الحالية"
+
+#. translators: 1: founding members, 2: places left.
+#: src/Admin/Accounts.php:120 src/Admin/Accounts.php:123
+#: src/Admin/Admin.php:215
+msgid "Until"
+msgstr "حتى"
+
+#: src/Admin/Accounts.php:121 src/Admin/Accounts.php:166
+msgid "Origin"
+msgstr "المصدر"
+
+#: src/Admin/Accounts.php:123
+msgid "no end (free plan)"
+msgstr "بدون نهاية (صيغة مجانية)"
+
+#: src/Admin/Accounts.php:130
+msgid "New plan"
+msgstr "الصيغة الجديدة"
+
+#. translators: %s: name of the free plan.
+#: src/Admin/Accounts.php:135
+msgid "%s — stops the paid plan"
+msgstr "%s — توقف الصيغة المدفوعة"
+
+#. translators: 1: plan name, 2: price.
+#: src/Admin/Accounts.php:138
+msgid "%1$s — %2$s DA/month"
+msgstr "%1$s — %2$s دج/شهر"
+
+#: src/Admin/Accounts.php:142
+msgid "Length"
+msgstr "المدة"
+
+#. translators: %d: number of months.
+#: src/Admin/Accounts.php:145
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d شهر"
+msgstr[1] "شهر واحد"
+msgstr[2] "شهران"
+msgstr[3] "%d أشهر"
+msgstr[4] "%d شهرًا"
+msgstr[5] "%d شهر"
+
+#: src/Admin/Accounts.php:148
+msgid ""
+"Same plan as now: the months are added after its end. Another plan: it "
+"starts today and replaces the current one. A lower plan pauses what goes "
+"beyond its limits; nothing is deleted."
+msgstr ""
+"نفس الصيغة الحالية: تُضاف الأشهر بعد نهايتها. صيغة أخرى: تبدأ اليوم وتحل محل"
+" الحالية. الصيغة الأدنى توقف مؤقتًا ما يتجاوز حدودها، ولا يُحذف شيء."
+
+#: src/Admin/Accounts.php:149
+msgid "Internal note (the member does not see it)"
+msgstr "ملاحظة داخلية (لا يراها العضو)"
+
+#: src/Admin/Accounts.php:150
+msgid "Tell the member (notification on the site and e-mail)"
+msgstr "إعلام العضو (إشعار في الموقع وبريد إلكتروني)"
+
+#: src/Admin/Accounts.php:151
+msgid "Change the plan"
+msgstr "تغيير الصيغة"
+
+#: src/Admin/Accounts.php:156
+msgid "History of the plans"
+msgstr "سجل الصيغ"
+
+#: src/Admin/Accounts.php:158
+msgid "No paid plan yet: the account has always been on the free plan."
+msgstr "لا توجد صيغة مدفوعة بعد: كان الحساب دائمًا على الصيغة المجانية."
+
+#: src/Admin/Accounts.php:161
+msgid "In force"
+msgstr "سارية"
+
+#: src/Admin/Accounts.php:162
+msgid "Replaced"
+msgstr "استُبدلت"
+
+#: src/Admin/Accounts.php:163
+msgid "Stopped"
+msgstr "أُوقفت"
+
+#: src/Admin/Accounts.php:164
+msgid "Ended"
+msgstr "انتهت"
+
+#. translators: 1: founding members, 2: places left.
+#: src/Admin/Accounts.php:166 src/Admin/Admin.php:215 src/Admin/Admin.php:228
+msgid "Plan"
+msgstr "الصيغة"
+
+#: src/Admin/Accounts.php:166
+msgid "From"
+msgstr "من"
+
+#: src/Admin/Accounts.php:166
+msgid "To"
+msgstr "إلى"
+
+#: src/Admin/Accounts.php:166
+msgid "State"
+msgstr "الحالة"
+
+#. translators: 1: founding members, 2: places left.
+#: src/Admin/Accounts.php:166 src/Admin/Admin.php:215 src/Admin/Admin.php:234
+msgid "Note"
+msgstr "ملاحظة"
+
+#: src/Admin/Accounts.php:185
+msgid "This plan is not for this type of account."
+msgstr "هذه الصيغة ليست مخصصة لهذا النوع من الحسابات."
+
+#: src/Admin/Accounts.php:232
+msgid "Your plan has changed"
+msgstr "تغيّرت صيغة اشتراكك"
+
+#. translators: 1: plan name, 2: date.
+#: src/Admin/Accounts.php:235
+msgid ""
+"The platform team changed your plan: you are now on the plan %1$s until "
+"%2$s."
+msgstr "غيّر فريق المنصة صيغة اشتراكك: أنت الآن على صيغة %1$s حتى %2$s."
+
+#. translators: %s: plan name.
+#: src/Admin/Accounts.php:237
+msgid ""
+"The platform team changed your plan: your account is now on the free plan "
+"%s."
+msgstr "غيّر فريق المنصة صيغة اشتراكك: حسابك الآن على الصيغة المجانية %s."
+
+#: src/Admin/Accounts.php:247
+msgid "Plan changed by the platform team"
+msgstr "غيّر الفريق الصيغة"
+
+#: src/Admin/Accounts.php:248
+msgid "Plan given by hand"
+msgstr "صيغة مُنحت يدويًا"
+
+#: src/Admin/Accounts.php:249
+msgid "Plan stopped by the platform team"
+msgstr "أوقف الفريق الصيغة"
+
+#. translators: %s: order reference.
+#: src/Admin/Accounts.php:257
+msgid "Order %s"
+msgstr "الطلب %s"
+
+#: src/Admin/Accounts.php:260
+msgid "Founding member offer"
+msgstr "عرض العضو المؤسس"
+
+#: src/Admin/Accounts.php:262
+msgid "Given by the platform team"
+msgstr "منحها الفريق"
+
+#. translators: %s: name of the free plan.
+#: src/Admin/Accounts.php:269
+msgid "%s (free)"
+msgstr "%s (مجانية)"
+
 #: src/Admin/Admin.php:36 src/Admin/Admin.php:83
 msgid "Subscriptions"
 msgstr "الاشتراكات"
@@ -170,25 +358,6 @@ msgstr "اذكر سبب الرفض."
 #: src/Admin/Admin.php:214
 msgid "Founding members: %1$d (places left: %2$d)."
 msgstr "الأعضاء المؤسسون: %1$d (الأماكن المتبقية: %2$d)."
-
-#. translators: 1: founding members, 2: places left.
-#: src/Admin/Admin.php:215 src/Admin/Admin.php:228
-msgid "Plan"
-msgstr "الاشتراك"
-
-#. translators: 1: founding members, 2: places left.
-#: src/Admin/Admin.php:215
-msgid "Until"
-msgstr "إلى غاية"
-
-#. translators: 1: founding members, 2: places left.
-#: src/Admin/Admin.php:215 src/Admin/Admin.php:234
-msgid "Note"
-msgstr "ملاحظة"
-
-#: src/Admin/Admin.php:219
-msgid "founding member"
-msgstr "عضو مؤسس"
 
 #: src/Admin/Admin.php:221
 msgid "Stop this plan now? What goes beyond the free plan will be paused."
