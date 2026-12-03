@@ -624,3 +624,10 @@ Validé sur la maquette 0.37.
 - Professionnels et entreprises sans photo / logo : image ReuSteel par défaut (une par classe), modifiable dans *SM → Réglages*, jamais enregistrée dans les comptes (sm-core 0.13.0, thème 0.67.0). Clients (non publics) : initiales ; ingénieurs : photo obligatoire.
 - Annuaires : comptes sponsorisés d'abord, puis les derniers inscrits ; avoir une photo ne change pas le classement.
 - Rappel « Ajoutez votre photo » dans la vue d'ensemble tant que l'image par défaut est affichée ; « Plus tard » le cache 30 jours.
+
+## Annonces enregistrées (2026-12-03)
+
+- L'onglet *Achat → Annonces enregistrées* affichait « cette rubrique arrive avec son extension » : le ♥ n'enregistrait que dans le navigateur. Validé : les favoris sont gardés dans le compte (sm-core 0.14.0, sm-products 0.25.0, thème 0.68.0).
+- Visiteur : ♥ dans le navigateur, ajouté au compte à la connexion. Annonce vendue, expirée ou retirée : gardée, grisée, avec son état et un lien vers des annonces semblables.
+- Vendeur : compteur ♥ dans *Mes annonces* (combien, jamais qui). La page *Statistiques* complète est un autre chantier.
+- Pour plus tard : alerte « le prix a baissé » sur une annonce enregistrée.

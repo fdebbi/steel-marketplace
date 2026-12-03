@@ -2,14 +2,14 @@
 # This file is distributed under the Proprietary.
 msgid ""
 msgstr ""
-"Project-Id-Version: SM Marketplace 0.66.2\n"
+"Project-Id-Version: SM Marketplace 0.68.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sm-marketplace\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T19:44:48+00:00\n"
+"POT-Creation-Date: 2026-12-03T08:04:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: sm-marketplace\n"
@@ -376,39 +376,44 @@ msgid "Removed from saved listings"
 msgstr ""
 
 #: inc/assets.php:71
+#: template-parts/dashboard/saved.php:66
+msgid "This listing is no longer available."
+msgstr ""
+
+#: inc/assets.php:72
 msgid "Uploaded"
 msgstr ""
 
 #. translators: %s: file name.
-#: inc/assets.php:73
+#: inc/assets.php:74
 msgid "Remove %s"
 msgstr ""
 
-#: inc/assets.php:74
+#: inc/assets.php:75
 msgid "Add other files"
 msgstr ""
 
-#: inc/assets.php:75
+#: inc/assets.php:76
 msgid "Too many files: the extra ones were not added."
 msgstr ""
 
-#: inc/assets.php:76
+#: inc/assets.php:77
 msgid "Will be deleted when you save"
 msgstr ""
 
-#: inc/assets.php:77
+#: inc/assets.php:78
 msgid "Will be replaced when you save"
 msgstr ""
 
-#: inc/assets.php:78
+#: inc/assets.php:79
 #: template-parts/components/ai-describe-button.php:39
 msgid "Undo"
 msgstr ""
 
-#: inc/assets.php:79
+#: inc/assets.php:80
 #: inc/template-tags.php:614
 #: inc/template-tags.php:620
-#: template-parts/components/my-products.php:139
+#: template-parts/components/my-products.php:142
 #: template-parts/components/portfolio-grid.php:30
 #: template-parts/components/rfq-single.php:138
 #: template-parts/dashboard/listings.php:54
@@ -416,7 +421,7 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: inc/assets.php:80
+#: inc/assets.php:81
 #: template-parts/components/enquiry-form.php:29
 #: template-parts/components/listing-place.php:82
 #: templates/company-profile.php:270
@@ -425,102 +430,102 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: inc/assets.php:81
+#: inc/assets.php:82
 msgid "Previous photo"
 msgstr ""
 
-#: inc/assets.php:82
+#: inc/assets.php:83
 msgid "Next photo"
 msgstr ""
 
-#: inc/assets.php:83
+#: inc/assets.php:84
 msgid "Original size"
 msgstr ""
 
-#: inc/assets.php:84
+#: inc/assets.php:85
 msgid "Fill in this field."
 msgstr ""
 
-#: inc/assets.php:85
+#: inc/assets.php:86
 msgid "Check this e-mail address."
 msgstr ""
 
-#: inc/assets.php:86
+#: inc/assets.php:87
 msgid "Check this field."
 msgstr ""
 
 #. translators: %d: number of fields.
-#: inc/assets.php:88
+#: inc/assets.php:89
 msgid "To complete or correct (%d)"
 msgstr ""
 
-#: inc/assets.php:89
+#: inc/assets.php:90
 msgid "Complete"
 msgstr ""
 
-#: inc/assets.php:90
+#: inc/assets.php:91
 msgid "Please note"
 msgstr ""
 
-#: inc/assets.php:137
+#: inc/assets.php:138
 msgid "Company position. Drag it, or use the arrow keys."
 msgstr ""
 
-#: inc/assets.php:138
+#: inc/assets.php:139
 #: template-parts/components/location-map.php:68
 msgid "No position yet."
 msgstr ""
 
-#: inc/assets.php:139
+#: inc/assets.php:140
 msgid "Drag the marker to your exact address, or click the map."
 msgstr ""
 
-#: inc/assets.php:140
+#: inc/assets.php:141
 msgid "Position placed:"
 msgstr ""
 
-#: inc/assets.php:141
+#: inc/assets.php:142
 msgid "Current location found:"
 msgstr ""
 
 #. translators: %d: accuracy in metres.
-#: inc/assets.php:143
+#: inc/assets.php:144
 msgid "Approximate (about %d m): drag the marker to correct it."
 msgstr ""
 
-#: inc/assets.php:144
+#: inc/assets.php:145
 msgid "Looking for your location…"
 msgstr ""
 
-#: inc/assets.php:145
+#: inc/assets.php:146
 msgid "Location access was refused. Allow it in your browser, or place the marker by hand."
 msgstr ""
 
-#: inc/assets.php:146
+#: inc/assets.php:147
 msgid "Your location could not be found. Place the marker by hand."
 msgstr ""
 
-#: inc/assets.php:147
+#: inc/assets.php:148
 msgid "Finding your location took too long. Try again or place the marker by hand."
 msgstr ""
 
-#: inc/assets.php:148
+#: inc/assets.php:149
 msgid "Your browser only shares your location on a secure (https) site. Place the marker by hand."
 msgstr ""
 
-#: inc/assets.php:149
+#: inc/assets.php:150
 msgid "This position is outside Algeria. Place the marker on your address."
 msgstr ""
 
-#: inc/assets.php:150
+#: inc/assets.php:151
 msgid "Wilaya changed: place the marker again on your address."
 msgstr ""
 
-#: inc/assets.php:151
+#: inc/assets.php:152
 msgid "Commune changed: place the marker again on the exact place."
 msgstr ""
 
-#: inc/assets.php:152
+#: inc/assets.php:153
 msgid "Position removed. It will be deleted when you save."
 msgstr ""
 
@@ -1591,7 +1596,7 @@ msgstr ""
 
 #: template-parts/components/ai-describe-button.php:43
 #: template-parts/components/ai-gate.php:27
-#: template-parts/components/my-products.php:166
+#: template-parts/components/my-products.php:169
 #: template-parts/dashboard/settings.php:46
 #: template-parts/dashboard/stock-prices.php:22
 #: templates/front-page-template.php:257
@@ -2582,7 +2587,7 @@ msgstr ""
 #: template-parts/components/mission-request-form.php:385
 #: template-parts/components/mission-request-form.php:450
 #: template-parts/components/mission-request-form.php:463
-#: template-parts/components/my-products.php:182
+#: template-parts/components/my-products.php:185
 #: template-parts/components/plate-fields.php:219
 #: template-parts/components/product-form.php:133
 #: template-parts/components/product-form.php:139
@@ -4708,18 +4713,30 @@ msgstr ""
 msgid "Urgent until %s"
 msgstr ""
 
-#. translators: %d: number of products.
+#. translators: %d: number of members.
 #: template-parts/components/my-products.php:114
+msgid "Saved by %d member"
+msgid_plural "Saved by %d members"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of members.
+#: template-parts/components/my-products.php:114
+msgid "saved"
+msgstr ""
+
+#. translators: %d: number of products.
+#: template-parts/components/my-products.php:117
 msgid "Lot of %d product"
 msgid_plural "Lot of %d products"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-parts/components/my-products.php:117
+#: template-parts/components/my-products.php:120
 msgid "Sold in:"
 msgstr ""
 
-#: template-parts/components/my-products.php:123
+#: template-parts/components/my-products.php:126
 #: template-parts/components/portfolio-grid.php:27
 #: template-parts/components/rfq-single.php:127
 #: template-parts/components/stock-warehouse.php:168
@@ -4735,94 +4752,94 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: template-parts/components/my-products.php:128
+#: template-parts/components/my-products.php:131
 msgid "Undo this lot? Its products go back on sale one by one."
 msgstr ""
 
-#: template-parts/components/my-products.php:128
+#: template-parts/components/my-products.php:131
 msgid "Undo the lot"
 msgstr ""
 
-#: template-parts/components/my-products.php:131
+#: template-parts/components/my-products.php:134
 msgid "Mark as sold"
 msgstr ""
 
-#: template-parts/components/my-products.php:132
-#: template-parts/components/my-products.php:136
+#: template-parts/components/my-products.php:135
+#: template-parts/components/my-products.php:139
 msgid "Withdraw"
 msgstr ""
 
-#: template-parts/components/my-products.php:134
+#: template-parts/components/my-products.php:137
 msgid "Publish again"
 msgstr ""
 
-#: template-parts/components/my-products.php:139
+#: template-parts/components/my-products.php:142
 msgid "Delete this product for good?"
 msgstr ""
 
-#: template-parts/components/my-products.php:145
+#: template-parts/components/my-products.php:148
 msgid "More visibility:"
 msgstr ""
 
-#: template-parts/components/my-products.php:148
+#: template-parts/components/my-products.php:151
 msgid "Back to the top"
 msgstr ""
 
 #. translators: %d: days.
-#: template-parts/components/my-products.php:150
+#: template-parts/components/my-products.php:153
 msgid "Urgent badge, %d days"
 msgstr ""
 
 #. translators: %d: days.
-#: template-parts/components/my-products.php:152
+#: template-parts/components/my-products.php:155
 msgid "Featured, %d days"
 msgstr ""
 
-#: template-parts/components/my-products.php:166
+#: template-parts/components/my-products.php:169
 msgid "Paused because it went beyond your plan. Nothing was deleted: publish it again when there is room, or choose a higher plan."
 msgstr ""
 
-#: template-parts/components/my-products.php:178
-#: template-parts/components/my-products.php:202
+#: template-parts/components/my-products.php:181
+#: template-parts/components/my-products.php:205
 msgid "Tick the listings to group."
 msgstr ""
 
-#: template-parts/components/my-products.php:182
+#: template-parts/components/my-products.php:185
 msgid "Title of the lot"
 msgstr ""
 
-#: template-parts/components/my-products.php:183
+#: template-parts/components/my-products.php:186
 msgid "e.g. Lot from a dismantled hangar"
 msgstr ""
 
-#: template-parts/components/my-products.php:186
+#: template-parts/components/my-products.php:189
 #: template-parts/components/product-tech.php:694
 msgid "Price of the lot"
 msgstr ""
 
-#: template-parts/components/my-products.php:186
+#: template-parts/components/my-products.php:189
 msgid "empty = sum of the prices"
 msgstr ""
 
-#: template-parts/components/my-products.php:190
+#: template-parts/components/my-products.php:193
 msgid "The ticked products are no longer sold separately while the lot exists. \"Undo the lot\" puts them back on sale one by one."
 msgstr ""
 
-#: template-parts/components/my-products.php:191
+#: template-parts/components/my-products.php:194
 msgid "Group into a lot"
 msgstr ""
 
-#: template-parts/components/my-products.php:202
+#: template-parts/components/my-products.php:205
 msgid "1 listing ticked: tick at least one more."
 msgstr ""
 
 #. translators: 1: number of listings, 2: weight in kg.
-#: template-parts/components/my-products.php:202
+#: template-parts/components/my-products.php:205
 msgid "%1$s listings ticked · %2$s kg"
 msgstr ""
 
 #. translators: 1: number of listings, 2: weight in kg.
-#: template-parts/components/my-products.php:202
+#: template-parts/components/my-products.php:205
 msgid "The products of a lot must be in the same wilaya."
 msgstr ""
 
@@ -8920,6 +8937,87 @@ msgstr ""
 msgid "Compare the offers"
 msgstr ""
 
+#: template-parts/dashboard/saved.php:15
+msgid "This section comes with its extension"
+msgstr ""
+
+#: template-parts/dashboard/saved.php:15
+msgid "The layout is ready; the content will be provided by the matching extension."
+msgstr ""
+
+#: template-parts/dashboard/saved.php:22
+msgctxt "one saved listing"
+msgid "Sold"
+msgstr ""
+
+#: template-parts/dashboard/saved.php:23
+msgctxt "one saved listing"
+msgid "Expired"
+msgstr ""
+
+#: template-parts/dashboard/saved.php:24
+msgctxt "one saved listing"
+msgid "No longer available"
+msgstr ""
+
+#: template-parts/dashboard/saved.php:32
+msgid "No saved listing"
+msgstr ""
+
+#: template-parts/dashboard/saved.php:33
+msgid "Tap ♥ on a listing to find it here, on all your devices."
+msgstr ""
+
+#: template-parts/dashboard/saved.php:34
+msgid "Browse the listings"
+msgstr ""
+
+#: template-parts/dashboard/saved.php:41
+msgid "Saved in your account: you find them on all your devices."
+msgstr ""
+
+#: template-parts/dashboard/saved.php:42
+msgid "Filter the saved listings"
+msgstr ""
+
+#: template-parts/dashboard/saved.php:43
+msgctxt "saved listings"
+msgid "All"
+msgstr ""
+
+#: template-parts/dashboard/saved.php:44
+msgctxt "saved listings"
+msgid "Available"
+msgstr ""
+
+#: template-parts/dashboard/saved.php:46
+msgctxt "saved listings"
+msgid "No longer available"
+msgstr ""
+
+#: template-parts/dashboard/saved.php:51
+msgid "Nothing here"
+msgstr ""
+
+#: template-parts/dashboard/saved.php:51
+#: templates/front-page-template.php:154
+msgid "See all"
+msgstr ""
+
+#: template-parts/dashboard/saved.php:67
+msgid "See similar listings"
+msgstr ""
+
+#. translators: %s: date.
+#: template-parts/dashboard/saved.php:71
+msgid "Saved on %s"
+msgstr ""
+
+#: template-parts/dashboard/saved.php:74
+msgctxt "one saved listing"
+msgid "Remove"
+msgstr ""
+
 #: template-parts/dashboard/services.php:25
 msgid "Paused"
 msgstr ""
@@ -10902,10 +11000,6 @@ msgstr ""
 
 #: templates/front-page-template.php:153
 msgid "Featured listings"
-msgstr ""
-
-#: templates/front-page-template.php:154
-msgid "See all"
 msgstr ""
 
 #: templates/front-page-template.php:167

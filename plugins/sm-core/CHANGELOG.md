@@ -1,5 +1,12 @@
 # Changelog — sm-core
 
+## 0.14.0 — 2026-12-03 (avec sm-products 0.25.0 et le thème 0.68.0)
+
+- **Annonces enregistrées** (`Listings\Saved`, table `sm_saved_listings`, base v8) : le ♥ d'un membre est gardé dans son compte, sur tous ses appareils. Seule une annonce publiée peut être enregistrée ; 200 au plus par membre (les plus anciennes partent).
+- `admin-ajax.php?action=sm_saved` : `list` (liste + code de sécurité), `add`, `remove`, `merge` (la liste d'un visiteur, ajoutée à son compte à la connexion). Rien du membre n'est écrit dans les pages (cache LiteSpeed).
+- « Retirer » sans JavaScript : `admin-post sm_saved_remove`.
+- Une annonce supprimée pour de bon quitte toutes les listes ; un compte supprimé n'en laisse aucune. `Saved::counts()` : combien de membres ont enregistré chaque annonce (jamais qui).
+
 ## 0.13.0 — 2026-12-02 (avec le thème 0.67.0)
 
 - **Image de profil par défaut** : un compte professionnel sans photo ou une entreprise sans logo affiche une image ReuSteel (ouvrier au casque / hangar métallique, fichiers `assets/avatars/`) au lieu des initiales. *SM → Réglages* : une image par classe, choisie dans la médiathèque, bouton « Image ReuSteel d'origine ». L'image n'est jamais enregistrée dans les comptes (`logo_id` reste 0) : un changement s'applique à tous tout de suite ; les données structurées (sm-seo) ne l'utilisent pas. Clients et ingénieurs : inchangés.

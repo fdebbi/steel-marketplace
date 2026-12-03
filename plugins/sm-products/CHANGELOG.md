@@ -1,5 +1,10 @@
 # Changelog — sm-products
 
+## 0.25.0 — 2026-12-03 (avec sm-core 0.14.0, thème 0.68.0)
+
+- Donnée `saved_listings` : les cartes des annonces enregistrées du membre (tous marchés), la dernière enregistrée d'abord, avec `saved_at` et `unavailable` (`sold`, `expired`, `other`) ; filtre `show` (`available` | `gone`) et nombres.
+- `my_products` : `saved_count` par annonce (nombre de membres qui l'ont enregistrée). `Products::by_listings()`.
+
 ## 0.24.1 — 2026-11-26 (avec sm-seo 0.3.1, thème 0.60.1)
 
 - Fiche d'une annonce : quand son type a moins de 3 annonces dans la wilaya, le lien mène à la page de tout le marché dans la wilaya (si elle en a au moins 3). `landing` reçoit `scope` (`type` | `market`).

@@ -10,6 +10,7 @@ namespace SM\Products\Theme;
 use SM\Core\Accounts\Companies;
 use SM\Core\Content\Media;
 use SM\Core\Content\Translations;
+use SM\Core\Listings\Saved;
 use SM\Products\Categories;
 use SM\Products\Form;
 use SM\Products\Markets;
@@ -35,6 +36,7 @@ final class Bridge {
 		add_filter( 'sm_theme_data_product_preview', array( __CLASS__, 'product_preview' ), 10, 2 );
 		add_filter( 'sm_theme_data_product_form_state', array( __CLASS__, 'product_form_state' ), 10, 2 );
 		add_filter( 'sm_theme_data_my_products', array( __CLASS__, 'my_products' ), 10, 2 );
+		add_filter( 'sm_theme_data_saved_listings', array( __CLASS__, 'saved_listings' ), 10, 2 ); // 0.25.0
 		add_filter( 'sm_theme_data_product_settings', array( __CLASS__, 'settings' ) );
 		add_filter( 'sm_theme_data_price_trend', array( __CLASS__, 'price_trend' ) );
 	}
@@ -379,14 +381,56 @@ final class Bridge {
 		$ids    = wp_list_pluck( $q['items'], 'id' );
 		$texts  = Translations::get_many( 'product', $ids );
 		$photos = Media::first_many( 'product', $ids );
+		// 0.25.0: how many members saved each listing (never who).
+		$saved  = class_exists( Saved::class ) ? Saved::counts( wp_list_pluck( $q['items'], 'listing_id' ) ) : array();
 		return array(
-			'items'  => array_map( static fn( $p ) => Presenter::listing( $p, $texts[ $p->id ] ?? array(), $photos[ $p->id ] ?? 0 ), $q['items'] ),
+			'items'  => array_map( static fn( $p ) => Presenter::listing( $p, $texts[ $p->id ] ?? array(), $photos[ $p->id ] ?? 0 ) + array( 'saved_count' => (int) ( $saved[ $p->listing_id ] ?? 0 ) ), $q['items'] ),
 			'counts' => Products::count_by_status( $company->id, $market ),
 			'markets' => Products::count_by_market( $company->id ), // 0.18.1: tabs New / Reuse / Buildings.
 			'market' => $market,
 			'total'  => $q['total'],
 			'pages'  => $q['pages'],
 		);
+	}
+
+	/**
+	 * Saved listings of the member (0.25.0): cards of every market, the last saved
+	 * first. A listing no longer on sale keeps its card, marked « unavailable »
+	 * with its state (sold, expired, other).
+	 *
+	 * @param array $args { show?: ''|'available'|'gone' }
+	 */
+	public static function saved_listings( $result, $args ) {
+		if ( null !== $result || ! class_exists( Saved::class ) ) {
+			return $result;
+		}
+		$rows     = Saved::rows( get_current_user_id() );
+		$products = Products::by_listings( wp_list_pluck( $rows, 'listing_id' ) );
+		$ids      = wp_list_pluck( $products, 'id' );
+		$texts    = Translations::get_many( 'product', $ids );
+		$photos   = Media::first_many( 'product', $ids );
+		$items    = array();
+		foreach ( $rows as $r ) {
+			$p = $products[ $r['listing_id'] ] ?? null;
+			if ( ! $p ) {
+				continue;
+			}
+			$gone    = 'published' !== $p->status;
+			$items[] = Presenter::listing( $p, $texts[ $p->id ] ?? array(), $photos[ $p->id ] ?? 0 ) + array(
+				'saved_at'    => $r['saved_at'],
+				'unavailable' => $gone ? ( in_array( $p->status, array( 'sold', 'expired' ), true ) ? $p->status : 'other' ) : '',
+			);
+		}
+		$counts = array(
+			'all'       => count( $items ),
+			'available' => count( array_filter( $items, static fn( $i ) => '' === $i['unavailable'] ) ),
+		);
+		$counts['gone'] = $counts['all'] - $counts['available'];
+		$show           = sanitize_key( (string) ( $args['show'] ?? '' ) );
+		if ( 'available' === $show || 'gone' === $show ) {
+			$items = array_values( array_filter( $items, static fn( $i ) => ( 'available' === $show ) === ( '' === $i['unavailable'] ) ) );
+		}
+		return array( 'items' => $items, 'counts' => $counts, 'show' => in_array( $show, array( 'available', 'gone' ), true ) ? $show : '' );
 	}
 
 	public static function settings( $result ) {

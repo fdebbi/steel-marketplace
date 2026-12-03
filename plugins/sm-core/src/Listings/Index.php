@@ -61,6 +61,7 @@ final class Index {
 		if ( $row ) {
 			$wpdb->delete( sm_table( 'listing_index' ), array( 'id' => $row->id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			wp_cache_delete( 'listing_' . $row->id, 'sm' );
+			Saved::forget_listing( (int) $row->id ); // 0.14.0
 		}
 	}
 

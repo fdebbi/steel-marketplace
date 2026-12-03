@@ -68,6 +68,7 @@ function sm_theme_enqueue_assets() {
 				'hide'      => __( 'Hide', 'sm-marketplace' ),
 				'saved'     => __( 'Saved', 'sm-marketplace' ),
 				'removed'   => __( 'Removed from saved listings', 'sm-marketplace' ),
+				'savedGone' => __( 'This listing is no longer available.', 'sm-marketplace' ),
 				'uploaded'  => __( 'Uploaded', 'sm-marketplace' ),
 				/* translators: %s: file name. */
 				'removeFile' => __( 'Remove %s', 'sm-marketplace' ),

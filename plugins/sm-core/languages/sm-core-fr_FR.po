@@ -1915,6 +1915,10 @@ msgstr "Version %1$s, le %2$s"
 msgid "Not accepted yet (account created before the checkbox)."
 msgstr "Pas encore acceptées (compte créé avant la case à cocher)."
 
+#: src/Listings/Saved.php:173
+msgid "Removed from saved listings"
+msgstr "Retirée des annonces enregistrées"
+
 #. translators: %s: platform name.
 #: src/Mail/Activity.php:72
 msgid "Alert for the administrators of %s. Choose the alerts in SM → E-mails."

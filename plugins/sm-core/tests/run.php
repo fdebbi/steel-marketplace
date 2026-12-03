@@ -738,6 +738,41 @@ $tp = WhatsApp::template_payloads();
 sm_assert( 21 === count( $tp ) && 'AUTHENTICATION' === $tp['rs_code|ar']['category'] && 1 === substr_count( $tp['rs_mission|fr']['components'][0]['text'], '{{1}}' ), '7 templates × 3 languages, one variable each' );
 null === $saved_wa ? delete_option( WhatsApp::OPTION ) : update_option( WhatsApp::OPTION, $saved_wa, false );
 
+sm_section( 'Saved listings (0.14.0)' );
+use SM\Core\Listings\Saved;
+use SM\Core\Listings\Index as ListingIndex;
+$sv_u   = wp_insert_user( array( 'user_login' => 'sm_saved_' . wp_rand(), 'user_pass' => wp_generate_password(), 'user_email' => 'saved' . wp_rand() . '@example.test' ) );
+$sv_u2  = wp_insert_user( array( 'user_login' => 'sm_saved_' . wp_rand(), 'user_pass' => wp_generate_password(), 'user_email' => 'saved' . wp_rand() . '@example.test' ) );
+$sv_pub = ListingIndex::sync( 'sm_test', 910001, array( 'company_id' => 1, 'status' => 'published' ) );
+$sv_two = ListingIndex::sync( 'sm_test', 910002, array( 'company_id' => 1, 'status' => 'published' ) );
+$sv_drf = ListingIndex::sync( 'sm_test', 910003, array( 'company_id' => 1, 'status' => 'draft' ) );
+sm_assert( Saved::add( $sv_u, $sv_pub ) && Saved::add( $sv_u, $sv_pub ) && array( $sv_pub ) === Saved::ids( $sv_u ), 'a published listing is saved once' );
+sm_assert( ! Saved::add( $sv_u, $sv_drf ) && ! Saved::add( $sv_u, 99999999 ) && ! Saved::add( 0, $sv_pub ), 'a draft, an unknown listing or a visitor: nothing saved' );
+sm_assert( array( $sv_two, $sv_pub ) === Saved::merge( $sv_u, array( $sv_two, $sv_drf, 0, 99999999 ) ), 'list of the browser added after signing in, the last saved first' );
+Saved::add( $sv_u2, $sv_pub );
+sm_assert( array( $sv_pub => 2, $sv_two => 1 ) === Saved::counts( array( $sv_pub, $sv_two, $sv_drf ) ), 'the seller sees how many members saved each listing' );
+Saved::remove( $sv_u, $sv_two );
+sm_assert( array( $sv_pub ) === Saved::ids( $sv_u ), 'removed from the list' );
+ListingIndex::sync( 'sm_test', 910001, array( 'status' => 'sold' ) );
+sm_assert( array( $sv_pub ) === Saved::ids( $sv_u ), 'a sold listing stays in the list (shown as no longer available)' );
+ListingIndex::remove( 'sm_test', 910001 );
+sm_assert( array() === Saved::ids( $sv_u ) && array() === Saved::counts( array( $sv_pub ) ), 'a listing deleted for good leaves every list' );
+Saved::add( $sv_u2, $sv_two );
+require_once ABSPATH . 'wp-admin/includes/user.php';
+wp_delete_user( $sv_u2 );
+sm_assert( array() === Saved::counts( array( $sv_two ) ), 'a deleted account leaves no saved listing' );
+$GLOBALS['wpdb']->query( 'DELETE FROM ' . sm_table( 'saved_listings' ) . ' WHERE user_id = ' . (int) $sv_u );
+for ( $i = 0; $i < Saved::MAX + 3; $i++ ) {
+	$GLOBALS['wpdb']->insert( sm_table( 'saved_listings' ), array( 'user_id' => $sv_u, 'listing_id' => 800000 + $i, 'created_at' => gmdate( 'Y-m-d H:i:s', time() - 1000 + $i ) ) );
+}
+Saved::add( $sv_u, $sv_two );
+$sv_ids = Saved::ids( $sv_u );
+sm_assert( Saved::MAX === count( $sv_ids ) && $sv_two === $sv_ids[0] && ! in_array( 800000, $sv_ids, true ), Saved::MAX . ' listings at most, the oldest go first' );
+ListingIndex::remove( 'sm_test', 910002 );
+ListingIndex::remove( 'sm_test', 910003 );
+wp_delete_user( $sv_u );
+sm_assert( 0 === (int) $GLOBALS['wpdb']->get_var( 'SELECT COUNT(*) FROM ' . sm_table( 'saved_listings' ) . ' WHERE user_id = ' . (int) $sv_u ), 'test data removed' );
+
 sm_test_cleanup();
 
 $t = $GLOBALS['sm_t'];

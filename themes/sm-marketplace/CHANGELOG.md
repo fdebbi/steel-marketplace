@@ -1,5 +1,11 @@
 # Changelog — sm-marketplace
 
+## 0.68.0 — 2026-12-03 (avec sm-core 0.14.0, sm-products 0.25.0)
+
+- **Achat → Annonces enregistrées** (`dashboard/saved.php`) : les cartes des annonces avec ♥, filtres « Toutes / Disponibles / Plus disponibles », date d'enregistrement et « Retirer ». Une annonce vendue, expirée ou retirée reste, grisée, avec son état et « Voir des annonces semblables ». Page vide : « Aucune annonce enregistrée » et « Parcourir les annonces ».
+- Bouton ♥ : un membre enregistre dans son compte (demandé après la page, compatible avec le cache) ; un visiteur dans son navigateur, liste ajoutée à son compte à la connexion puis effacée du navigateur.
+- *Mes annonces* : compteur ♥ (nombre de membres qui ont enregistré l'annonce, jamais qui).
+
 ## 0.67.0 — 2026-12-02 (avec sm-core 0.13.0)
 
 - Image ReuSteel par défaut dans les annuaires, les cartes à la une, la page profil, le vendeur d'une annonce et le menu du compte (par la donnée `logo`).

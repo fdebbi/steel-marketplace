@@ -2225,6 +2225,7 @@ T.update({
 })
 P.update({
 ("Lot of %d product", "Lot of %d products"): (["Lot de %d produit", "Lot de %d produits"], ["دفعة من %d منتج", "دفعة من منتج واحد", "دفعة من منتجين", "دفعة من %d منتجات", "دفعة من %d منتجًا", "دفعة من %d منتج"]),
+("Saved by %d member", "Saved by %d members"): (["Enregistrée par %d membre", "Enregistrée par %d membres"], ["حفظه %d عضو", "حفظه عضو واحد", "حفظه عضوان", "حفظه %d أعضاء", "حفظه %d عضوًا", "حفظه %d عضو"]),
 ("%s piece", "%s pieces"): (["%s pièce", "%s pièces"], ["%s قطعة", "قطعة واحدة", "قطعتان", "%s قطع", "%s قطعة", "%s قطعة"]),
 ("%s product, sold together", "%s products, sold together"): (["%s produit, vendu ensemble", "%s produits, vendus ensemble"], ["%s منتج، يباع معًا", "منتج واحد", "منتجان، يباعان معًا", "%s منتجات، تباع معًا", "%s منتجًا، تباع معًا", "%s منتج، تباع معًا"]),
 })
@@ -3087,4 +3088,24 @@ T.update({  # 0.66.0: WhatsApp alerts.
 'Your profile shows the ReuSteel image. A real photo or your logo inspires confidence in customers.': ('Votre profil affiche l’image ReuSteel. Une vraie photo ou votre logo inspire confiance aux clients.', 'يعرض ملفك صورة ReuSteel. صورة حقيقية أو شعارك يمنح الزبائن الثقة.'),
 'Add my logo': ('Ajouter mon logo', 'إضافة شعاري'),
 'Add my photo': ('Ajouter ma photo', 'إضافة صورتي'),
+'This listing is no longer available.': ('Cette annonce n’est plus disponible.', 'هذا الإعلان لم يعد متوفرا.'),
+'saved': ('enregistrements', 'مرات الحفظ'),
+'This section comes with its extension': ('Cette rubrique arrive avec son extension', 'يُفعّل هذا القسم مع إضافته'),
+'The layout is ready; the content will be provided by the matching extension.': ('La mise en page est prête ; le contenu sera fourni par l’extension correspondante.', 'التصميم جاهز؛ وستوفر الإضافة المعنية المحتوى.'),
+'No longer available': ('Plus disponible', 'لم يعد متوفرا'),
+'No saved listing': ('Aucune annonce enregistrée', 'لا توجد إعلانات محفوظة'),
+'Tap ♥ on a listing to find it here, on all your devices.': ('Touchez ♥ sur une annonce pour la retrouver ici, sur tous vos appareils.', 'اضغط ♥ على إعلان لتجده هنا، على كل أجهزتك.'),
+'Browse the listings': ('Parcourir les annonces', 'تصفح الإعلانات'),
+'Saved in your account: you find them on all your devices.': ('Enregistrées dans votre compte : vous les retrouvez sur tous vos appareils.', 'محفوظة في حسابك: تجدها على كل أجهزتك.'),
+'Filter the saved listings': ('Filtrer les annonces enregistrées', 'تصفية الإعلانات المحفوظة'),
+'Nothing here': ('Rien ici', 'لا شيء هنا'),
+'See similar listings': ('Voir des annonces semblables', 'إعلانات مشابهة'),
+'Saved on %s': ('Enregistrée le %s', 'حُفظ في %s'),
+('saved listings', 'All'): ('Toutes', 'الكل'),
+('saved listings', 'Available'): ('Disponibles', 'متوفرة'),
+('saved listings', 'No longer available'): ('Plus disponibles', 'لم تعد متوفرة'),
+('one saved listing', 'Sold'): ('Vendue', 'بيعت'),
+('one saved listing', 'Expired'): ('Expirée', 'منتهية'),
+('one saved listing', 'No longer available'): ('Plus disponible', 'لم يعد متوفرا'),
+('one saved listing', 'Remove'): ('Retirer', 'إزالة'),
 })

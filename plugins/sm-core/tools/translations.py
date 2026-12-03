@@ -639,4 +639,5 @@ T.update({  # 0.12.0: WhatsApp alerts and codes.
 'Professional accounts without a photo.': ('Comptes professionnels sans photo.', 'حسابات المهنيين بدون صورة.'),
 'Company accounts without a logo.': ('Comptes entreprises sans logo.', 'حسابات المؤسسات بدون شعار.'),
 'Original ReuSteel image': ('Image ReuSteel d’origine', 'صورة ReuSteel الأصلية'),
+'Removed from saved listings': ('Retirée des annonces enregistrées', 'أُزيل من الإعلانات المحفوظة'),
 })

@@ -219,6 +219,16 @@ final class Installer {
 				KEY company_id (company_id),
 				KEY created_at (created_at)
 			) $charset;",
+			// 0.14.0: listings a member saved (♥), kept in the account.
+			"CREATE TABLE {$p}saved_listings (
+				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+				user_id bigint(20) unsigned NOT NULL,
+				listing_id bigint(20) unsigned NOT NULL,
+				created_at datetime NOT NULL,
+				PRIMARY KEY  (id),
+				UNIQUE KEY user_listing (user_id,listing_id),
+				KEY listing_id (listing_id)
+			) $charset;",
 			"CREATE TABLE {$p}mail_log (
 				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 				event varchar(64) NOT NULL DEFAULT '',

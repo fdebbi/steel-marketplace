@@ -294,37 +294,41 @@ msgstr "تم الحفظ"
 msgid "Removed from saved listings"
 msgstr "أزيل من الإعلانات المحفوظة"
 
-#: inc/assets.php:71
+#: inc/assets.php:71 template-parts/dashboard/saved.php:66
+msgid "This listing is no longer available."
+msgstr "هذا الإعلان لم يعد متوفرا."
+
+#: inc/assets.php:72
 msgid "Uploaded"
 msgstr "تم الرفع"
 
 #. translators: %s: file name.
-#: inc/assets.php:73
+#: inc/assets.php:74
 msgid "Remove %s"
 msgstr "إزالة %s"
 
-#: inc/assets.php:74
+#: inc/assets.php:75
 msgid "Add other files"
 msgstr "إضافة ملفات أخرى"
 
-#: inc/assets.php:75
+#: inc/assets.php:76
 msgid "Too many files: the extra ones were not added."
 msgstr "عدد الملفات كبير: لم تُضف الملفات الزائدة."
 
-#: inc/assets.php:76
+#: inc/assets.php:77
 msgid "Will be deleted when you save"
 msgstr "سيُحذف عند الحفظ"
 
-#: inc/assets.php:77
+#: inc/assets.php:78
 msgid "Will be replaced when you save"
 msgstr "سيُستبدل عند الحفظ"
 
-#: inc/assets.php:78 template-parts/components/ai-describe-button.php:39
+#: inc/assets.php:79 template-parts/components/ai-describe-button.php:39
 msgid "Undo"
 msgstr "تراجع"
 
-#: inc/assets.php:79 inc/template-tags.php:614 inc/template-tags.php:620
-#: template-parts/components/my-products.php:139
+#: inc/assets.php:80 inc/template-tags.php:614 inc/template-tags.php:620
+#: template-parts/components/my-products.php:142
 #: template-parts/components/portfolio-grid.php:30
 #: template-parts/components/rfq-single.php:138
 #: template-parts/dashboard/listings.php:54
@@ -332,113 +336,113 @@ msgstr "تراجع"
 msgid "Delete"
 msgstr "حذف"
 
-#: inc/assets.php:80 template-parts/components/enquiry-form.php:29
+#: inc/assets.php:81 template-parts/components/enquiry-form.php:29
 #: template-parts/components/listing-place.php:82
 #: templates/company-profile.php:270 templates/engineer-apply.php:38
 #: templates/engineer-apply.php:146
 msgid "Close"
 msgstr "إغلاق"
 
-#: inc/assets.php:81
+#: inc/assets.php:82
 msgid "Previous photo"
 msgstr "الصورة السابقة"
 
-#: inc/assets.php:82
+#: inc/assets.php:83
 msgid "Next photo"
 msgstr "الصورة التالية"
 
-#: inc/assets.php:83
+#: inc/assets.php:84
 msgid "Original size"
 msgstr "الحجم الأصلي"
 
-#: inc/assets.php:84
+#: inc/assets.php:85
 msgid "Fill in this field."
 msgstr "املأ هذه الخانة."
 
-#: inc/assets.php:85
+#: inc/assets.php:86
 msgid "Check this e-mail address."
 msgstr "تحقق من هذا البريد الإلكتروني."
 
-#: inc/assets.php:86
+#: inc/assets.php:87
 msgid "Check this field."
 msgstr "تحقق من هذه الخانة."
 
 #. translators: %d: number of fields.
-#: inc/assets.php:88
+#: inc/assets.php:89
 msgid "To complete or correct (%d)"
 msgstr "للإكمال أو التصحيح (%d)"
 
-#: inc/assets.php:89
+#: inc/assets.php:90
 msgid "Complete"
 msgstr "إكمال"
 
-#: inc/assets.php:90
+#: inc/assets.php:91
 msgid "Please note"
 msgstr "تنبيه"
 
-#: inc/assets.php:137
+#: inc/assets.php:138
 msgid "Company position. Drag it, or use the arrow keys."
 msgstr "موقع المؤسسة. اسحبه أو استعمل أسهم لوحة المفاتيح."
 
-#: inc/assets.php:138 template-parts/components/location-map.php:68
+#: inc/assets.php:139 template-parts/components/location-map.php:68
 msgid "No position yet."
 msgstr "لم يُحدَّد أي موقع بعد."
 
-#: inc/assets.php:139
+#: inc/assets.php:140
 msgid "Drag the marker to your exact address, or click the map."
 msgstr "اسحب العلامة إلى عنوانك بالضبط، أو انقر على الخريطة."
 
-#: inc/assets.php:140
+#: inc/assets.php:141
 msgid "Position placed:"
 msgstr "تم تحديد الموقع:"
 
-#: inc/assets.php:141
+#: inc/assets.php:142
 msgid "Current location found:"
 msgstr "تم العثور على موقعك الحالي:"
 
 #. translators: %d: accuracy in metres.
-#: inc/assets.php:143
+#: inc/assets.php:144
 msgid "Approximate (about %d m): drag the marker to correct it."
 msgstr "تقريبي (حوالي %d م): اسحب العلامة لتصحيحه."
 
-#: inc/assets.php:144
+#: inc/assets.php:145
 msgid "Looking for your location…"
 msgstr "جارٍ البحث عن موقعك…"
 
-#: inc/assets.php:145
+#: inc/assets.php:146
 msgid ""
 "Location access was refused. Allow it in your browser, or place the marker "
 "by hand."
 msgstr "تم رفض الوصول إلى الموقع. اسمح به في متصفحك، أو ضع العلامة يدويا."
 
-#: inc/assets.php:146
+#: inc/assets.php:147
 msgid "Your location could not be found. Place the marker by hand."
 msgstr "تعذّر العثور على موقعك. ضع العلامة يدويا."
 
-#: inc/assets.php:147
+#: inc/assets.php:148
 msgid ""
 "Finding your location took too long. Try again or place the marker by hand."
 msgstr "استغرق البحث عن موقعك وقتا طويلا. أعد المحاولة أو ضع العلامة يدويا."
 
-#: inc/assets.php:148
+#: inc/assets.php:149
 msgid ""
 "Your browser only shares your location on a secure (https) site. Place the "
 "marker by hand."
 msgstr "لا يشارك متصفحك الموقع إلا على موقع آمن (https). ضع العلامة يدويا."
 
-#: inc/assets.php:149
+#: inc/assets.php:150
 msgid "This position is outside Algeria. Place the marker on your address."
 msgstr "هذا الموقع خارج الجزائر. ضع العلامة على عنوانك."
 
-#: inc/assets.php:150
+#: inc/assets.php:151
 msgid "Wilaya changed: place the marker again on your address."
 msgstr "تم تغيير الولاية: ضع العلامة من جديد على عنوانك."
 
-#: inc/assets.php:151
+#: inc/assets.php:152
 msgid "Commune changed: place the marker again on the exact place."
 msgstr "تغيّرت البلدية: ضع العلامة من جديد في المكان الدقيق."
 
-#: inc/assets.php:152
+#: inc/assets.php:153
 msgid "Position removed. It will be deleted when you save."
 msgstr "تمت إزالة الموقع. سيُحذف عند الحفظ."
 
@@ -1537,7 +1541,7 @@ msgstr ""
 
 #: template-parts/components/ai-describe-button.php:43
 #: template-parts/components/ai-gate.php:27
-#: template-parts/components/my-products.php:166
+#: template-parts/components/my-products.php:169
 #: template-parts/dashboard/settings.php:46
 #: template-parts/dashboard/stock-prices.php:22
 #: templates/front-page-template.php:257
@@ -2604,7 +2608,7 @@ msgstr "البلدية"
 #: template-parts/components/mission-request-form.php:385
 #: template-parts/components/mission-request-form.php:450
 #: template-parts/components/mission-request-form.php:463
-#: template-parts/components/my-products.php:182
+#: template-parts/components/my-products.php:185
 #: template-parts/components/plate-fields.php:219
 #: template-parts/components/product-form.php:133
 #: template-parts/components/product-form.php:139
@@ -4878,8 +4882,24 @@ msgstr "مميز إلى غاية %s"
 msgid "Urgent until %s"
 msgstr "عاجل إلى غاية %s"
 
-#. translators: %d: number of products.
+#. translators: %d: number of members.
 #: template-parts/components/my-products.php:114
+msgid "Saved by %d member"
+msgid_plural "Saved by %d members"
+msgstr[0] "حفظه %d عضو"
+msgstr[1] "حفظه عضو واحد"
+msgstr[2] "حفظه عضوان"
+msgstr[3] "حفظه %d أعضاء"
+msgstr[4] "حفظه %d عضوًا"
+msgstr[5] "حفظه %d عضو"
+
+#. translators: %d: number of members.
+#: template-parts/components/my-products.php:114
+msgid "saved"
+msgstr "مرات الحفظ"
+
+#. translators: %d: number of products.
+#: template-parts/components/my-products.php:117
 msgid "Lot of %d product"
 msgid_plural "Lot of %d products"
 msgstr[0] "دفعة من %d منتج"
@@ -4889,11 +4909,11 @@ msgstr[3] "دفعة من %d منتجات"
 msgstr[4] "دفعة من %d منتجًا"
 msgstr[5] "دفعة من %d منتج"
 
-#: template-parts/components/my-products.php:117
+#: template-parts/components/my-products.php:120
 msgid "Sold in:"
 msgstr "يباع ضمن:"
 
-#: template-parts/components/my-products.php:123
+#: template-parts/components/my-products.php:126
 #: template-parts/components/portfolio-grid.php:27
 #: template-parts/components/rfq-single.php:127
 #: template-parts/components/stock-warehouse.php:168
@@ -4906,50 +4926,50 @@ msgstr "يباع ضمن:"
 msgid "Edit"
 msgstr "تعديل"
 
-#: template-parts/components/my-products.php:128
+#: template-parts/components/my-products.php:131
 msgid "Undo this lot? Its products go back on sale one by one."
 msgstr "إلغاء هذه الدفعة؟ ستعود منتجاتها للبيع واحدًا واحدًا."
 
-#: template-parts/components/my-products.php:128
+#: template-parts/components/my-products.php:131
 msgid "Undo the lot"
 msgstr "إلغاء الدفعة"
 
-#: template-parts/components/my-products.php:131
+#: template-parts/components/my-products.php:134
 msgid "Mark as sold"
 msgstr "وضع علامة «مباع»"
 
-#: template-parts/components/my-products.php:132
-#: template-parts/components/my-products.php:136
+#: template-parts/components/my-products.php:135
+#: template-parts/components/my-products.php:139
 msgid "Withdraw"
 msgstr "سحب"
 
-#: template-parts/components/my-products.php:134
+#: template-parts/components/my-products.php:137
 msgid "Publish again"
 msgstr "إعادة النشر"
 
-#: template-parts/components/my-products.php:139
+#: template-parts/components/my-products.php:142
 msgid "Delete this product for good?"
 msgstr "حذف هذا المنتج نهائيا؟"
 
-#: template-parts/components/my-products.php:145
+#: template-parts/components/my-products.php:148
 msgid "More visibility:"
 msgstr "ظهور أكبر:"
 
-#: template-parts/components/my-products.php:148
+#: template-parts/components/my-products.php:151
 msgid "Back to the top"
 msgstr "الرجوع إلى الأعلى"
 
 #. translators: %d: days.
-#: template-parts/components/my-products.php:150
+#: template-parts/components/my-products.php:153
 msgid "Urgent badge, %d days"
 msgstr "شارة عاجل، %d أيام"
 
 #. translators: %d: days.
-#: template-parts/components/my-products.php:152
+#: template-parts/components/my-products.php:155
 msgid "Featured, %d days"
 msgstr "مميز، %d أيام"
 
-#: template-parts/components/my-products.php:166
+#: template-parts/components/my-products.php:169
 msgid ""
 "Paused because it went beyond your plan. Nothing was deleted: publish it "
 "again when there is room, or choose a higher plan."
@@ -4957,29 +4977,29 @@ msgstr ""
 "معلّق لأنه تجاوز حدود اشتراكك. لم يُحذف شيء: أعد نشره عند توفر المجال، أو "
 "اختر اشتراكا أعلى."
 
-#: template-parts/components/my-products.php:178
-#: template-parts/components/my-products.php:202
+#: template-parts/components/my-products.php:181
+#: template-parts/components/my-products.php:205
 msgid "Tick the listings to group."
 msgstr "اختر الإعلانات التي تريد تجميعها."
 
-#: template-parts/components/my-products.php:182
+#: template-parts/components/my-products.php:185
 msgid "Title of the lot"
 msgstr "عنوان الدفعة"
 
-#: template-parts/components/my-products.php:183
+#: template-parts/components/my-products.php:186
 msgid "e.g. Lot from a dismantled hangar"
 msgstr "مثال: دفعة من تفكيك مستودع"
 
-#: template-parts/components/my-products.php:186
+#: template-parts/components/my-products.php:189
 #: template-parts/components/product-tech.php:694
 msgid "Price of the lot"
 msgstr "سعر الدفعة"
 
-#: template-parts/components/my-products.php:186
+#: template-parts/components/my-products.php:189
 msgid "empty = sum of the prices"
 msgstr "فارغ = مجموع الأسعار"
 
-#: template-parts/components/my-products.php:190
+#: template-parts/components/my-products.php:193
 msgid ""
 "The ticked products are no longer sold separately while the lot exists. "
 "\"Undo the lot\" puts them back on sale one by one."
@@ -4987,21 +5007,21 @@ msgstr ""
 "لا تُباع المنتجات المختارة منفصلة ما دامت الدفعة موجودة. «إلغاء الدفعة» "
 "يعيدها للبيع واحدًا واحدًا."
 
-#: template-parts/components/my-products.php:191
+#: template-parts/components/my-products.php:194
 msgid "Group into a lot"
 msgstr "تجميع في دفعة"
 
-#: template-parts/components/my-products.php:202
+#: template-parts/components/my-products.php:205
 msgid "1 listing ticked: tick at least one more."
 msgstr "إعلان واحد مختار: اختر إعلانًا آخر على الأقل."
 
 #. translators: 1: number of listings, 2: weight in kg.
-#: template-parts/components/my-products.php:202
+#: template-parts/components/my-products.php:205
 msgid "%1$s listings ticked · %2$s kg"
 msgstr "%1$s إعلانات مختارة · %2$s كغ"
 
 #. translators: 1: number of listings, 2: weight in kg.
-#: template-parts/components/my-products.php:202
+#: template-parts/components/my-products.php:205
 msgid "The products of a lot must be in the same wilaya."
 msgstr "يجب أن تكون منتجات الدفعة في نفس الولاية."
 
@@ -9508,6 +9528,87 @@ msgstr "صِف حاجتك: يرد الموردون والمصنعون بأسعا
 msgid "Compare the offers"
 msgstr "مقارنة العروض"
 
+#: template-parts/dashboard/saved.php:15
+msgid "This section comes with its extension"
+msgstr "يُفعّل هذا القسم مع إضافته"
+
+#: template-parts/dashboard/saved.php:15
+msgid ""
+"The layout is ready; the content will be provided by the matching extension."
+msgstr "التصميم جاهز؛ وستوفر الإضافة المعنية المحتوى."
+
+#: template-parts/dashboard/saved.php:22
+msgctxt "one saved listing"
+msgid "Sold"
+msgstr "بيعت"
+
+#: template-parts/dashboard/saved.php:23
+msgctxt "one saved listing"
+msgid "Expired"
+msgstr "منتهية"
+
+#: template-parts/dashboard/saved.php:24
+msgctxt "one saved listing"
+msgid "No longer available"
+msgstr "لم يعد متوفرا"
+
+#: template-parts/dashboard/saved.php:32
+msgid "No saved listing"
+msgstr "لا توجد إعلانات محفوظة"
+
+#: template-parts/dashboard/saved.php:33
+msgid "Tap ♥ on a listing to find it here, on all your devices."
+msgstr "اضغط ♥ على إعلان لتجده هنا، على كل أجهزتك."
+
+#: template-parts/dashboard/saved.php:34
+msgid "Browse the listings"
+msgstr "تصفح الإعلانات"
+
+#: template-parts/dashboard/saved.php:41
+msgid "Saved in your account: you find them on all your devices."
+msgstr "محفوظة في حسابك: تجدها على كل أجهزتك."
+
+#: template-parts/dashboard/saved.php:42
+msgid "Filter the saved listings"
+msgstr "تصفية الإعلانات المحفوظة"
+
+#: template-parts/dashboard/saved.php:43
+msgctxt "saved listings"
+msgid "All"
+msgstr "الكل"
+
+#: template-parts/dashboard/saved.php:44
+msgctxt "saved listings"
+msgid "Available"
+msgstr "متوفرة"
+
+#: template-parts/dashboard/saved.php:46
+msgctxt "saved listings"
+msgid "No longer available"
+msgstr "لم تعد متوفرة"
+
+#: template-parts/dashboard/saved.php:51
+msgid "Nothing here"
+msgstr "لا شيء هنا"
+
+#: template-parts/dashboard/saved.php:51 templates/front-page-template.php:154
+msgid "See all"
+msgstr "عرض الكل"
+
+#: template-parts/dashboard/saved.php:67
+msgid "See similar listings"
+msgstr "إعلانات مشابهة"
+
+#. translators: %s: date.
+#: template-parts/dashboard/saved.php:71
+msgid "Saved on %s"
+msgstr "حُفظ في %s"
+
+#: template-parts/dashboard/saved.php:74
+msgctxt "one saved listing"
+msgid "Remove"
+msgstr "إزالة"
+
 #: template-parts/dashboard/services.php:25
 msgid "Paused"
 msgstr "متوقفة مؤقتًا"
@@ -11684,10 +11785,6 @@ msgstr "فتح المؤشر"
 #: templates/front-page-template.php:153
 msgid "Featured listings"
 msgstr "إعلانات مميزة"
-
-#: templates/front-page-template.php:154
-msgid "See all"
-msgstr "عرض الكل"
 
 #: templates/front-page-template.php:167
 msgid "Latest reuse lots"

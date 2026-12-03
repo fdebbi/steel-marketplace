@@ -32,6 +32,7 @@ final class Plugin {
 		Notifications\Notifications::init();
 		Enquiries\Enquiries::init();
 		Listings\Index::init();
+		Listings\Saved::init(); // 0.14.0
 		Security\Hardening::init(); // 0.9.0
 		Content\ImageFormat::init(); // 0.9.0
 		Legal\Legal::init(); // 0.10.0

@@ -110,6 +110,9 @@ $action  = static function ( $item, $do, $label, $style = 'ghost', $confirm = ''
 					<?php if ( 'published' === $item['status'] ) : ?>
 						<span><?php sm_icon( 'eye' ); ?> <?php echo esc_html( sm_number( $item['views'] ) ); ?></span>
 					<?php endif; ?>
+					<?php if ( ! empty( $item['saved_count'] ) ) : // 0.68.0: how many members saved it, never who. ?>
+						<span class="smp-saved" title="<?php echo esc_attr( sprintf( /* translators: %d: number of members. */ _n( 'Saved by %d member', 'Saved by %d members', (int) $item['saved_count'], 'sm-marketplace' ), (int) $item['saved_count'] ) ); ?>"><?php sm_icon( 'heart' ); ?> <?php echo esc_html( sm_number( $item['saved_count'] ) ); ?><span class="screen-reader-text"> <?php esc_html_e( 'saved', 'sm-marketplace' ); ?></span></span>
+					<?php endif; ?>
 					<?php if ( isset( $item['group_count'] ) ) : ?>
 						<span class="smp-status smp-status--lot"><?php echo esc_html( sprintf( /* translators: %d: number of products. */ _n( 'Lot of %d product', 'Lot of %d products', (int) $item['group_count'], 'sm-marketplace' ), (int) $item['group_count'] ) ); ?></span>
 					<?php endif; ?>

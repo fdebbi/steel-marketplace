@@ -1,0 +1,18 @@
+/* Saved listings (0.68.0): the cards of the account, with the date and « Remove ». */
+.sm-savedl-intro { margin: 0 0 var(--sm-s2); color: var(--sm-muted); font-size: var(--sm-fs-sm); }
+.sm-savedl-grid { align-items: stretch; }
+.sm-savedl { position: relative; display: flex; flex-direction: column; min-inline-size: 0; transition: opacity .2s; }
+.sm-savedl > .sm-card { flex: 1; border-end-start-radius: 0; border-end-end-radius: 0; }
+.sm-savedl__foot { border: 1px solid var(--sm-line); border-block-start: 0; border-end-start-radius: var(--sm-radius); border-end-end-radius: var(--sm-radius); background: var(--sm-surface); padding: var(--sm-s2) var(--sm-s3); display: grid; gap: var(--sm-s2); }
+.sm-savedl__row { display: flex; align-items: center; justify-content: space-between; gap: var(--sm-s2); }
+.sm-savedl__date { font-size: var(--sm-fs-sm); color: var(--sm-muted); }
+.sm-savedl__remove { margin: 0; }
+.sm-savedl__gone { margin: 0; font-size: var(--sm-fs-sm); color: var(--sm-text); }
+.sm-savedl__gone a { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.sm-savedl__gone .sm-icon { inline-size: 14px; block-size: 14px; }
+.sm-savedl__state { position: absolute; inset-block-start: 12px; inset-inline-start: 12px; z-index: 2; padding: 4px 10px; border-radius: 999px; background: #374151; color: #fff; font-size: var(--sm-fs-sm); font-weight: 700; }
+.sm-savedl.is-gone .sm-card__media img { filter: grayscale(1); opacity: .7; }
+.sm-savedl.is-gone .sm-card__body { opacity: .6; }
+.sm-savedl.is-gone .sm-card__price, .sm-savedl.is-gone .sm-card__chips { display: none; }
+.sm-savedl.is-removed { opacity: .45; }
+.smp-saved .sm-icon { color: #ef4444; }

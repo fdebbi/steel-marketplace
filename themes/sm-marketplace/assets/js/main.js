@@ -436,24 +436,69 @@
 	} );
 	$$( '[data-sm-autosubmit]' ).forEach( function ( s ) { s.addEventListener( 'change', function () { s.form.submit(); } ); } );
 
-	/* ---- Saved listings (local only until sm-core stores them) ----------- */
-	var store = {
-		get: function () { try { return JSON.parse( localStorage.getItem( 'sm_saved' ) || '[]' ); } catch ( e ) { return []; } },
-		set: function ( v ) { try { localStorage.setItem( 'sm_saved', JSON.stringify( v ) ); } catch ( e ) {} }
-	};
-	var saved = store.get();
-	$$( '[data-sm-save]' ).forEach( function ( btn ) {
-		var id = btn.getAttribute( 'data-sm-save' );
-		btn.setAttribute( 'aria-pressed', String( saved.indexOf( id ) > -1 ) );
-		btn.addEventListener( 'click', function ( e ) {
-			e.preventDefault();
-			var list = store.get();
-			var i = list.indexOf( id );
-			if ( i > -1 ) { list.splice( i, 1 ); toast( cfg.i18n.removed ); } else { list.push( id ); toast( cfg.i18n.saved ); }
-			store.set( list );
-			$$( '[data-sm-save="' + id + '"]' ).forEach( function ( b ) { b.setAttribute( 'aria-pressed', String( i === -1 ) ); } );
+	/*
+	 * ---- Saved listings (0.68.0) -----------------------------------------
+	 * A visitor's ♥ stays in this browser (localStorage). A member's ♥ is kept in his
+	 * account (SM Core, admin-ajax.php?action=sm_saved): the list is asked after the
+	 * page (pages are cached for everybody), and a visitor's list is added to the
+	 * account once, then emptied here.
+	 */
+	( function () {
+		var btns = $$( '[data-sm-save]' );
+		var local = {
+			get: function () { try { return JSON.parse( localStorage.getItem( 'sm_saved' ) || '[]' ).map( String ); } catch ( e ) { return []; } },
+			set: function ( v ) { try { if ( v.length ) { localStorage.setItem( 'sm_saved', JSON.stringify( v ) ); } else { localStorage.removeItem( 'sm_saved' ); } } catch ( e ) {} }
+		};
+		var member = /(?:^|;\s*)sm_in=1(?:;|$)/.test( document.cookie ) && !! cfg.ajax && !! window.fetch && !! window.FormData;
+		var nonce = '', saved = local.get(), ready = ! member;
+		function paint() {
+			btns.forEach( function ( b ) { b.setAttribute( 'aria-pressed', String( saved.indexOf( b.getAttribute( 'data-sm-save' ) ) > -1 ) ); } );
+		}
+		function ask( data ) {
+			var f = new FormData();
+			f.append( 'action', 'sm_saved' );
+			Object.keys( data ).forEach( function ( k ) { f.append( k, data[ k ] ); } );
+			if ( nonce ) { f.append( 'nonce', nonce ); }
+			return fetch( cfg.ajax, { method: 'POST', body: f, credentials: 'same-origin', cache: 'no-store' } ).then( function ( r ) { return r.json(); } );
+		}
+		function use( res ) {
+			var d = res && res.data;
+			if ( d && d.ids ) { saved = d.ids.map( String ); paint(); }
+			return d;
+		}
+		paint();
+		if ( member && ( btns.length || saved.length ) ) {
+			ask( { op: 'list' } ).then( function ( res ) {
+				var d = res && res.success ? res.data : null;
+				if ( ! d || ! d.in ) { member = false; ready = true; return; } // The cookie was late: still a visitor.
+				nonce = d.nonce;
+				var mine = local.get();
+				use( res );
+				ready = true;
+				if ( mine.length ) {
+					ask( { op: 'merge', ids: mine.join( ',' ) } ).then( function ( r2 ) { if ( r2 && r2.success ) { use( r2 ); local.set( [] ); } } ).catch( function () {} );
+				}
+			} ).catch( function () { member = false; ready = true; } );
+		}
+		btns.forEach( function ( btn ) {
+			btn.addEventListener( 'click', function ( e ) {
+				e.preventDefault();
+				if ( ! ready ) { return; }
+				var id = btn.getAttribute( 'data-sm-save' );
+				var on = saved.indexOf( id ) === -1;
+				if ( on ) { saved.push( id ); } else { saved.splice( saved.indexOf( id ), 1 ); }
+				paint();
+				toast( on ? cfg.i18n.saved : cfg.i18n.removed );
+				var card = btn.closest( '[data-sm-saved-item]' );
+				if ( card ) { card.classList.toggle( 'is-removed', ! on ); }
+				if ( ! member ) { local.set( saved ); return; }
+				ask( { op: on ? 'add' : 'remove', id: id } ).then( function ( res ) {
+					var d = use( res );
+					if ( res && ! res.success && d && 'unavailable' === d.code ) { toast( cfg.i18n.savedGone ); }
+				} ).catch( function () {} );
+			} );
 		} );
-	} );
+	}() );
 
 	/* ---- Share ----------------------------------------------------------- */
 	$$( '[data-sm-share]' ).forEach( function ( btn ) {

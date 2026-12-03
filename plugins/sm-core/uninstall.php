@@ -15,7 +15,7 @@ if ( empty( $sm_settings['delete_on_uninstall'] ) ) {
 	return;
 }
 global $wpdb;
-foreach ( array( 'companies', 'company_members', 'company_activities', 'verifications', 'wilayas', 'translations', 'media_links', 'listing_index', 'notifications', 'enquiries', 'audit_log', 'mail_log' ) as $sm_t ) {
+foreach ( array( 'companies', 'company_members', 'company_activities', 'verifications', 'wilayas', 'translations', 'media_links', 'listing_index', 'notifications', 'enquiries', 'audit_log', 'mail_log', 'saved_listings' ) as $sm_t ) {
 	$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'sm_' . $sm_t ); // phpcs:ignore WordPress.DB
 }
 delete_option( 'sm_core_settings' );

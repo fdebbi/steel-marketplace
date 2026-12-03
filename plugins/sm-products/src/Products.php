@@ -41,6 +41,21 @@ final class Products {
 		return $idx && Markets::exists( $idx->module ) ? self::get( $idx->entity_id ) : null;
 	}
 
+	/** Products behind several listing numbers: [ listing_id => product ] (0.25.0, saved listings). */
+	public static function by_listings( array $listing_ids ) {
+		global $wpdb;
+		$ids = array_values( array_filter( array_map( 'intval', $listing_ids ) ) );
+		if ( ! $ids ) {
+			return array();
+		}
+		$out = array();
+		foreach ( (array) $wpdb->get_results( 'SELECT * FROM ' . self::table() . ' WHERE listing_id IN (' . implode( ',', $ids ) . ')' ) as $row ) { // phpcs:ignore WordPress.DB
+			$p                       = self::hydrate( $row );
+			$out[ $p->listing_id ] = $p;
+		}
+		return $out;
+	}
+
 	private static function hydrate( $r ) {
 		foreach ( array( 'id', 'listing_id', 'company_id', 'user_id', 'section_id', 'length_mm', 'width_mm', 'views' ) as $k ) {
 			$r->$k = (int) $r->$k;

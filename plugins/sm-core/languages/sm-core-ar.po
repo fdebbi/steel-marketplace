@@ -1874,6 +1874,10 @@ msgstr "الإصدار %1$s، بتاريخ %2$s"
 msgid "Not accepted yet (account created before the checkbox)."
 msgstr "لم تتم الموافقة بعد (حساب أُنشئ قبل خانة الموافقة)."
 
+#: src/Listings/Saved.php:173
+msgid "Removed from saved listings"
+msgstr "أُزيل من الإعلانات المحفوظة"
+
 #. translators: %s: platform name.
 #: src/Mail/Activity.php:72
 msgid "Alert for the administrators of %s. Choose the alerts in SM → E-mails."
